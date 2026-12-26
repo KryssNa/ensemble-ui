@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture studio · Ensemble UI</title>
-<meta name="description" content="Explore three interactive property websites. Choose a tower floor, follow a villa build or walk through a lake house.">
+<meta name="description" content="Explore three interactive homes and Northbank, a simulated SCADA pumping station with a rotating 3D model and engineering drawings.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./studio/gallery.css?v=2">
 <script defer src="./studio/gallery.js?v=2"></script>
@@ -16,12 +16,14 @@
     <a href="#park" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l10-3v18m0-12 4 2v10M9 9h2m-2 4h2m-2 4h2"/></svg>Above the park</a>
     <a href="#villa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 10 4l8 7m-14-1v10h16V9l-6-2M8 20v-6h4v6"/></svg>Hillside villa</a>
     <a href="#lake"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12 9 4l4 5 3-4 5 7M2 16q2-2 5 0t5 0 5 0 5 0M2 20q2-2 5 0t5 0 5 0 5 0"/></svg>Lake retreat</a>
+    <a href="#northbank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V8l6 4V8l6 4V4h4l2 17H3Zm4-4h1m4 0h1m4 0h1"/></svg>Northbank</a>
   </nav>
   <label class="picker">
     <select aria-label="Choose a website">
       <option value="park">Above the park</option>
       <option value="villa">Hillside villa</option>
       <option value="lake">Lake retreat</option>
+      <option value="northbank">Northbank</option>
     </select>
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
   </label>
@@ -34,13 +36,13 @@
   <div id="stage"></div>
   <div id="waiting" role="status" hidden></div>
   <div id="failure" hidden><p role="alert">This preview couldn’t load.</p><button class="quote" id="retry">Try again</button></div>
-  <noscript><p>Open a website directly</p><a href="./studio/sites/park">Above the park</a> · <a href="./studio/sites/villa">Hillside villa</a> · <a href="./studio/sites/lake">Lake retreat</a></noscript>
+  <noscript><p>Open a website directly</p><a href="./studio/sites/park">Above the park</a> · <a href="./studio/sites/villa">Hillside villa</a> · <a href="./studio/sites/lake">Lake retreat</a> · <a href="./studio/sites/northbank">Northbank</a></noscript>
 </main>
 <dialog aria-labelledby="heading">
   <div class="top"><h2 id="heading">Website quote</h2><button id="close">Close</button></div>
   <p id="subject"></p>
   <label for="brief">What would you like to build?</label>
-  <textarea id="brief" rows="5" maxlength="1000" placeholder="Describe the property, available plans and your preferred launch date."></textarea>
+  <textarea id="brief" rows="5" maxlength="1000" placeholder="Describe your project, available plans and preferred launch date."></textarea>
   <p>Your email app will open a draft to <strong>Krishna.kryss@gmail.com</strong>. Review it before sending.</p>
   <div class="actions"><a id="email" class="quote" href="mailto:Krishna.kryss@gmail.com">Open email ↗</a><button id="copy" aria-live="polite">Copy brief</button></div>
   <textarea aria-label="Select and copy the brief" rows="4" id="manual" readonly hidden></textarea>

@@ -8,7 +8,7 @@ const {chromium}=require('playwright')
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 const base=process.env.STUDIO_URL || 'http://127.0.0.1:'+server.address().port+'/studio'
 const failures=[]
-const projects={park:'Above the park',villa:'Hillside villa',lake:'Lake retreat'}
+const projects={park:'Above the park',villa:'Hillside villa',lake:'Lake retreat',northbank:'Northbank'}
 const forbidden=/\.(?:zip|map|tsx?|jsx|blend|glb|svg)(?:$|[?#])|source\.txt|starter\.zip/i
 const output=process.env.STUDIO_SHOTS || '.qa/studio'
 const views=[[1440,900],[390,844],[768,1024],[320,568]]
@@ -119,21 +119,44 @@ try{
         await site.getByRole('button',{name:'Upper floor'}).click()
         await site.locator('.fw-plan img[src$="upper.webp"]').evaluate(img=>img.decode())
         await page.keyboard.press('Escape')
-      }else{
+      }else if(key==='lake'){
         await site.locator('.ens-doorway').click()
         await site.getByRole('heading',{name:'Entrance hall'}).waitFor()
         await site.getByRole('button',{name:'Next room'}).click()
         await site.getByRole('heading',{name:'Living room'}).waitFor()
         await site.getByRole('button',{name:'Back to the lake'}).click()
         await site.locator('[data-phase="exterior"]').waitFor()
+      }else{
+        const image=async name=>site.locator('#picture[src$="/'+name+'.webp"]').evaluate(img=>img.decode())
+        await image('hall')
+        await site.locator('[data-tab="orbit"]').click()
+        await site.locator('[data-step="1"]').click()
+        await image('spin01')
+        assert.equal(await site.locator('#angle').inputValue(),'3')
+        await site.locator('#alarm').click()
+        await site.locator('#change').click()
+        assert.equal(await site.locator('#asset').inputValue(),'3')
+        assert.equal(await site.locator('#value').textContent(),'81.6')
+        await site.locator('[data-tab="sheet"]').click()
+        await site.locator('[data-sheet="section"]').click()
+        await image('section')
+        await site.locator('[data-sheet="pid"]').click()
+        await site.locator('#drawing svg').waitFor()
+        await site.locator('#alarm').click()
+        assert.match(await site.locator('#eventTitle').innerText(),/Acknowledged/)
+        await site.locator('#alarm').click()
+        await site.locator('[data-tab="system"]').click()
+        await site.locator('#drawing svg').waitFor()
       }
-      if(width===1440 || key==='lake')await quote(page,key,width)
+      if(width===1440 || key==='lake' || key==='northbank')await quote(page,key,width)
       console.log(width,key,'passed')
     }
     assert(!requests.some(r=>forbidden.test(r)))
     await page.close()
   }
   const page=await browser.newPage()
+  await page.goto(base+'#northbank')
+  await select(page,'northbank',true)
   await page.goto(base+'#villa')
   await select(page,'villa',true)
   await select(page,'lake')

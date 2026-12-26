@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added Northbank to Studio and homepage search, with a rotating pump hall, engineering drawings and a SCADA simulation.
 - Added three live architecture websites in Studio, with direct project links and a quote request form.
 - Added Edition and Journal, a golden ratio guide and a comparison with equal columns. Updated the homepage, Analytics and Inbox grids.
 - Added downloadable SVG wireframes and interactive desktop, tablet and phone mockups to all six layouts.

@@ -32,6 +32,7 @@ function Search() {
     { name: 'Wireframes', group: 'Layouts', href: './layouts?view=wireframe#journal' },
     { name: '3D mockups', group: 'Layouts', href: './layouts?view=mockup#edition' },
     { name: 'Architecture studio · Preview and inquiry', group: 'Services', href: './studio' },
+    { name: 'Northbank · SCADA simulation', group: 'Services', href: './studio#northbank' },
     { name: 'Agents', group: 'MCP · LLMs', href: './agents' },
     ...patterns.map(([file, name, group]) => ({ name, group: 'Patterns · ' + group, file })),
   ]
