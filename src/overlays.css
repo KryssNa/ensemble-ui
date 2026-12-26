@@ -8,7 +8,7 @@
 .ens :is(.ens-popover,.ens-tooltip) {
   width:max-content; max-inline-size:var(--ens-dialog); overflow:auto;
   padding:var(--ens-pad); border-radius:var(--ens-card); background:var(--ens-panel);
-  border:var(--ens-stroke) solid var(--ens-line);
+  box-shadow:var(--ens-inset),var(--ens-shadow);
 }
 .ens :is(.ens-popover,.ens-tooltip):popover-open { animation:ens-fade var(--ens-quick) var(--ens-ease) }
 .ens .ens-popover:focus-visible,.ens .ens-menuitem:focus-visible {
@@ -20,18 +20,22 @@
 }
 .ens .ens-anchor [data-ens="dropdown"]::after {
   content:""; display:block; width:var(--ens-tight); height:var(--ens-tight);
-  border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg);
+  flex:none; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg);
+  transition:transform var(--ens-quick) var(--ens-ease);
 }
-.ens .ens-dropdown { padding:var(--ens-gap) }
+.ens .ens-anchor [data-ens="dropdown"][aria-expanded="true"]::after {
+  transform:translateY(1px) rotate(225deg);
+}
+.ens .ens-dropdown { padding:var(--ens-gap); min-inline-size:min(50vw,calc(4 * var(--ens-section))) }
 .ens .ens-menuitem {
   display:block; min-block-size:var(--ens-hit); min-inline-size:var(--ens-hit); width:100%;
-  padding:var(--ens-gap) var(--ens-pad); border:0; border-radius:var(--ens-radius);
+  padding:var(--ens-gap); border:0; border-radius:var(--ens-radius);
   cursor:pointer; text-align:start; font:inherit; font-weight:500; color:inherit;
   background-color:transparent; overflow-wrap:anywhere; white-space:normal;
   transition:background-color var(--ens-quick) var(--ens-ease),transform var(--ens-press) var(--ens-ease);
 }
 .ens .ens-menuitem:enabled:is(:hover,:focus-visible) { background-color:var(--ens-raised) }
-.ens .ens-menuitem:enabled:active { transform:scale(.98) }
+.ens .ens-menuitem:enabled:active { transform:scale(.98); transition-duration:var(--ens-press) }
 .ens .ens-menuitem:disabled { cursor:default; opacity:var(--ens-disabled) }
 .ens .ens-menuitem[hidden] { display:none }
 .ens .ens-announcement { position:absolute; clip-path:inset(50%); width:var(--ens-stroke); height:var(--ens-stroke); overflow:hidden }
@@ -50,16 +54,25 @@
 .ens .ens-toast .ens-notice {
   display:flex; align-items:center; flex-wrap:wrap; gap:var(--ens-gap);
   margin-top:var(--ens-gap); padding:var(--ens-gap);
-  border:var(--ens-stroke) solid var(--ens-line);
+  box-shadow:var(--ens-inset),var(--ens-shadow);
 }
 .ens .ens-toast .ens-notice > span { flex:1 1 auto; min-width:0; padding-inline:var(--ens-gap) }
 .ens .ens-toast .ens-btn { padding-inline:var(--ens-gap) }
+/* The opaque panel remains the fallback when blur or transparency is unavailable. */
+@supports (backdrop-filter:blur(50px)) {
+  @media (forced-colors:none) and (prefers-contrast:no-preference) and (not (prefers-reduced-transparency:reduce)) {
+    .ens .ens-dialog[open],.ens .ens-popover,.ens .ens-toast .ens-notice[data-tone] {
+      background:var(--ens-glass);
+      backdrop-filter:blur(var(--ens-blur));
+    }
+  }
+}
 @media (max-width: 520px) {
   .ens .ens-queue { inset-inline:0; margin-inline:auto }
 }
 @media (prefers-reduced-motion:reduce) {
   .ens .ens-menuitem:enabled:active { transform:none; opacity:var(--ens-active) }
-  .ens .ens-menuitem,.ens .ens-toast { transition-property:opacity }
+  .ens .ens-menuitem,.ens .ens-toast,.ens .ens-anchor [data-ens="dropdown"]::after { transition-property:opacity }
   .ens .ens-toast[inert] { grid-template-rows:1fr }
 }
 @media (forced-colors:active) {

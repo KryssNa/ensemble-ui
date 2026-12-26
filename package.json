@@ -4,7 +4,10 @@
   "description": "Portable web controls and React components with a copyable offline catalog.",
   "license": "MIT",
   "type": "module",
-  "private": true,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "exports": {
     ".": {
       "types": "./src/kit.d.ts",
@@ -51,7 +54,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kryssnaa/ensemble-ui.git"
+    "url": "git+https://github.com/KryssNa/ensemble-ui.git"
   },
-  "homepage": "https://kryssnaa.github.io/ensemble-ui/"
+  "homepage": "https://kryssna.github.io/ensemble-ui/"
 }

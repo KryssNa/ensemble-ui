@@ -109,6 +109,26 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await at('#theme').click()
+  await at('#Dropdown [data-ens=dropdown]').click()
+  await at('#Dropdown [data-value=title]').click()
+  await at('[data-filter=Overlays]').click()
+  await at('[data-view=list]').click()
+  assert.equal(await at('.list .entry:visible').count(), 4)
+  assert.equal(await at('#Dropdown [data-ens-label]').innerText(), 'Title')
+  await at('[data-filter=All]').click()
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height })
+    await layout('list ' + width)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await at('#Dropdown .inspect').click()
+  await at('#Dropdown-docs[open]').waitFor()
+  await press('Escape')
+  await at('#Dropdown > .preview').waitFor()
+  await at('[data-view=grid]').click()
+  assert.equal(await at('#Dropdown [data-ens-label]').innerText(), 'Title')
+  await at('#Dropdown [data-ens=dropdown]').click()
+  await at('#Dropdown [data-value=new]').click()
   await press('/')
   assert.ok(await focused(at('#search')))
   await page.keyboard.type('trackcard')
@@ -196,6 +216,7 @@ try {
     selection.selectAllChildren(document.getElementById('CopyButton-html'))
     window.denyCopy(new Error('Denied'))
   })
+  await page.evaluate(() => { delete navigator.clipboard })
   assert.equal(
     await page.evaluate(() => getSelection().toString()),
     await at('#CopyButton-html').textContent(),
@@ -208,6 +229,17 @@ try {
   for (const id of ['guide', 'tokens']) {
     await at('[aria-controls=' + id + ']').click()
     await layout(id)
+    if (id === 'tokens') {
+      await at('#find-token').fill('--ens-bg')
+      assert.equal(await at('.token:visible').count(), 1)
+      const copy = at('.token:visible button')
+      await copy.click()
+      await at('.token button[data-result="ok"]').waitFor()
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'var(--ens-bg)')
+      await at('#find-token').fill('nonexistent-token')
+      await at('#token-empty:visible').waitFor()
+      await at('#find-token').fill('')
+    }
     await at('#' + id + ' .close').click()
   }
   await exerciseControls(page)

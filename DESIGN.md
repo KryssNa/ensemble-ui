@@ -15,11 +15,11 @@ The variables in [style.css](src/style.css) define the theme. Set `data-theme="l
 
 | Intent | Convention |
 | --- | --- |
-| Color | Use canvas, panel, raised, foreground and muted roles. Keep success green and error red legible with supporting text. Keep artwork out of text backgrounds. |
-| Type | System fallback, Inter when the app provides it. Use 16 px body, 14 px labels, 24 px group headings. Allow wrapping and 200% zoom. |
+| Color | Use canvas, surface, panel, raised, foreground and muted roles. Keep success green and error red legible with supporting text. Keep artwork out of text backgrounds. |
+| Type | The documentation embeds Inter. The library uses Inter when available with a system fallback. Use 16 px body, 14 px labels, 24 px group headings. Allow wrapping and 200% zoom. |
 | Space | Start at 5 px. Use 10 px between related controls, 20 px inside cards and 40 px between sections. |
 | Targets | Keep interactive hit areas at least 44 × 44 px. Primary actions start at 50 px high. Use a visible outline for keyboard focus. |
-| Shape | Use 10 px for fields, 20 px for surfaces and full rounding for isolated actions. |
+| Shape | Use 10 px for fields, 20 px for surfaces, 32 px for dialogs and full rounding for isolated actions. |
 | Motion | Use the control curve for local interactions and the surface curve for large transitions. Press takes 100 ms, a state change 200 ms and a modal or row change 300 ms. Reserve 500 ms for a whole surface. Name transition properties and avoid overshoot, staged delays and decorative loops. |
 | Reduced motion | Change position immediately. If feedback needs animation, fade opacity over the original duration. |
 | Copy | Put a brief green check and Copied on the invoked control after confirmed success. Keep its width fixed across states. Offer a manual path on failure. |
@@ -49,6 +49,8 @@ To extend the system, add the new variable inside `.ens` in [the stylesheet](src
 Use the same rail and theme preference across the homepage and catalog. The mark, active navigation and release highlights use the mint accent. Reserve display type for the homepage. Keep every result reachable by keyboard and use a direct link for each component.
 
 Keep overlays anchored as the page scrolls and the viewport changes. Limit them to the available space. Use a popover for nearby settings, a dropdown for actions and a native select for form values. A tooltip supplements an accessible button label. A toast announces one event without taking focus. Keep actions available until dismissed. Put actionable failures inline.
+
+The site shares one header, theme preference and search shortcut. At narrow widths, its three destinations move to a bottom bar. The catalog changes layout without remounting the controls. Glass surfaces use the same inset edge and blur. Browsers without backdrop filters retain opaque panels.
 
 ## Interaction contracts
 

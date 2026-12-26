@@ -50,4 +50,4 @@ npm pack
 
 Inspect the file list, examples, generated catalog and notices. Install the resulting tarball in clean React 18, Next.js App Router with React 19, and HTML fixtures. Keep all fixtures in `.qa/`. Use a UTF-8 document, strict TypeScript, development servers and production builds. Check the initial HTML before hydration, activate every example, change themes and look for browser errors. For audio use an authorized local fixture. Check idle, play, pause, seek and end.
 
-Review the complete staged diff and distribution for private information. Keep generated dependencies, test data, secrets and personal configuration out of both. The package stays private in package.json to prevent accidental registry publication.
+Review the complete staged diff and distribution for private information. Keep generated dependencies, test data, secrets and personal configuration out of both. Only publish an explicitly approved version. Run `npm publish ./ensemble-ui-<version>.tgz --dry-run --access public` against the inspected tarball first, replacing `<version>` with the release number. Check the published integrity against the tarball after release.

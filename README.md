@@ -1,6 +1,6 @@
 # Ensemble UI
 
-[Homepage](https://kryssnaa.github.io/ensemble-ui/) · [Interactive catalog](https://kryssnaa.github.io/ensemble-ui/catalog.html) · [Start with the new overlays](https://kryssnaa.github.io/ensemble-ui/catalog.html#Popover)
+[Homepage](https://kryssna.github.io/ensemble-ui/) · [Interactive catalog](https://kryssna.github.io/ensemble-ui/catalog.html) · [Start with the new overlays](https://kryssna.github.io/ensemble-ui/catalog.html#Popover)
 
 19 reusable controls and a Theme wrapper for React 18, React 19, Next.js and plain HTML. One scoped stylesheet powers every example. React is an optional peer. The HTML entry has no runtime dependencies.
 
@@ -8,10 +8,18 @@
 
 ## Install
 
+```sh
+npm install github:KryssNa/ensemble-ui
+```
+
+This installs from GitHub. For a local install, use the archive below.
+
+### Install from source
+
 From a source checkout, create an installable tarball.
 
 ```sh
-git clone https://github.com/kryssnaa/ensemble-ui.git
+git clone https://github.com/KryssNa/ensemble-ui.git
 cd ensemble-ui
 npm pack
 ```
@@ -22,7 +30,7 @@ From a neighboring application, install the file. Adjust the path if you downloa
 npm install ../ensemble-ui/ensemble-ui-0.2.0.tgz
 ```
 
-For a reproducible Git dependency, replace `COMMIT_SHA` with a reviewed full commit ID and run `npm install "github:kryssnaa/ensemble-ui#COMMIT_SHA"`. This package has no npm registry release.
+For a reproducible Git dependency, replace `COMMIT_SHA` with a reviewed full commit ID and run `npm install "github:KryssNa/ensemble-ui#COMMIT_SHA"`.
 
 ## React and Next.js
 
@@ -77,10 +85,10 @@ The new controls use the native Popover API in current browsers. The same positi
 
 | Component | Behavior |
 | --- | --- |
-| [Popover](https://kryssnaa.github.io/ensemble-ui/catalog.html#Popover) | Keep settings near their trigger. Escape restores focus. A click outside dismisses the panel without redirecting focus. |
-| [Dropdown](https://kryssnaa.github.io/ensemble-ui/catalog.html#Dropdown) | Use arrows, Home, End or type to find an enabled item. In React pass `onSelect`. HTML emits `ens:select` with `detail.value`. Add `data-ens-label` to the text span to update a native trigger label. |
-| [Tooltip](https://kryssnaa.github.io/ensemble-ui/catalog.html#Tooltip) | Name the button and supply a separate hint. Hover or focus shows the hint. Escape hides it. A tap activates the button. |
-| [Toast](https://kryssnaa.github.io/ensemble-ui/catalog.html#Toast) | Queue a confirmation with a five-second default duration. Hover or focus pauses the timer. Attach an action with `action` and `onAction` or listen for `ens:action` on the HTML trigger. Toasts with actions persist. |
+| [Popover](https://kryssna.github.io/ensemble-ui/catalog.html#Popover) | Keep settings near their trigger. Escape restores focus. A click outside dismisses the panel without redirecting focus. |
+| [Dropdown](https://kryssna.github.io/ensemble-ui/catalog.html#Dropdown) | Use arrows, Home, End or type to find an enabled item. In React pass `onSelect`. HTML emits `ens:select` with `detail.value`. Add `data-ens-label` to the text span to update a native trigger label. |
+| [Tooltip](https://kryssna.github.io/ensemble-ui/catalog.html#Tooltip) | Name the button and supply a separate hint. Hover or focus shows the hint. Escape hides it. A tap activates the button. |
+| [Toast](https://kryssna.github.io/ensemble-ui/catalog.html#Toast) | Queue a confirmation with a five-second default duration. Hover or focus pauses the timer. Attach an action with `action` and `onAction` or listen for `ens:action` on the HTML trigger. Toasts with actions persist. |
 
 ## Customize a theme
 

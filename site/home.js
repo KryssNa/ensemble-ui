@@ -39,6 +39,9 @@ function select(option) {
 function show(open) {
   input.setAttribute('aria-expanded', String(open))
   popup.hidden = !open
+  if (open) {
+    requestAnimationFrame(fitResults)
+  }
   select(null)
 }
 
@@ -91,3 +94,20 @@ finder.addEventListener('submit', (event) => {
     target.click()
   }
 })
+
+// Leave room for the keyboard and navigation when search opens on a phone.
+function fitResults() {
+  if (popup.hidden) return
+  const viewport = window.visualViewport
+  const bottom = (viewport?.height || innerHeight) + (viewport?.offsetTop || 0)
+  const nav = document.querySelector('.nav-tabs').getBoundingClientRect()
+  const field = finder.getBoundingClientRect()
+  const below = Math.min(bottom, nav.top > field.bottom ? nav.top : bottom) - field.bottom
+  const above = field.top - (viewport?.offsetTop || 0)
+  const flip = below < 160 && above > below
+  popup.classList.toggle('above', flip)
+  popup.style.setProperty('--available', Math.max(100, flip ? above : below) + 'px')
+}
+window.visualViewport?.addEventListener('resize', fitResults)
+window.visualViewport?.addEventListener('scroll', fitResults)
+window.addEventListener('scroll', fitResults, { passive: true })

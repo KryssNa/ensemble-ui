@@ -5,6 +5,7 @@
 - Added Popover, Dropdown, Tooltip and Toast in React and HTML with typed props and interactive examples.
 - Added anchored placement, keyboard menus, hoverable hints, focus restoration and individually dismissible notifications.
 - Added a React homepage with keyboard search, direct component links, shared navigation and a persistent theme preference.
+- Added live homepage previews, a compact list view, embedded Inter and responsive navigation. Updated the control surfaces, focus states, light theme and dark theme.
 - Moved the offline catalog to `docs/catalog.html`. The homepage lives at `docs/index.html`. Both pages work without a server.
 - For projects copying HTML source manually, include `src/overlays.css` and `src/overlays.js` beside the original files. The package imports remain unchanged. The new controls require the native Popover API.
 
@@ -18,4 +19,4 @@ First public source release.
 - Added cleanup for nested mounts and pending copy operations, focus restoration for removal, stable tabs across reordering and a manual copy path.
 - Added Node and browser tests, integration examples, a review of 75 Cue references and an expansion roadmap.
 
-The package is available from the source checkout or a locally packed archive. There is no registry release.
+Version 0.1.0 was distributed as source and a locally packed archive.

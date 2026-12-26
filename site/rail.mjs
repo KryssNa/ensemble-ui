@@ -1,3 +1,19 @@
+// Build both pages from the same assets, without adding a network dependency.
+export function pageAssets(read) {
+  const font = read('site/inter-latin.woff2', 'base64')
+  const typography = `@font-face {
+    font-family:Inter; font-style:normal; font-weight:100 900; font-display:swap;
+    src:url(data:font/woff2;base64,${font}) format('woff2');
+  }`
+  const native = read('src/kit.js').replace(
+    "import { mountOverlays } from './overlays.js'",
+    read('src/overlays.js').replace(/^export /gm, ''),
+  )
+  const runtime = native.replace(/^export /gm, '')
+  const style = read('src/style.css').replace("@import './overlays.css';", read('src/overlays.css'))
+  return { typography, native, runtime, style }
+}
+
 const paths = {
   home: 'M3 10 12 2l9 8v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2Z',
   components: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
@@ -12,23 +28,31 @@ const paths = {
 export const icon = (name) =>
   `<svg class="ens-rail-${name}" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`
 
-export function rail(active) {
+export function rail(active, version) {
   const item = (name, label, href) => {
-    const attrs = `title="${label}" aria-label="${label}"`
-    if (active === 'components' && ['guide', 'tokens'].includes(name)) {
-      return `<button type="button" data-ens="open" aria-controls="${name}" ${attrs}>${icon(name)}</button>`
+    const attrs = `class="nav-item nav-${name}"`
+    const content = `${icon(name)}<span>${label}</span>`
+    if (active === 'components' && name === 'tokens') {
+      return `<button type="button" data-ens="open" aria-controls="tokens" ${attrs}>${content}</button>`
     }
-    return `<a href="${href}" ${attrs}${active === name ? ' aria-current="page"' : ''}>${icon(name)}</a>`
+    return `<a href="${href}" ${attrs}${active === name ? ' aria-current="page"' : ''}>${content}</a>`
   }
-  return `<nav class="ens-rail" aria-label="Main">
-    <span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>
-    ${item('home', 'Home', './index.html')}
-    ${item('components', 'Components', './catalog.html#components')}
-    ${item('guide', 'Get started', './catalog.html#guide')}
-    ${item('tokens', 'Tokens', './catalog.html#tokens')}
-    ${item('github', 'GitHub', 'https://github.com/kryssnaa/ensemble-ui')}
-    <button type="button" id="theme" aria-label="Switch to light theme" title="Switch to light theme">${icon('sun')}${icon('moon')}</button>
-  </nav>`
+  const guide = active === 'components' ? 'href="#guide" aria-controls="guide"' : 'href="./catalog.html#guide"'
+  return `<header class="ens-top">
+    <nav class="ens-rail ens-shortcuts" aria-label="Main">
+      <a class="brand" href="./index.html"><span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>Ensemble UI<span class="version">v${version}</span></a>
+      <div class="nav-tabs">
+        ${item('home', 'Overview', './index.html')}
+        ${item('components', 'Components', './catalog.html#components')}
+        ${item('tokens', 'Tokens', './catalog.html#tokens')}
+      </div>
+      <div class="nav-actions">
+        <a class="nav-icon" href="https://github.com/KryssNa/ensemble-ui" aria-label="GitHub" title="GitHub">${icon('github')}</a>
+        <button type="button" class="nav-icon" id="theme" aria-label="Switch to light theme" title="Switch to light theme">${icon('sun')}${icon('moon')}</button>
+        <a class="quick-start" ${guide}>Get started <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+      </div>
+    </nav>
+  </header>`
 }
 
 // Keep the tab mark available in downloaded pages and at any hosting subpath.

@@ -154,4 +154,34 @@ document.addEventListener('click', (event) => {
 })
 search.value = new URLSearchParams(location.search).get('q') || ''
 filter()
+
+const viewButtons = [...document.querySelectorAll('[data-view]')]
+function setView(value) {
+  const list = value === 'list'
+  document.querySelector('.grid').classList.toggle('list', list)
+  for (const button of viewButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.view === (list ? 'list' : 'grid')))
+  }
+}
+for (const button of viewButtons) {
+  button.addEventListener('click', () => {
+    setView(button.dataset.view)
+    try {
+      localStorage.setItem('ensemble-layout', button.dataset.view)
+    } catch {}
+  })
+}
+try {
+  setView(localStorage.getItem('ensemble-layout'))
+} catch {}
 route()
+
+const tokenSearch = find('find-token')
+const tokenList = [...document.querySelectorAll('#tokens .token')]
+tokenSearch.addEventListener('input', () => {
+  const text = tokenSearch.value.trim().toLowerCase()
+  for (const row of tokenList) {
+    row.hidden = !row.dataset.key.includes(text)
+  }
+  find('token-empty').hidden = tokenList.some(row => !row.hidden)
+})
