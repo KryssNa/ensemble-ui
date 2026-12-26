@@ -1,3 +1,4 @@
+import { mountOverlays } from './overlays.js'
 /** Ensemble UI · native controls. No global listeners or network requests on import. */
 const bindings = new WeakMap()
 const copies = new WeakMap()
@@ -77,6 +78,7 @@ function selectTab(tab, own) {
 export function mount(root = document) {
   if (bindings.has(root)) return bindings.get(root)
   const lifetime = new AbortController()
+  const releaseOverlays = mountOverlays(root)
   // Nested mounts own their events. Do not double-toggle on bubbling.
   const own = (node) => {
     if (!node || !root.contains(node)) return false
@@ -191,6 +193,7 @@ export function mount(root = document) {
   const unmount = () => {
     if (lifetime.signal.aborted) return
     lifetime.abort()
+    releaseOverlays()
     root.removeEventListener('click', click)
     root.removeEventListener('keydown', keydown)
     bindings.delete(root)

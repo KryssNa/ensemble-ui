@@ -1,0 +1,2864 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Try portable React and HTML controls, explore their APIs and copy examples offline.">
+<title>Ensemble UI · Component catalog</title>
+<style>
+.ens .ens-anchor,.ens .ens-toaster { display:inline-flex; min-width:0; max-width:100% }
+.ens .ens-anchor > [aria-expanded="true"] { box-shadow:inset 0 0 0 var(--ens-stroke) var(--ens-edge) }
+.ens :is(.ens-popover,.ens-tooltip,.ens-queue) {
+  position:fixed; inset:auto; margin:0; padding:0; border:0;
+  color:var(--ens-fg); font:400 var(--ens-small)/1.5 var(--ens-font);
+  overflow-wrap:anywhere; white-space:normal; text-align:start; overscroll-behavior:contain;
+}
+.ens :is(.ens-popover,.ens-tooltip) {
+  width:max-content; max-inline-size:var(--ens-dialog); overflow:auto;
+  padding:var(--ens-pad); border-radius:var(--ens-card); background:var(--ens-panel);
+  border:var(--ens-stroke) solid var(--ens-line);
+}
+.ens :is(.ens-popover,.ens-tooltip):popover-open { animation:ens-fade var(--ens-quick) var(--ens-ease) }
+.ens .ens-popover:focus-visible,.ens .ens-menuitem:focus-visible {
+  outline:var(--ens-ring) solid var(--ens-focus); outline-offset:calc(-1 * var(--ens-ring));
+}
+.ens .ens-tooltip {
+  padding:var(--ens-gap); border-radius:var(--ens-radius);
+  background:var(--ens-fg); color:var(--ens-bg);
+}
+.ens .ens-anchor [data-ens="dropdown"]::after {
+  content:""; display:block; width:var(--ens-tight); height:var(--ens-tight);
+  border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg);
+}
+.ens .ens-dropdown { padding:var(--ens-gap) }
+.ens .ens-menuitem {
+  display:block; min-block-size:var(--ens-hit); min-inline-size:var(--ens-hit); width:100%;
+  padding:var(--ens-gap) var(--ens-pad); border:0; border-radius:var(--ens-radius);
+  cursor:pointer; text-align:start; font:inherit; font-weight:500; color:inherit;
+  background-color:transparent; overflow-wrap:anywhere; white-space:normal;
+  transition:background-color var(--ens-quick) var(--ens-ease),transform var(--ens-press) var(--ens-ease);
+}
+.ens .ens-menuitem:enabled:is(:hover,:focus-visible) { background-color:var(--ens-raised) }
+.ens .ens-menuitem:enabled:active { transform:scale(.98) }
+.ens .ens-menuitem:disabled { cursor:default; opacity:var(--ens-disabled) }
+.ens .ens-menuitem[hidden] { display:none }
+.ens .ens-announcement { position:absolute; clip-path:inset(50%); width:var(--ens-stroke); height:var(--ens-stroke); overflow:hidden }
+.ens .ens-queue:empty { display:none }
+.ens .ens-queue {
+  inset-inline-end:var(--ens-pad); bottom:max(var(--ens-pad),env(safe-area-inset-bottom));
+  width:min(var(--ens-dialog),calc(100% - var(--ens-section))); max-height:50dvh;
+  background:transparent; overflow:auto;
+}
+.ens .ens-toast {
+  display:grid; grid-template-rows:1fr; animation:ens-fade var(--ens-move) var(--ens-ease);
+  transition:grid-template-rows var(--ens-move) var(--ens-ease),opacity var(--ens-move) var(--ens-ease);
+}
+.ens .ens-toast[inert] { grid-template-rows:0fr; opacity:0 }
+.ens .ens-toast > div { overflow:hidden; min-height:0 }
+.ens .ens-toast .ens-notice {
+  display:flex; align-items:center; flex-wrap:wrap; gap:var(--ens-gap);
+  margin-top:var(--ens-gap); padding:var(--ens-gap);
+  border:var(--ens-stroke) solid var(--ens-line);
+}
+.ens .ens-toast .ens-notice > span { flex:1 1 auto; min-width:0; padding-inline:var(--ens-gap) }
+.ens .ens-toast .ens-btn { padding-inline:var(--ens-gap) }
+@media (max-width: 520px) {
+  .ens .ens-queue { inset-inline:0; margin-inline:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ens .ens-menuitem:enabled:active { transform:none; opacity:var(--ens-active) }
+  .ens .ens-menuitem,.ens .ens-toast { transition-property:opacity }
+  .ens .ens-toast[inert] { grid-template-rows:1fr }
+}
+@media (forced-colors:active) {
+  .ens :is(.ens-menuitem,.ens-popover,.ens-tooltip,.ens-toast .ens-notice) { border:var(--ens-stroke) solid ButtonText }
+  .ens .ens-menuitem:disabled { color:GrayText; opacity:1 }
+}
+
+/* Ensemble UI · load once. Theme a containing element with class="ens". */
+.ens {
+  color-scheme: dark;
+  --ens-bg: #101113;
+  --ens-panel: #1c1e21;
+  --ens-raised: #282b30;
+  --ens-fg: #f5f6f7;
+  --ens-muted: #b5bac3;
+  --ens-line: rgb(255 255 255 / .14);
+  --ens-focus: #91caff;
+  --ens-ok: #5cde9c;
+  --ens-bad: #ff9797;
+  --ens-edge: #777e89;
+  --ens-scrim: rgb(0 0 0 / .3);
+  --ens-shadow: 0 2px 40px 12px rgb(0 0 0 / .1);
+  --ens-stroke: 1px;
+  --ens-ring: 3px;
+  --ens-disabled: .6;
+  --ens-hover: .9;
+  --ens-active: .7;
+  --ens-tight: 5px;
+  --ens-section: 40px;
+  --ens-display: 56px;
+  --ens-title: 32px;
+  --ens-heading: 24px;
+  --ens-modal: 32px;
+  --ens-icon: 20px;
+  --ens-disc: 60px;
+  --ens-disc-low: #6b808e;
+  --ens-disc-high: #d7e6eb;
+  --ens-groove: rgb(0 0 0 / .22);
+  --ens-switch: 46px;
+  --ens-thumb: 22px;
+  --ens-page: 1280px;
+  --ens-reading: 650px;
+  --ens-work: 850px;
+  --ens-dialog: 430px;
+  --ens-glide: cubic-bezier(.32, .72, 0, 1);
+  --ens-font: Inter, ui-sans-serif, system-ui, sans-serif;
+  --ens-font-size: 16px;
+  --ens-small: 14px;
+  --ens-gap: 10px;
+  --ens-pad: 20px;
+  --ens-radius: 10px;
+  --ens-card: 20px;
+  --ens-round: 9999px;
+  --ens-hit: 44px;
+  --ens-height: 50px;
+  --ens-press: 100ms;
+  --ens-quick: 200ms;
+  --ens-move: 300ms;
+  --ens-stage: 500ms;
+  --ens-ease: cubic-bezier(.22, 1, .36, 1);
+  color: var(--ens-fg);
+  font: 400 var(--ens-font-size)/1.5 var(--ens-font);
+}
+.ens[data-theme="light"] {
+  color-scheme: light;
+  --ens-bg: #f7f7f5;
+  --ens-panel: #fff;
+  --ens-raised: #eaebee;
+  --ens-fg: #14171b;
+  --ens-muted: #505662;
+  --ens-line: rgb(0 0 0 / .15);
+  --ens-edge: #727782;
+  --ens-focus: #005aad;
+  --ens-ok: #067241;
+  --ens-bad: #b52d37;
+}
+.ens :where([class^="ens-"],[class*=" ens-"]),.ens .ens-toggle input::before,.ens .ens-toggle input::after { box-sizing: border-box }
+.ens :where(.ens-btn,.ens-like,.ens-tab,.ens-field,.ens-toggle input,.ens-faq summary,.ens-panel):focus-visible {
+  outline: var(--ens-ring) solid var(--ens-focus); outline-offset: var(--ens-ring);
+}
+.ens .ens-btn,.ens .ens-tab,.ens .ens-like {
+  max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal;
+  font: 500 var(--ens-small)/1.4 var(--ens-font); color: var(--ens-fg);
+  display: inline-flex; justify-content: center; align-items: center;
+  min-block-size: var(--ens-hit); min-inline-size: var(--ens-hit);
+  border: 0; border-radius: var(--ens-round); padding: var(--ens-gap) var(--ens-pad);
+  background-color: var(--ens-raised); cursor: pointer; gap: var(--ens-gap);
+  text-decoration: none; text-align: center;
+  transition: transform var(--ens-press) var(--ens-ease), background-color var(--ens-quick) var(--ens-ease),
+    color var(--ens-quick) var(--ens-ease), opacity var(--ens-quick) var(--ens-ease);
+}
+.ens .ens-btn[data-kind="primary"],.ens .ens-tab[aria-selected="true"] {
+  color: var(--ens-bg); background-color: var(--ens-fg);
+}
+.ens .ens-btn[data-kind="primary"] { min-block-size: var(--ens-height); font-size: var(--ens-font-size) }
+.ens .ens-btn[data-kind="quiet"],.ens .ens-tab { background-color: transparent }
+.ens .ens-btn[data-kind="danger"] { color: var(--ens-bad) }
+@media (hover:hover) {
+  .ens :is(.ens-btn,.ens-tab,.ens-like):not(:disabled):hover { opacity: var(--ens-hover) }
+}
+.ens :is(.ens-btn,.ens-tab,.ens-like):not(:disabled):active { transform: scale(.95) }
+.ens :is(.ens-btn,.ens-tab,.ens-like,.ens-toggle input,.ens-field):disabled { cursor: default; opacity: var(--ens-disabled) }
+.ens .ens-btn[aria-busy="true"] { cursor: progress }
+.ens .ens-copy { display: inline-grid; place-items: center; min-width: min(136px,100%) }
+.ens .ens-copy > span { grid-area: 1 / 1; display:inline-flex; gap:var(--ens-gap); align-items:center; min-width:0 }
+.ens .ens-copy > span:nth-child(2)::before { content:""; width:var(--ens-gap); height:var(--ens-tight); border:solid currentColor; border-width:0 0 2px 2px; transform:translateY(-2px) rotate(-45deg); flex:none }
+.ens .ens-copy > span:nth-child(n+2) { visibility: hidden }
+.ens .ens-copy:is([data-result="ok"],[data-result="error"]) > span:first-child { visibility: hidden }
+.ens .ens-copy[data-result="ok"] > span:nth-child(2) { visibility: visible; color: var(--ens-ok) }
+.ens .ens-copy[data-result="error"] > span:nth-child(3) { visibility: visible; color: var(--ens-bad) }
+.ens .ens-like { inline-size: var(--ens-hit); padding: 0 }
+.ens .ens-like[aria-pressed="true"] { color: var(--ens-bad) }
+.ens .ens-like svg { width: var(--ens-icon); height: var(--ens-icon); fill: none; stroke: currentColor; stroke-width: 1.8 }
+.ens .ens-like[aria-pressed="true"] svg { fill: currentColor }
+.ens .ens-stack,.ens .ens-row,.ens .ens-panel,.ens .ens-faq,.ens .ens-toggle,.ens .ens-status { overflow-wrap:anywhere }
+.ens .ens-stack > *,.ens .ens-row > * { min-width:0; max-width:100% }
+.ens .ens-stack { display: grid; gap: var(--ens-gap); min-width: 0 }
+.ens .ens-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ens-gap); min-width: 0 }
+.ens .ens-muted { color: var(--ens-muted); font-size: var(--ens-small) }
+.ens .ens-field {
+  display: block; width: 100%; min-height: var(--ens-height); min-width:0; padding: var(--ens-gap);
+  font: inherit; color: var(--ens-fg); background: var(--ens-panel); border: var(--ens-stroke) solid var(--ens-edge);
+  border-radius: var(--ens-radius);
+}
+.ens .ens-field[aria-invalid="true"] { border-color: var(--ens-bad) }
+.ens .ens-field::placeholder { color: var(--ens-muted) }
+.ens .ens-toggle { display:inline-flex; align-items:center; gap:var(--ens-gap); min-height:var(--ens-hit); cursor:pointer }
+.ens .ens-toggle input {
+  appearance:none; margin:0; width:var(--ens-switch); height:var(--ens-hit); flex:none; cursor:pointer; position:relative;
+  border-radius:var(--ens-radius); background:transparent;
+}
+.ens .ens-toggle input::before,.ens .ens-toggle input::after {
+  content:""; position:absolute; inset-block:0; left:0; margin-block:auto; border-radius:var(--ens-round);
+  width:var(--ens-switch); height:28px; background:var(--ens-muted);
+  transition:background-color var(--ens-quick) var(--ens-ease),transform var(--ens-quick) var(--ens-ease);
+}
+.ens .ens-toggle input::after { width:var(--ens-thumb); height:var(--ens-thumb); background:var(--ens-bg); left:3px }
+.ens .ens-toggle input:checked::before { background:var(--ens-ok) }
+.ens .ens-toggle input:checked::after { transform:translateX(calc(var(--ens-switch) - var(--ens-thumb) - 6px)) }
+.ens .ens-tabs { display:flex; width:fit-content; max-width:100%; flex-wrap:wrap; gap:var(--ens-tight); padding:var(--ens-tight); border-radius:var(--ens-round); background:var(--ens-raised) }
+.ens .ens-tab { padding-inline:var(--ens-gap) }
+.ens .ens-panel { padding-block:var(--ens-gap) }
+.ens .ens-panel:not([hidden]) { animation:ens-fade var(--ens-move) var(--ens-ease) }
+.ens .ens-faq { border-bottom:var(--ens-stroke) solid var(--ens-line) }
+.ens .ens-faq summary { display:flex; cursor:pointer; list-style:none; align-items:center; justify-content:space-between; gap:var(--ens-gap); min-height:var(--ens-height); font-weight:500 }
+.ens .ens-faq summary::-webkit-details-marker { display:none }
+.ens .ens-faq summary::after { content:"+"; font-size:var(--ens-heading) }
+.ens .ens-faq[open] > summary::after { content:"−" }
+.ens .ens-faq > :not(summary) { margin:0 0 var(--ens-gap); color:var(--ens-muted) }
+.ens .ens-box,.ens .ens-dialog,.ens .ens-notice,.ens .ens-empty,.ens .ens-track {
+  padding:var(--ens-pad); background:var(--ens-panel); color:var(--ens-fg); border-radius:var(--ens-card);
+  overflow-wrap:anywhere; min-width:0;
+}
+.ens .ens-dialog { border-radius:var(--ens-modal); box-shadow:var(--ens-shadow); width:min(var(--ens-dialog),calc(100% - var(--ens-section))); max-height:85dvh; border:var(--ens-stroke) solid var(--ens-line) }
+.ens .ens-dialog[open] { animation:ens-appear var(--ens-move) var(--ens-ease) }
+@keyframes ens-appear { from { opacity:0; transform:scale(.98) } to { opacity:1; transform:scale(1) } }
+@keyframes ens-fade { from { opacity:0 } to { opacity:1 } }
+.ens .ens-dialog::backdrop { background:var(--ens-scrim) }
+.ens .ens-notice { font-size:var(--ens-small) }
+.ens :is(.ens-status,.ens-notice,.ens-error)[data-tone="good"] { color:var(--ens-ok) }
+.ens :is(.ens-status,.ens-notice,.ens-error)[data-tone="bad"] { color:var(--ens-bad) }
+.ens .ens-empty { text-align:center; justify-items:center; padding-block:var(--ens-section) }
+.ens .ens-status { display:inline-flex; gap:var(--ens-gap); align-items:center; font-size:var(--ens-small) }
+.ens .ens-status::before { content:""; width:9px; height:9px; border-radius:50%; background:currentColor; flex:none }
+.ens .ens-progress { accent-color:var(--ens-ok); appearance:none; border-radius:var(--ens-round); background:var(--ens-raised); overflow:hidden; width:100%; height:12px; display:block; border:0 }
+.ens .ens-progress::-webkit-progress-bar { background:var(--ens-raised) }
+.ens .ens-progress::-webkit-progress-value { background:var(--ens-ok); border-radius:var(--ens-round) }
+.ens .ens-progress::-moz-progress-bar { background:var(--ens-ok); border-radius:var(--ens-round) }
+.ens .ens-progress:indeterminate { appearance:auto }
+.ens .ens-skeleton { display:block; height:var(--ens-height); border-radius:var(--ens-radius); background:var(--ens-raised) }
+.ens .ens-track { display:flex; flex-wrap:wrap; gap:var(--ens-gap); align-items:center }
+.ens .ens-disc {
+  width:var(--ens-disc); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle, var(--ens-bg) 0 11%, var(--ens-fg) 12% 14%, transparent 15%),
+    repeating-radial-gradient(circle, transparent 0 3px, var(--ens-groove) 3px 4px),
+    conic-gradient(from 110deg,var(--ens-disc-low),var(--ens-disc-high),var(--ens-disc-low),var(--ens-disc-high),var(--ens-disc-low));
+}
+.ens .ens-track > :nth-child(2) { flex:1 1 6em; min-width:0 }
+.ens .ens-track audio { width:100%; flex-basis:100%; min-width:0 }
+.ens .ens-undo { display:grid; grid-template-columns:minmax(0,1fr); min-height:var(--ens-height); align-items:center }
+.ens .ens-undo > * { grid-area:1/1 }
+.ens .ens-undo > button { justify-self:end; animation:ens-fade var(--ens-move) var(--ens-ease) }
+.ens .ens-fold { display:grid; grid-template-rows:1fr; opacity:1;
+  transition:grid-template-rows var(--ens-move) var(--ens-ease),opacity var(--ens-move) var(--ens-ease) }
+.ens .ens-fold > div { overflow:clip; overflow-clip-margin:calc(2 * var(--ens-ring)); min-height:0 }
+.ens .ens-fold[data-removed="true"] { grid-template-rows:0fr; opacity:0 }
+.ens :is(.ens-btn,.ens-panel,.ens-row,.ens-stack,.ens-field,.ens-toggle,.ens-progress,.ens-empty,.ens-track,.ens-tab,.ens-like,.ens-status,.ens-skeleton)[hidden] { display:none !important }
+@media (prefers-reduced-motion:reduce) {
+  .ens .ens-dialog[open] { animation-name:ens-fade }
+  .ens :is(.ens-btn,.ens-tab,.ens-like),.ens .ens-toggle input::before,.ens .ens-toggle input::after,.ens .ens-fold { transition-property:opacity }
+  .ens :is(.ens-btn,.ens-tab,.ens-like):not(:disabled):active { transform:none; opacity:var(--ens-active) }
+}
+@media (forced-colors:active) {
+  .ens .ens-toggle input,.ens .ens-progress { appearance:auto }
+  .ens .ens-toggle input::before,.ens .ens-toggle input::after { display:none }
+  .ens :is(.ens-btn,.ens-tab,.ens-like,.ens-progress) { border:1px solid ButtonText }
+  .ens .ens-tab[aria-selected="true"],.ens .ens-like[aria-pressed="true"] { outline:2px solid Highlight }
+}
+
+.ens .ens-btn[data-ens="tooltip"] { padding-inline:var(--ens-gap) }
+.ens .ens-btn[data-ens="tooltip"][aria-pressed="true"] svg { fill:currentColor; color:var(--ens-ok) }
+
+.ens .ens-rail {
+  position:fixed; inset:0 auto 0 0; z-index:5; overflow:auto;
+  display:flex; flex-direction:column; align-items:center; gap:var(--ens-gap);
+  width:calc(2 * var(--ens-section)); padding-block:var(--ens-pad);
+  background:var(--ens-bg); border-right:var(--ens-stroke) solid var(--ens-line);
+}
+.ens .ens-mark {
+  width:var(--ens-section); height:var(--ens-section); flex:none; display:flex;
+  gap:var(--ens-tight); align-items:center; justify-content:center; transform:skewX(-17deg);
+  color:var(--ens-ok); margin-bottom:var(--ens-pad);
+}
+.ens .ens-mark b { height:50%; width:6px; background:currentColor; border-radius:var(--ens-round) }
+.ens .ens-mark b:nth-child(2) { height:85% }
+.ens .ens-rail :is(a,button) {
+  flex:none; display:grid; place-items:center; width:var(--ens-hit); height:var(--ens-hit);
+  padding:0; border:none; border-radius:var(--ens-round); background:transparent;
+  color:var(--ens-muted); cursor:pointer;
+  transition:background-color var(--ens-quick) var(--ens-ease), color var(--ens-quick) var(--ens-ease),
+    transform var(--ens-press) var(--ens-ease);
+}
+.ens .ens-rail :is(a,button):hover { background:var(--ens-raised); color:var(--ens-fg) }
+.ens .ens-rail a[aria-current] { color:var(--ens-ok); background:color-mix(in srgb,var(--ens-ok) 12%,transparent) }
+.ens .ens-rail :focus-visible { outline:var(--ens-ring) solid var(--ens-focus); outline-offset:var(--ens-stroke) }
+.ens .ens-rail a:last-of-type { margin-top:auto }
+.ens .ens-rail svg {
+  width:var(--ens-icon); height:var(--ens-icon); stroke:currentColor; fill:none;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
+.ens[data-theme="light"] .ens-rail-sun,.ens:not([data-theme="light"]) .ens-rail-moon { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .ens .ens-rail :is(a,button):active { transform:scale(.95) }
+}
+@media (max-width:700px) {
+  .ens .ens-rail {
+    inset:auto 0 0; flex-direction:row; justify-content:space-evenly; gap:0;
+    width:auto; border:0; border-top:var(--ens-stroke) solid var(--ens-line);
+    padding-block:var(--ens-gap) calc(var(--ens-gap) + env(safe-area-inset-bottom));
+  }
+  .ens .ens-rail a:last-of-type { margin:0 }
+  .ens .ens-rail .ens-mark { display:none }
+}
+
+/* Foreground and background must change together during a theme switch. */
+.ens[data-switching-theme] * { transition-property:opacity !important }
+
+/* The catalog owns its page. Only src/style.css ships as component CSS. */
+body.ens { margin:0; background:var(--ens-bg); --catalog-dots:color-mix(in srgb,var(--ens-fg) 9%,transparent); }
+.ens .library { width:min(var(--ens-page),100% - 2 * var(--ens-section)); margin:auto }
+.ens :where(.library,.reference) :where(h1,h2,h3,p) { margin:0; overflow-wrap:anywhere }
+.ens :where(.library,.reference) :where(h1,h2,h3) { font-weight:600; line-height:1.25; letter-spacing:-.025em }
+.ens .library h1 { font-size:var(--ens-title); letter-spacing:-.04em }
+.ens .library h2,.ens .reference h3 { font-size:var(--ens-font-size) }
+.ens .library a { min-width:var(--ens-hit); color:inherit; text-decoration:none; display:inline-flex; align-items:center; min-height:var(--ens-hit); gap:var(--ens-gap) }
+.ens .library a:hover { text-decoration:underline; text-underline-offset:var(--ens-tight) }
+.ens :is(.utility,.library a,.reference summary,.reference pre):focus-visible { outline:var(--ens-ring) solid var(--ens-focus); outline-offset:var(--ens-ring) }
+.ens :where(.mast,.brand,.filters,.head,.groups,.caption,.library footer,.reference header,.tools,.utility) {
+  display:flex; align-items:center; gap:var(--ens-gap);
+}
+.ens :where(.mast,.filters,.caption,.library footer,.reference header) { justify-content:space-between }
+.ens .mast { min-height:calc(2 * var(--ens-section)); border-bottom:var(--ens-stroke) solid var(--ens-line) }
+.ens .brand { font-weight:650; letter-spacing:-.02em; white-space:nowrap }
+.ens .version,.ens #results { font-size:var(--ens-small); color:var(--ens-muted); font-weight:500; letter-spacing:normal; font-variant-numeric:tabular-nums }
+.ens .icon { width:var(--ens-icon); height:var(--ens-icon); stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.ens .utility {
+  box-sizing:border-box; font:500 var(--ens-small)/1.4 var(--ens-font);
+  cursor:pointer; border:0; background:transparent; color:var(--ens-muted);
+  min-height:var(--ens-hit); min-width:var(--ens-hit); justify-content:center;
+  border-radius:var(--ens-round); padding:var(--ens-tight) var(--ens-gap);
+  transition:background-color var(--ens-quick) var(--ens-ease), color var(--ens-quick) var(--ens-ease), transform var(--ens-press) var(--ens-ease);
+}
+.ens .utility:hover { color:var(--ens-fg); background:var(--ens-raised) }
+.ens .utility:active { transform:scale(.95) }
+.ens .head { margin:var(--ens-section) 0 var(--ens-pad) }
+.ens #results { background:var(--ens-raised); border-radius:var(--ens-round); padding-inline:var(--ens-gap); line-height:2 }
+.ens .filters { margin-bottom:var(--ens-pad) }
+.ens .groups { gap:var(--ens-tight) }
+.ens .groups .utility { padding-inline:var(--ens-pad) }
+.ens #category { display:none }
+.ens .search { width:min(100%, 320px); position:relative; display:flex; align-items:center; min-width:0 }
+.ens .search :where(.icon,kbd) { position:absolute; color:var(--ens-muted); pointer-events:none }
+.ens .search .icon { left:var(--ens-gap) }
+.ens .search kbd { right:var(--ens-gap); padding-inline:var(--ens-tight); font-size:var(--ens-small); border:var(--ens-stroke) solid var(--ens-line); border-radius:var(--ens-tight) }
+.ens #search { min-height:var(--ens-hit); font-size:var(--ens-small); padding-inline:var(--ens-section) var(--ens-gap); background:var(--ens-panel); border-color:var(--ens-line) }
+.ens .search:focus-within kbd,.ens #search:not(:placeholder-shown)+kbd { display:none }
+.ens .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ens-pad) }
+.ens .entry {
+  min-width:0; display:grid; grid-template-rows:1fr auto; padding:var(--ens-tight); box-sizing:border-box;
+  border:var(--ens-stroke) solid var(--ens-line); border-radius:var(--ens-card);
+  background:var(--ens-panel); scroll-margin-top:var(--ens-pad)
+}
+.ens .entry[hidden] { display:none }
+.ens .entry:target { outline:2px solid var(--ens-focus) }
+.ens .preview {
+  display:grid; place-items:center; grid-template-columns:minmax(0,1fr); box-sizing:border-box;
+  border-radius:calc(var(--ens-card) - var(--ens-tight)); min-height:220px; padding:var(--ens-pad);
+  background-color:var(--ens-bg); background-image:radial-gradient(var(--catalog-dots) 1px, transparent 1px);
+  background-size:var(--ens-pad) var(--ens-pad); background-position:center;
+}
+.ens .sample { min-width:0; width:100%; overflow-wrap:anywhere; max-width:340px }
+.ens .sample > :is(.ens-row,.ens-toggle,.ens-tabs,.ens-status,.ens-like,button[data-ens=open]) { display:flex; margin-inline:auto; justify-content:center }
+.ens .sample > .ens-panel { text-align:center; font-size:var(--ens-small); color:var(--ens-muted) }
+.ens .sample > :is(.ens-stack,[data-faq],.ens-undo) { max-width:280px; margin:auto }
+.ens .sample .ens-fold .ens-row { justify-content:space-between }
+.ens .caption { padding:var(--ens-tight) var(--ens-gap) 0 var(--ens-pad); grid-row:2 }
+.ens .caption h2 { min-width:0; letter-spacing:-.015em }
+.ens .caption .utility { gap:var(--ens-tight) }
+.ens .library footer { padding-block:var(--ens-section); font-size:var(--ens-small); color:var(--ens-muted) }
+.ens .reference { width:min(var(--ens-reading),100% - var(--ens-section)); max-height:90dvh; overscroll-behavior:contain; overflow:auto }
+.ens:has(dialog[open]) { overflow:hidden }
+.ens .reference header h2 { font-size:var(--ens-heading) }
+.ens .reference :where(h3,p,.preview,.ens-tabs,.tools) { margin-block:var(--ens-gap) }
+.ens .reference .preview { min-height:150px }
+.ens .reference p,.ens .hint { font-size:var(--ens-small); color:var(--ens-muted) }
+.ens .reference .tools { flex-wrap:wrap }
+.ens .reference .ens-tab { flex:auto }
+.ens .reference .ens-panel { padding-block:0 }
+.ens .reference pre,.ens .props,.ens .token { font:var(--ens-small)/1.6 ui-monospace,monospace; overflow-wrap:anywhere; white-space:pre-wrap }
+.ens .reference pre { max-height:45dvh; overflow:auto; margin:0 0 var(--ens-gap); padding:var(--ens-pad); background:var(--ens-bg); border-radius:var(--ens-radius) }
+.ens .part,.ens .token { border-top:var(--ens-stroke) solid var(--ens-line) }
+.ens .part summary { font-size:var(--ens-small); min-height:var(--ens-hit); line-height:var(--ens-hit); cursor:pointer }
+.ens .token { display:flex; flex-wrap:wrap; gap:var(--ens-gap); padding-block:var(--ens-gap) }
+.ens .token code { flex:1 1 12em; color:var(--ens-muted) }
+@media (max-width:1100px) {
+  .ens .library { width:calc(100% - var(--ens-section)) }
+  .ens .grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ens .groups .utility { padding-inline:var(--ens-gap) }
+}
+@media (max-width:850px) {
+  .ens .search kbd { display:none }
+}
+@media (max-width:700px) {
+  .ens .mast { min-height:calc(3 * var(--ens-pad)) }
+  .ens .head { margin-block:var(--ens-pad) }
+  .ens .grid { grid-template-columns:minmax(0,1fr) }
+  .ens .preview { min-height:180px; padding:var(--ens-gap) }
+  .ens .sample .ens-track { padding:var(--ens-gap); --ens-disc:var(--ens-hit) }
+  .ens .reference { width:calc(100% - var(--ens-pad)); padding:var(--ens-gap) }
+  .ens .reference pre { padding:var(--ens-gap) }
+  .ens .reference header { padding-left:var(--ens-gap) }
+  .ens .search .ens-field#search { font-size:var(--ens-font-size) }
+}
+@media (max-width:430px) {
+  .ens .library { width:calc(100% - var(--ens-pad)) }
+  .ens .caption { padding-left:var(--ens-gap) }
+}
+@media (max-width:380px) {
+  .ens .brand { gap:var(--ens-tight) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ens .utility { transition-property:opacity }
+  .ens .utility:active { transform:none; opacity:var(--ens-active) }
+}
+
+/* Site shell and responsive catalog. */
+body.ens { padding-inline-start:calc(2 * var(--ens-section)) }
+.ens .library .brand { color:var(--ens-fg); text-decoration:none }
+.ens .brand .ens-mark { display:none; margin:0 }
+.ens .head { justify-content:space-between }
+.ens .total { display:flex; gap:var(--ens-gap); align-items:center }
+.ens .library .quick-start { border:var(--ens-stroke) solid var(--ens-line); padding-inline:var(--ens-pad); text-decoration:none }
+.ens .caption h2 { display:flex; align-items:center; gap:var(--ens-gap); flex-wrap:wrap; row-gap:0 }
+.ens .fresh { color:var(--ens-ok); font:500 var(--ens-small)/1.4 var(--ens-font); letter-spacing:normal }
+.ens .fresh::before { content:""; display:inline-block; vertical-align:middle; width:var(--ens-tight); height:var(--ens-tight); border-radius:var(--ens-round); margin-inline-end:var(--ens-tight); background:currentColor }
+.ens .entry[data-group="Overlays"] .sample { display:flex; justify-content:center }
+.ens .groups [aria-pressed=true] { color:var(--ens-ok); background:color-mix(in srgb,var(--ens-ok) 12%,transparent) }
+.ens .entry[data-group="Overlays"] > .preview { background-image:radial-gradient(var(--catalog-dots) 1px, transparent 1px),radial-gradient(ellipse at center, color-mix(in srgb,var(--ens-ok) 7%,transparent),transparent 75%); background-size:var(--ens-pad) var(--ens-pad),100% 100% }
+@media(min-width:1350px) {
+  .ens .grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .ens .sample .ens-track { --ens-disc:var(--ens-hit); padding:var(--ens-gap) }
+  .ens .preview { padding:var(--ens-gap); min-height:200px }
+}
+@media(max-width:850px) {
+  .ens .groups { flex-wrap:wrap }
+  .ens #category { display:none }
+  .ens .search { flex:0 1 280px }
+}
+@media(max-width:700px) {
+  body.ens { padding-inline-start:0; padding-bottom:calc(2 * var(--ens-section) + env(safe-area-inset-bottom)) }
+  .ens .brand .ens-mark { display:flex }
+  .ens .head { flex-wrap:wrap; margin-bottom:var(--ens-gap) }
+  .ens .search { flex:1 1 100% }
+  .ens #category { display:block; width:100%; max-width:none }
+  .ens .library .quick-start { padding-inline:var(--ens-gap); gap:var(--ens-tight) }
+  .ens .ens-queue { bottom:calc(2 * var(--ens-section) + env(safe-area-inset-bottom)) }
+  .ens .entry { scroll-margin-bottom:calc(2 * var(--ens-section)) }
+  .ens .library :is(input,button,a,summary,select) { scroll-margin-bottom:calc(2 * var(--ens-section)) }
+}
+
+</style>
+</head>
+<body class="ens" data-theme="dark">
+<div id="components"></div>
+<nav class="ens-rail" aria-label="Main">
+    <span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>
+    <a href="./index.html" title="Home" aria-label="Home"><svg class="ens-rail-home" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2Z"/></svg></a>
+    <a href="./catalog.html#components" title="Components" aria-label="Components" aria-current="page"><svg class="ens-rail-components" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a>
+    <button type="button" data-ens="open" aria-controls="guide" title="Get started" aria-label="Get started"><svg class="ens-rail-guide" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg></button>
+    <button type="button" data-ens="open" aria-controls="tokens" title="Tokens" aria-label="Tokens"><svg class="ens-rail-tokens" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button>
+    <a href="https://github.com/kryssnaa/ensemble-ui" title="GitHub" aria-label="GitHub"><svg class="ens-rail-github" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-3q0-2 1-3C5 16 3 14 3 10q0-2 2-4L4.8 2.5Q7 2.5 9 4q3-.8 6 0 2-1.5 4.2-1.5L19 6q2 2 2 4c0 4-2 6-7 6q1 1 1 3v3M9 20c-5 1-4-3-7-3"/></svg></a>
+    <button type="button" id="theme" aria-label="Switch to light theme" title="Switch to light theme"><svg class="ens-rail-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg><svg class="ens-rail-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9 9 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/></svg></button>
+  </nav>
+<div class="library" id="top">
+  <header class="mast">
+    <a class="brand" href="./index.html"><span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>Ensemble UI <span class="version">v0.2.0</span></a>
+    <a class="utility quick-start" href="#guide"><svg class="icon icon-guide" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg> Get started</a>
+  </header>
+  <main>
+    <div class="head"><div class="total"><h1>Components</h1><span id="results" role="status">19</span></div>
+    <label class="search"><svg class="icon icon-search" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6"/></svg><input class="ens-field" type="search" aria-label="Search components" placeholder="Search components" id="search"><kbd>/</kbd></label></div>
+    <div class="filters">
+      <div class="groups" role="group" aria-label="Filter by category"><button type="button" class="utility" data-filter="All" aria-pressed="true">All</button><button type="button" class="utility" data-filter="Overlays" aria-pressed="false">Overlays</button><button type="button" class="utility" data-filter="Actions" aria-pressed="false">Actions</button><button type="button" class="utility" data-filter="Inputs" aria-pressed="false">Inputs</button><button type="button" class="utility" data-filter="Navigation" aria-pressed="false">Navigation</button><button type="button" class="utility" data-filter="Feedback" aria-pressed="false">Feedback</button><button type="button" class="utility" data-filter="Media" aria-pressed="false">Media</button></div>
+      <select id="category" class="ens-field" aria-label="Category"><option>All</option><option>Overlays</option><option>Actions</option><option>Inputs</option><option>Navigation</option><option>Feedback</option><option>Media</option></select>
+
+    </div>
+    <div class="grid"><article class="entry" data-group="Overlays" id="Popover" aria-labelledby="Popover-title">
+    <div class="preview"><div class="sample"><span class="ens-anchor">
+  <button type="button" class="ens-btn" data-ens="popover" aria-expanded="false" aria-controls="display-options">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
+    </svg>
+    View options
+  </button>
+  <div class="ens-popover" id="display-options" popover="manual" role="group" aria-label="View options">
+    <div class="ens-stack">
+      <strong>Library view</strong>
+      <label class="ens-toggle"><input type="checkbox" role="switch" checked>Show artwork</label>
+      <label class="ens-toggle"><input type="checkbox" role="switch">Compact rows</label>
+      <button type="button" class="ens-btn" data-ens="dismiss">Done</button>
+    </div>
+  </div>
+</span></div></div>
+    <div class="caption"><h2 id="Popover-title"><a href="#Popover">Popover</a><span class="fresh">New</span></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Popover" aria-haspopup="dialog" aria-controls="Popover-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Popover-docs" aria-labelledby="Popover-heading">
+      <header><h2 id="Popover-heading">Popover</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Keep view settings beside the button that opens them. Changes stay in this preview.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Popover-choice-0" role="tab" aria-selected="true" aria-controls="Popover-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Popover-choice-1" role="tab" aria-selected="false" aria-controls="Popover-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Popover-choice-2" role="tab" aria-selected="false" aria-controls="Popover-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Popover-panel-0" role="tabpanel" aria-labelledby="Popover-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Popover-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Popover-react">'use client'
+import { useState } from 'react'
+import { Theme, Popover, Button, Switch } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function PopoverExample() {
+  const [artwork, setArtwork] = useState(true)
+  const [compact, setCompact] = useState(false)
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Popover trigger={&lt;&gt;
+        &lt;svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"&gt;
+          &lt;path d="M3 7h4m6 0h8M3 17h8m6 0h4"/&gt;&lt;circle cx="10" cy="7" r="3"/&gt;&lt;circle cx="14" cy="17" r="3"/&gt;
+        &lt;/svg&gt;
+        View options
+      &lt;/&gt;}&gt;
+        &lt;div className="ens-stack"&gt;
+          &lt;strong&gt;Library view&lt;/strong&gt;
+          &lt;Switch label="Show artwork" checked={artwork} onChange={setArtwork} /&gt;
+          &lt;Switch label="Compact rows" checked={compact} onChange={setCompact} /&gt;
+          &lt;Button kind="secondary" data-ens="dismiss"&gt;Done&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/Popover&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Popover-panel-1" role="tabpanel" aria-labelledby="Popover-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Popover-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Popover-html">&lt;span class="ens-anchor"&gt;
+  &lt;button type="button" class="ens-btn" data-ens="popover" aria-expanded="false" aria-controls="display-options"&gt;
+    &lt;svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"&gt;
+      &lt;path d="M3 7h4m6 0h8M3 17h8m6 0h4"/&gt;&lt;circle cx="10" cy="7" r="3"/&gt;&lt;circle cx="14" cy="17" r="3"/&gt;
+    &lt;/svg&gt;
+    View options
+  &lt;/button&gt;
+  &lt;div class="ens-popover" id="display-options" popover="manual" role="group" aria-label="View options"&gt;
+    &lt;div class="ens-stack"&gt;
+      &lt;strong&gt;Library view&lt;/strong&gt;
+      &lt;label class="ens-toggle"&gt;&lt;input type="checkbox" role="switch" checked&gt;Show artwork&lt;/label&gt;
+      &lt;label class="ens-toggle"&gt;&lt;input type="checkbox" role="switch"&gt;Compact rows&lt;/label&gt;
+      &lt;button type="button" class="ens-btn" data-ens="dismiss"&gt;Done&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/span&gt;</code></pre></div></div><div class="ens-panel" id="Popover-panel-2" role="tabpanel" aria-labelledby="Popover-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">trigger: ReactNode · children · disabled = false</p><h3>Usage and accessibility</h3><p>Use a nonmodal panel for nearby settings. Escape returns focus. Clicking elsewhere dismisses it without stealing focus. Use data-ens="dismiss" on a button inside the panel.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Overlays" id="Dropdown" aria-labelledby="Dropdown-title">
+    <div class="preview"><div class="sample"><span class="ens-anchor">
+  <button type="button" class="ens-btn" data-ens="dropdown" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu">
+    <span data-ens-label>Newest first</span>
+  </button>
+  <div class="ens-popover ens-dropdown" popover="manual" id="sort-menu" role="menu" aria-label="Sort by">
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="new">Newest first</button>
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="old">Oldest first</button>
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="popular" disabled>Most played</button>
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="title">Title</button>
+  </div>
+</span></div></div>
+    <div class="caption"><h2 id="Dropdown-title"><a href="#Dropdown">Dropdown</a><span class="fresh">New</span></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Dropdown" aria-haspopup="dialog" aria-controls="Dropdown-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Dropdown-docs" aria-labelledby="Dropdown-heading">
+      <header><h2 id="Dropdown-heading">Dropdown</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Choose a sort order. Try the arrow keys or type the first letters of a menu item.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Dropdown-choice-0" role="tab" aria-selected="true" aria-controls="Dropdown-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Dropdown-choice-1" role="tab" aria-selected="false" aria-controls="Dropdown-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Dropdown-choice-2" role="tab" aria-selected="false" aria-controls="Dropdown-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Dropdown-panel-0" role="tabpanel" aria-labelledby="Dropdown-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Dropdown-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Dropdown-react">'use client'
+import { useState } from 'react'
+import { Theme, Dropdown } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function DropdownExample() {
+  const [sort, setSort] = useState('Newest first')
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Dropdown label={sort} items={[
+        { value: 'Newest first', label: 'Newest first' },
+        { value: 'Oldest first', label: 'Oldest first' },
+        { value: 'Most played', label: 'Most played', disabled: true },
+        { value: 'Title', label: 'Title' },
+      ]} onSelect={setSort} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Dropdown-panel-1" role="tabpanel" aria-labelledby="Dropdown-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Dropdown-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Dropdown-html">&lt;span class="ens-anchor"&gt;
+  &lt;button type="button" class="ens-btn" data-ens="dropdown" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu"&gt;
+    &lt;span data-ens-label&gt;Newest first&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="ens-popover ens-dropdown" popover="manual" id="sort-menu" role="menu" aria-label="Sort by"&gt;
+    &lt;button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="new"&gt;Newest first&lt;/button&gt;
+    &lt;button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="old"&gt;Oldest first&lt;/button&gt;
+    &lt;button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="popular" disabled&gt;Most played&lt;/button&gt;
+    &lt;button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="title"&gt;Title&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/span&gt;</code></pre></div></div><div class="ens-panel" id="Dropdown-panel-2" role="tabpanel" aria-labelledby="Dropdown-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">label: string · items: { value, label, disabled? }[] · onSelect(value) · disabled = false</p><h3>Usage and accessibility</h3><p>Use string labels and unique string values. Arrows, Home, End and typing move focus. Enter or Space selects. HTML emits ens:select with detail.value. For a named form field use a native select.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Overlays" id="Tooltip" aria-labelledby="Tooltip-title">
+    <div class="preview"><div class="sample"><span class="ens-anchor">
+  <button type="button" class="ens-btn" aria-label="Bookmark" aria-pressed="false" aria-describedby="bookmark-hint" data-ens="tooltip" data-kind="quiet"
+    onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">
+    <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+  </button>
+  <span class="ens-tooltip" popover="manual" role="tooltip" id="bookmark-hint">Keep this track in your library</span>
+</span></div></div>
+    <div class="caption"><h2 id="Tooltip-title"><a href="#Tooltip">Tooltip</a><span class="fresh">New</span></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Tooltip" aria-haspopup="dialog" aria-controls="Tooltip-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Tooltip-docs" aria-labelledby="Tooltip-heading">
+      <header><h2 id="Tooltip-heading">Tooltip</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Hover or focus the bookmark for a hint. Press the button to change its state.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Tooltip-choice-0" role="tab" aria-selected="true" aria-controls="Tooltip-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Tooltip-choice-1" role="tab" aria-selected="false" aria-controls="Tooltip-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Tooltip-choice-2" role="tab" aria-selected="false" aria-controls="Tooltip-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Tooltip-panel-0" role="tabpanel" aria-labelledby="Tooltip-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Tooltip-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Tooltip-react">'use client'
+import { useState } from 'react'
+import { Theme, Tooltip } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function TooltipExample() {
+  const [saved, setSaved] = useState(false)
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Tooltip label="Bookmark" tip="Keep this track in your library"
+        pressed={saved} onClick={() =&gt; setSaved(!saved)}&gt;
+        &lt;svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"&gt;
+          &lt;path d="M6 3h12v18l-6-4-6 4z"/&gt;
+        &lt;/svg&gt;
+      &lt;/Tooltip&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Tooltip-panel-1" role="tabpanel" aria-labelledby="Tooltip-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Tooltip-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Tooltip-html">&lt;span class="ens-anchor"&gt;
+  &lt;button type="button" class="ens-btn" aria-label="Bookmark" aria-pressed="false" aria-describedby="bookmark-hint" data-ens="tooltip" data-kind="quiet"
+    onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))"&gt;
+    &lt;svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"&gt;&lt;path d="M6 3h12v18l-6-4-6 4z"/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;span class="ens-tooltip" popover="manual" role="tooltip" id="bookmark-hint"&gt;Keep this track in your library&lt;/span&gt;
+&lt;/span&gt;</code></pre></div></div><div class="ens-panel" id="Tooltip-panel-2" role="tabpanel" aria-labelledby="Tooltip-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">label: string · tip: string · children · pressed?: boolean · onClick? · disabled = false</p><h3>Usage and accessibility</h3><p>Name the icon independently of the hint. Hover or focus reveals the text and Escape hides it. Keep actions on the button so touch users can use it directly.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Overlays" id="Toast" aria-labelledby="Toast-title">
+    <div class="preview"><div class="sample"><div class="ens-toaster">
+  <button type="button" class="ens-btn" data-ens="toast" data-message="Added to queue" data-tone="good" data-duration="5000">Show toast</button>
+  <div class="ens-queue"></div>
+</div></div></div>
+    <div class="caption"><h2 id="Toast-title"><a href="#Toast">Toast</a><span class="fresh">New</span></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Toast" aria-haspopup="dialog" aria-controls="Toast-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Toast-docs" aria-labelledby="Toast-heading">
+      <header><h2 id="Toast-heading">Toast</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Show a short confirmation. Trigger several, then hover or focus one to pause its timer.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Toast-choice-0" role="tab" aria-selected="true" aria-controls="Toast-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Toast-choice-1" role="tab" aria-selected="false" aria-controls="Toast-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Toast-choice-2" role="tab" aria-selected="false" aria-controls="Toast-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Toast-panel-0" role="tabpanel" aria-labelledby="Toast-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Toast-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Toast-react">'use client'
+import { Theme, Toast } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function ToastExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Toast trigger="Show toast" message="Added to queue" tone="good" duration={5000} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Toast-panel-1" role="tabpanel" aria-labelledby="Toast-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Toast-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Toast-html">&lt;div class="ens-toaster"&gt;
+  &lt;button type="button" class="ens-btn" data-ens="toast" data-message="Added to queue" data-tone="good" data-duration="5000"&gt;Show toast&lt;/button&gt;
+  &lt;div class="ens-queue"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="Toast-panel-2" role="tabpanel" aria-labelledby="Toast-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">trigger: ReactNode · message: string · tone = info | good | bad · duration = 5000 ms · action?: string · onAction?()</p><h3>Usage and accessibility</h3><p>Use short nonblocking confirmations. Actions persist until activation or dismissal. HTML emits ens:action from the trigger. Hover and focus pause the timer. Use Notice for errors requiring recovery.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Media" id="TrackCard" aria-labelledby="TrackCard-title">
+    <div class="preview"><div class="sample"><article class="ens-track">
+  <div class="ens-disc" aria-hidden="true"></div>
+  <div><strong>North window</strong><div class="ens-muted">Field recordings</div></div>
+  <button type="button" class="ens-like" data-ens="like" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 13C-2 7 6 0 12 6c6-6 14 1 8.2 7Z"/></svg></button>
+</article></div></div>
+    <div class="caption"><h2 id="TrackCard-title"><a href="#TrackCard">TrackCard</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for TrackCard" aria-haspopup="dialog" aria-controls="TrackCard-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="TrackCard-docs" aria-labelledby="TrackCard-heading">
+      <header><h2 id="TrackCard-heading">TrackCard</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>A disc, title and artist. Supply your own audio URL to reveal native controls. The heart is independent of playback.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="TrackCard-choice-0" role="tab" aria-selected="true" aria-controls="TrackCard-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="TrackCard-choice-1" role="tab" aria-selected="false" aria-controls="TrackCard-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="TrackCard-choice-2" role="tab" aria-selected="false" aria-controls="TrackCard-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="TrackCard-panel-0" role="tabpanel" aria-labelledby="TrackCard-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="TrackCard-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="TrackCard-react">'use client'
+import { useState } from 'react'
+import { Theme, TrackCard, LikeButton } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function TrackCardExample() {
+  const [liked, setLiked] = useState(false)
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;TrackCard title="North window" artist="Field recordings"
+        action={&lt;LikeButton pressed={liked} onChange={setLiked} /&gt;} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="TrackCard-panel-1" role="tabpanel" aria-labelledby="TrackCard-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="TrackCard-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="TrackCard-html">&lt;article class="ens-track"&gt;
+  &lt;div class="ens-disc" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div&gt;&lt;strong&gt;North window&lt;/strong&gt;&lt;div class="ens-muted"&gt;Field recordings&lt;/div&gt;&lt;/div&gt;
+  &lt;button type="button" class="ens-like" data-ens="like" aria-pressed="false" aria-label="Like"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 21 3.8 13C-2 7 6 0 12 6c6-6 14 1 8.2 7Z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/article&gt;</code></pre></div></div><div class="ens-panel" id="TrackCard-panel-2" role="tabpanel" aria-labelledby="TrackCard-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">title: string · artist: string · src?: string · action?: ReactNode</p><h3>Usage and accessibility</h3><p>Use a recording you can share. Supplying src adds native controls with no autoplay. Omit it if another player owns playback. Label the separate action.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Navigation" id="Tabs" aria-labelledby="Tabs-title">
+    <div class="preview"><div class="sample"><div role="tablist" class="ens-tabs" aria-label="Library">
+  <button type="button" role="tab" class="ens-tab" data-ens="tab" id="track-tab" aria-selected="true" aria-controls="track-list">Tracks</button>
+  <button type="button" role="tab" class="ens-tab" data-ens="tab" id="album-tab" aria-selected="false" aria-controls="album-list" tabindex="-1">Albums</button>
+</div>
+<div id="track-list" class="ens-panel" role="tabpanel" aria-labelledby="track-tab" tabindex="0">North window · 3:12</div>
+<div id="album-list" class="ens-panel" role="tabpanel" aria-labelledby="album-tab" tabindex="0" hidden>Field recordings · 8 tracks</div></div></div>
+    <div class="caption"><h2 id="Tabs-title"><a href="#Tabs">Tabs</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Tabs" aria-haspopup="dialog" aria-controls="Tabs-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Tabs-docs" aria-labelledby="Tabs-heading">
+      <header><h2 id="Tabs-heading">Tabs</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Use Left, Right, Home or End. Each tab controls one panel. Give every group its own IDs in HTML.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Tabs-choice-0" role="tab" aria-selected="true" aria-controls="Tabs-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Tabs-choice-1" role="tab" aria-selected="false" aria-controls="Tabs-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Tabs-choice-2" role="tab" aria-selected="false" aria-controls="Tabs-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Tabs-panel-0" role="tabpanel" aria-labelledby="Tabs-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Tabs-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Tabs-react">'use client'
+import { Theme, Tabs } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function TabsExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Tabs label="Library" items={[
+        { id: 'tracks', label: 'Tracks', content: 'North window · 3:12' },
+        { id: 'albums', label: 'Albums', content: 'Field recordings · 8 tracks' }
+      ]} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Tabs-panel-1" role="tabpanel" aria-labelledby="Tabs-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Tabs-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Tabs-html">&lt;div role="tablist" class="ens-tabs" aria-label="Library"&gt;
+  &lt;button type="button" role="tab" class="ens-tab" data-ens="tab" id="track-tab" aria-selected="true" aria-controls="track-list"&gt;Tracks&lt;/button&gt;
+  &lt;button type="button" role="tab" class="ens-tab" data-ens="tab" id="album-tab" aria-selected="false" aria-controls="album-list" tabindex="-1"&gt;Albums&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="track-list" class="ens-panel" role="tabpanel" aria-labelledby="track-tab" tabindex="0"&gt;North window · 3:12&lt;/div&gt;
+&lt;div id="album-list" class="ens-panel" role="tabpanel" aria-labelledby="album-tab" tabindex="0" hidden&gt;Field recordings · 8 tracks&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="Tabs-panel-2" role="tabpanel" aria-labelledby="Tabs-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">label: string · items: { id, label, content, disabled? }[] · initial = 0</p><h3>Usage and accessibility</h3><p>Use unique string IDs. Selection follows the item across reordering. Left, Right, Home and End skip disabled tabs. Tab moves into the panel. Use links for routes.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Actions" id="CopyButton" aria-labelledby="CopyButton-title">
+    <div class="preview"><div class="sample"><div class="ens-row">
+  <span id="track-title">North window</span>
+  <button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="track-title" aria-live="polite"><span>Copy title</span><span>Copied</span><span>Copy failed</span></button>
+</div></div></div>
+    <div class="caption"><h2 id="CopyButton-title"><a href="#CopyButton">CopyButton</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for CopyButton" aria-haspopup="dialog" aria-controls="CopyButton-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="CopyButton-docs" aria-labelledby="CopyButton-heading">
+      <header><h2 id="CopyButton-heading">CopyButton</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Copy the title. Success and failure appear on the pressed button. On a blocked write, select the visible text manually.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="CopyButton-choice-0" role="tab" aria-selected="true" aria-controls="CopyButton-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="CopyButton-choice-1" role="tab" aria-selected="false" aria-controls="CopyButton-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="CopyButton-choice-2" role="tab" aria-selected="false" aria-controls="CopyButton-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="CopyButton-panel-0" role="tabpanel" aria-labelledby="CopyButton-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="CopyButton-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="CopyButton-react">'use client'
+import { Theme, CopyButton } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function CopyButtonExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;div className="ens-row"&gt;
+        &lt;span&gt;North window&lt;/span&gt;
+        &lt;CopyButton text="North window" label="Copy title" /&gt;
+      &lt;/div&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="CopyButton-panel-1" role="tabpanel" aria-labelledby="CopyButton-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="CopyButton-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="CopyButton-html">&lt;div class="ens-row"&gt;
+  &lt;span id="track-title"&gt;North window&lt;/span&gt;
+  &lt;button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="track-title" aria-live="polite"&gt;&lt;span&gt;Copy title&lt;/span&gt;&lt;span&gt;Copied&lt;/span&gt;&lt;span&gt;Copy failed&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="CopyButton-panel-2" role="tabpanel" aria-labelledby="CopyButton-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">text: string · label = Copy · disabled = false · onError(text)</p><h3>Usage and accessibility</h3><p>The clipboard must confirm a write. Keep the source selectable and offer a manual path on failure. Repeated presses during a write are ignored.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Actions" id="Button" aria-labelledby="Button-title">
+    <div class="preview"><div class="sample"><div class="ens-row">
+  <button type="button" class="ens-btn" data-kind="primary" onclick="this.textContent='Saved'; this.disabled=true">Save draft</button>
+  <button type="button" class="ens-btn" disabled>Publish</button>
+</div></div></div>
+    <div class="caption"><h2 id="Button-title"><a href="#Button">Button</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Button" aria-haspopup="dialog" aria-controls="Button-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Button-docs" aria-labelledby="Button-heading">
+      <header><h2 id="Button-heading">Button</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>This example changes local state only. Connect your own save handler before using it in a project.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Button-choice-0" role="tab" aria-selected="true" aria-controls="Button-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Button-choice-1" role="tab" aria-selected="false" aria-controls="Button-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Button-choice-2" role="tab" aria-selected="false" aria-controls="Button-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Button-panel-0" role="tabpanel" aria-labelledby="Button-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Button-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Button-react">'use client'
+import { useState } from 'react'
+import { Theme, Button } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function ButtonExample() {
+  const [saved, setSaved] = useState(false)
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;div className="ens-row"&gt;
+        &lt;Button disabled={saved} onClick={() =&gt; setSaved(true)}&gt;{saved ? 'Saved' : 'Save draft'}&lt;/Button&gt;
+        &lt;Button disabled kind="secondary"&gt;Publish&lt;/Button&gt;
+      &lt;/div&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Button-panel-1" role="tabpanel" aria-labelledby="Button-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Button-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Button-html">&lt;div class="ens-row"&gt;
+  &lt;button type="button" class="ens-btn" data-kind="primary" onclick="this.textContent='Saved'; this.disabled=true"&gt;Save draft&lt;/button&gt;
+  &lt;button type="button" class="ens-btn" disabled&gt;Publish&lt;/button&gt;
+&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="Button-panel-2" role="tabpanel" aria-labelledby="Button-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">kind = primary | secondary | danger | quiet · busy = false · native button props</p><h3>Usage and accessibility</h3><p>Use one primary action. The default type is button. Set type="submit" for forms. Busy disables activation. Keep the action label visible.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Inputs" id="Switch" aria-labelledby="Switch-title">
+    <div class="preview"><div class="sample"><label class="ens-toggle"><input type="checkbox" role="switch" checked>Show artwork</label></div></div>
+    <div class="caption"><h2 id="Switch-title"><a href="#Switch">Switch</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Switch" aria-haspopup="dialog" aria-controls="Switch-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Switch-docs" aria-labelledby="Switch-heading">
+      <header><h2 id="Switch-heading">Switch</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Change one setting with a click or Space. The input remains a form control.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Switch-choice-0" role="tab" aria-selected="true" aria-controls="Switch-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Switch-choice-1" role="tab" aria-selected="false" aria-controls="Switch-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Switch-choice-2" role="tab" aria-selected="false" aria-controls="Switch-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Switch-panel-0" role="tabpanel" aria-labelledby="Switch-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Switch-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Switch-react">'use client'
+import { useState } from 'react'
+import { Theme, Switch } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function SwitchExample() {
+  const [enabled, setEnabled] = useState(true)
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Switch label="Show artwork" checked={enabled} onChange={setEnabled} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Switch-panel-1" role="tabpanel" aria-labelledby="Switch-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Switch-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Switch-html">&lt;label class="ens-toggle"&gt;&lt;input type="checkbox" role="switch" checked&gt;Show artwork&lt;/label&gt;</code></pre></div></div><div class="ens-panel" id="Switch-panel-2" role="tabpanel" aria-labelledby="Switch-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">label: ReactNode · checked: boolean · onChange(next) · disabled = false · name?: string</p><h3>Usage and accessibility</h3><p>Use Space to change one independent setting. A named switch participates in form submission. Keep label text visible in both states.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Inputs" id="Field" aria-labelledby="Field-title">
+    <div class="preview"><div class="sample"><label class="ens-stack">Collection name
+  <input class="ens-field" name="collection" placeholder="Field recordings">
+</label></div></div>
+    <div class="caption"><h2 id="Field-title"><a href="#Field">Field</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Field" aria-haspopup="dialog" aria-controls="Field-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Field-docs" aria-labelledby="Field-heading">
+      <header><h2 id="Field-heading">Field</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>A persistent label and a native text input. Use the error prop to connect invalid input to a reason.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Field-choice-0" role="tab" aria-selected="true" aria-controls="Field-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Field-choice-1" role="tab" aria-selected="false" aria-controls="Field-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Field-choice-2" role="tab" aria-selected="false" aria-controls="Field-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Field-panel-0" role="tabpanel" aria-labelledby="Field-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Field-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Field-react">'use client'
+import { Theme, Field } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function FieldExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Field label="Collection name" name="collection" placeholder="Field recordings" /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Field-panel-1" role="tabpanel" aria-labelledby="Field-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Field-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Field-html">&lt;label class="ens-stack"&gt;Collection name
+  &lt;input class="ens-field" name="collection" placeholder="Field recordings"&gt;
+&lt;/label&gt;</code></pre></div></div><div class="ens-panel" id="Field-panel-2" role="tabpanel" aria-labelledby="Field-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">label: ReactNode · error?: string · id?: string · native input props</p><h3>Usage and accessibility</h3><p>Use for a single text-like input. Provide a visible label. Error text joins any existing description. Use disabled or readOnly as appropriate.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Navigation" id="FAQ" aria-labelledby="FAQ-title">
+    <div class="preview"><div class="sample"><div data-faq>
+  <details class="ens-faq"><summary>Can I change the theme?</summary><p>Set data-theme on the wrapper.</p></details>
+  <details class="ens-faq"><summary>Does it work offline?</summary><p>Yes. Save this catalog as one HTML file.</p></details>
+</div></div></div>
+    <div class="caption"><h2 id="FAQ-title"><a href="#FAQ">FAQ</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for FAQ" aria-haspopup="dialog" aria-controls="FAQ-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="FAQ-docs" aria-labelledby="FAQ-heading">
+      <header><h2 id="FAQ-heading">FAQ</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Expand individual answers. Up and Down move between questions. Keep support links in the answer when useful.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="FAQ-choice-0" role="tab" aria-selected="true" aria-controls="FAQ-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="FAQ-choice-1" role="tab" aria-selected="false" aria-controls="FAQ-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="FAQ-choice-2" role="tab" aria-selected="false" aria-controls="FAQ-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="FAQ-panel-0" role="tabpanel" aria-labelledby="FAQ-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="FAQ-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="FAQ-react">'use client'
+import { Theme, FAQ } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function FAQExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;FAQ items={[
+        { id: 'theme', question: 'Can I change the theme?', answer: 'Use the Theme wrapper.' },
+        { id: 'offline', question: 'Does it work offline?', answer: 'The catalog is self-contained.' }
+      ]} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="FAQ-panel-1" role="tabpanel" aria-labelledby="FAQ-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="FAQ-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="FAQ-html">&lt;div data-faq&gt;
+  &lt;details class="ens-faq"&gt;&lt;summary&gt;Can I change the theme?&lt;/summary&gt;&lt;p&gt;Set data-theme on the wrapper.&lt;/p&gt;&lt;/details&gt;
+  &lt;details class="ens-faq"&gt;&lt;summary&gt;Does it work offline?&lt;/summary&gt;&lt;p&gt;Yes. Save this catalog as one HTML file.&lt;/p&gt;&lt;/details&gt;
+&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="FAQ-panel-2" role="tabpanel" aria-labelledby="FAQ-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">items: { id, question, answer }[]</p><h3>Usage and accessibility</h3><p>Use a unique string ID per item. Enter and Space toggle each question independently. Up, Down, Home and End move focus. Put links inside answers.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Actions" id="UndoRow" aria-labelledby="UndoRow-title">
+    <div class="preview"><div class="sample"><div class="ens-undo">
+<div class="ens-fold" id="take-row"><div>
+  <div class="ens-row">Alternate take
+    <button type="button" class="ens-btn" data-ens="remove" aria-controls="take-row" data-undo="restore-take">Remove</button>
+  </div>
+</div></div>
+<button type="button" class="ens-btn" id="restore-take" data-ens="undo" aria-controls="take-row" data-undo="restore-take" hidden>Undo</button>
+</div></div></div>
+    <div class="caption"><h2 id="UndoRow-title"><a href="#UndoRow">UndoRow</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for UndoRow" aria-haspopup="dialog" aria-controls="UndoRow-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="UndoRow-docs" aria-labelledby="UndoRow-heading">
+      <header><h2 id="UndoRow-heading">UndoRow</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Remove and restore a local row. Focus follows the remaining action. Attach real persistence in the host app.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="UndoRow-choice-0" role="tab" aria-selected="true" aria-controls="UndoRow-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="UndoRow-choice-1" role="tab" aria-selected="false" aria-controls="UndoRow-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="UndoRow-choice-2" role="tab" aria-selected="false" aria-controls="UndoRow-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="UndoRow-panel-0" role="tabpanel" aria-labelledby="UndoRow-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="UndoRow-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="UndoRow-react">'use client'
+import { Theme, UndoRow } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function UndoRowExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;UndoRow&gt;Alternate take&lt;/UndoRow&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="UndoRow-panel-1" role="tabpanel" aria-labelledby="UndoRow-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="UndoRow-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="UndoRow-html">&lt;div class="ens-undo"&gt;
+&lt;div class="ens-fold" id="take-row"&gt;&lt;div&gt;
+  &lt;div class="ens-row"&gt;Alternate take
+    &lt;button type="button" class="ens-btn" data-ens="remove" aria-controls="take-row" data-undo="restore-take"&gt;Remove&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;button type="button" class="ens-btn" id="restore-take" data-ens="undo" aria-controls="take-row" data-undo="restore-take" hidden&gt;Undo&lt;/button&gt;
+&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="UndoRow-panel-2" role="tabpanel" aria-labelledby="UndoRow-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">children · removeLabel = Remove · undoLabel = Undo · onChange(removed)</p><h3>Usage and accessibility</h3><p>Removal moves focus to Undo and makes the row inert. Undo returns focus to Remove. The host owns persistence.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Navigation" id="Dialog" aria-labelledby="Dialog-title">
+    <div class="preview"><div class="sample"><button type="button" class="ens-btn" data-ens="open" aria-haspopup="dialog" aria-controls="details-demo">View details</button>
+<dialog class="ens-dialog" id="details-demo" aria-labelledby="details-title">
+  <div class="ens-stack">
+    <strong id="details-title">Collection details</strong>
+    <span>8 tracks · Private</span>
+    <form method="dialog"><button class="ens-btn">Close</button></form>
+  </div>
+</dialog></div></div>
+    <div class="caption"><h2 id="Dialog-title"><a href="#Dialog">Dialog</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Dialog" aria-haspopup="dialog" aria-controls="Dialog-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Dialog-docs" aria-labelledby="Dialog-heading">
+      <header><h2 id="Dialog-heading">Dialog</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Open a native modal. Escape closes it and the browser returns focus to the trigger.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Dialog-choice-0" role="tab" aria-selected="true" aria-controls="Dialog-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Dialog-choice-1" role="tab" aria-selected="false" aria-controls="Dialog-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Dialog-choice-2" role="tab" aria-selected="false" aria-controls="Dialog-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Dialog-panel-0" role="tabpanel" aria-labelledby="Dialog-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Dialog-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Dialog-react">'use client'
+import { Theme, Dialog } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function DialogExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Dialog trigger="View details" title="Collection details"&gt;
+        &lt;span&gt;8 tracks · Private&lt;/span&gt;
+      &lt;/Dialog&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Dialog-panel-1" role="tabpanel" aria-labelledby="Dialog-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Dialog-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Dialog-html">&lt;button type="button" class="ens-btn" data-ens="open" aria-haspopup="dialog" aria-controls="details-demo"&gt;View details&lt;/button&gt;
+&lt;dialog class="ens-dialog" id="details-demo" aria-labelledby="details-title"&gt;
+  &lt;div class="ens-stack"&gt;
+    &lt;strong id="details-title"&gt;Collection details&lt;/strong&gt;
+    &lt;span&gt;8 tracks · Private&lt;/span&gt;
+    &lt;form method="dialog"&gt;&lt;button class="ens-btn"&gt;Close&lt;/button&gt;&lt;/form&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></div></div><div class="ens-panel" id="Dialog-panel-2" role="tabpanel" aria-labelledby="Dialog-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">trigger: ReactNode · title: ReactNode · children · closeLabel = Close</p><h3>Usage and accessibility</h3><p>Supply trigger text or an icon with a name. A native modal contains focus. Escape or Close returns to the opener. Keep the title specific.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Feedback" id="Progress" aria-labelledby="Progress-title">
+    <div class="preview"><div class="sample"><label class="ens-stack">Upload · 64%
+  <progress class="ens-progress" value="64" max="100"></progress>
+</label></div></div>
+    <div class="caption"><h2 id="Progress-title"><a href="#Progress">Progress</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Progress" aria-haspopup="dialog" aria-controls="Progress-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Progress-docs" aria-labelledby="Progress-heading">
+      <header><h2 id="Progress-heading">Progress</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Use measured values for progress. Omit the value while the total is unknown.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Progress-choice-0" role="tab" aria-selected="true" aria-controls="Progress-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Progress-choice-1" role="tab" aria-selected="false" aria-controls="Progress-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Progress-choice-2" role="tab" aria-selected="false" aria-controls="Progress-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Progress-panel-0" role="tabpanel" aria-labelledby="Progress-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Progress-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Progress-react">'use client'
+import { Theme, Progress } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function ProgressExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;div className="ens-stack"&gt;
+        &lt;span&gt;Upload · 64%&lt;/span&gt;
+        &lt;Progress label="Upload" value={64} /&gt;
+      &lt;/div&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Progress-panel-1" role="tabpanel" aria-labelledby="Progress-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Progress-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Progress-html">&lt;label class="ens-stack"&gt;Upload · 64%
+  &lt;progress class="ens-progress" value="64" max="100"&gt;&lt;/progress&gt;
+&lt;/label&gt;</code></pre></div></div><div class="ens-panel" id="Progress-panel-2" role="tabpanel" aria-labelledby="Progress-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">label: string · value?: number · max = 100</p><h3>Usage and accessibility</h3><p>Omit value for unknown progress. Finite values are bounded by zero and the positive maximum. Provide an accessible name and a visible summary.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Actions" id="LikeButton" aria-labelledby="LikeButton-title">
+    <div class="preview"><div class="sample"><button type="button" class="ens-like" data-ens="like" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 13C-2 7 6 0 12 6c6-6 14 1 8.2 7Z"/></svg></button></div></div>
+    <div class="caption"><h2 id="LikeButton-title"><a href="#LikeButton">LikeButton</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for LikeButton" aria-haspopup="dialog" aria-controls="LikeButton-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="LikeButton-docs" aria-labelledby="LikeButton-heading">
+      <header><h2 id="LikeButton-heading">LikeButton</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Toggle a local preference. Bind the React version to saved state and restore it if the request fails.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="LikeButton-choice-0" role="tab" aria-selected="true" aria-controls="LikeButton-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="LikeButton-choice-1" role="tab" aria-selected="false" aria-controls="LikeButton-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="LikeButton-choice-2" role="tab" aria-selected="false" aria-controls="LikeButton-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="LikeButton-panel-0" role="tabpanel" aria-labelledby="LikeButton-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="LikeButton-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="LikeButton-react">'use client'
+import { useState } from 'react'
+import { Theme, LikeButton } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function LikeButtonExample() {
+  const [liked, setLiked] = useState(false)
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;LikeButton pressed={liked} onChange={setLiked} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="LikeButton-panel-1" role="tabpanel" aria-labelledby="LikeButton-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="LikeButton-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="LikeButton-html">&lt;button type="button" class="ens-like" data-ens="like" aria-pressed="false" aria-label="Like"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 21 3.8 13C-2 7 6 0 12 6c6-6 14 1 8.2 7Z"/&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre></div></div><div class="ens-panel" id="LikeButton-panel-2" role="tabpanel" aria-labelledby="LikeButton-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">pressed: boolean · onChange(next) · label = Like · disabled = false</p><h3>Usage and accessibility</h3><p>Keep the accessible label stable. The pressed state announces the change. Use Space or Enter and restore the old value if saving fails.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Feedback" id="Status" aria-labelledby="Status-title">
+    <div class="preview"><div class="sample"><span class="ens-status" data-tone="good" role="status">Synced</span></div></div>
+    <div class="caption"><h2 id="Status-title"><a href="#Status">Status</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Status" aria-haspopup="dialog" aria-controls="Status-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Status-docs" aria-labelledby="Status-heading">
+      <header><h2 id="Status-heading">Status</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Always pair color with a readable state. Report the real task state.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Status-choice-0" role="tab" aria-selected="true" aria-controls="Status-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Status-choice-1" role="tab" aria-selected="false" aria-controls="Status-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Status-choice-2" role="tab" aria-selected="false" aria-controls="Status-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Status-panel-0" role="tabpanel" aria-labelledby="Status-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Status-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Status-react">'use client'
+import { Theme, Status } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function StatusExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Status tone="good"&gt;Synced&lt;/Status&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Status-panel-1" role="tabpanel" aria-labelledby="Status-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Status-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Status-html">&lt;span class="ens-status" data-tone="good" role="status"&gt;Synced&lt;/span&gt;</code></pre></div></div><div class="ens-panel" id="Status-panel-2" role="tabpanel" aria-labelledby="Status-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">tone = info | good | bad · children</p><h3>Usage and accessibility</h3><p>Use short descriptive text. A status is announced politely and stays understandable without color.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Feedback" id="Notice" aria-labelledby="Notice-title">
+    <div class="preview"><div class="sample"><div class="ens-notice" data-tone="bad" role="alert">Couldn’t save. Your draft is still here.</div></div></div>
+    <div class="caption"><h2 id="Notice-title"><a href="#Notice">Notice</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Notice" aria-haspopup="dialog" aria-controls="Notice-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Notice-docs" aria-labelledby="Notice-heading">
+      <header><h2 id="Notice-heading">Notice</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Use an alert for a failed action. Keep the message safe to show and preserve the user’s input.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Notice-choice-0" role="tab" aria-selected="true" aria-controls="Notice-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Notice-choice-1" role="tab" aria-selected="false" aria-controls="Notice-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Notice-choice-2" role="tab" aria-selected="false" aria-controls="Notice-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Notice-panel-0" role="tabpanel" aria-labelledby="Notice-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Notice-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Notice-react">'use client'
+import { Theme, Notice } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function NoticeExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Notice tone="bad"&gt;Couldn’t save. Your draft is still here.&lt;/Notice&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Notice-panel-1" role="tabpanel" aria-labelledby="Notice-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Notice-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Notice-html">&lt;div class="ens-notice" data-tone="bad" role="alert"&gt;Couldn’t save. Your draft is still here.&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="Notice-panel-2" role="tabpanel" aria-labelledby="Notice-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">tone = info | good | bad · children</p><h3>Usage and accessibility</h3><p>A bad notice is an alert. Other notices use polite status announcements. Explain recovery and preserve input.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Feedback" id="Skeleton" aria-labelledby="Skeleton-title">
+    <div class="preview"><div class="sample"><div class="ens-skeleton" role="status" aria-busy="true" aria-label="Loading a track"></div></div></div>
+    <div class="caption"><h2 id="Skeleton-title"><a href="#Skeleton">Skeleton</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for Skeleton" aria-haspopup="dialog" aria-controls="Skeleton-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="Skeleton-docs" aria-labelledby="Skeleton-heading">
+      <header><h2 id="Skeleton-heading">Skeleton</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Reserve the height of the final content. Loading is announced without a looping animation.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="Skeleton-choice-0" role="tab" aria-selected="true" aria-controls="Skeleton-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="Skeleton-choice-1" role="tab" aria-selected="false" aria-controls="Skeleton-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="Skeleton-choice-2" role="tab" aria-selected="false" aria-controls="Skeleton-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="Skeleton-panel-0" role="tabpanel" aria-labelledby="Skeleton-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Skeleton-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Skeleton-react">'use client'
+import { Theme, Skeleton } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function SkeletonExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;Skeleton label="Loading a track" height={50} /&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="Skeleton-panel-1" role="tabpanel" aria-labelledby="Skeleton-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="Skeleton-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="Skeleton-html">&lt;div class="ens-skeleton" role="status" aria-busy="true" aria-label="Loading a track"&gt;&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="Skeleton-panel-2" role="tabpanel" aria-labelledby="Skeleton-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">label = Loading · height = 50 (px) or a CSS length</p><h3>Usage and accessibility</h3><p>Match the final content height. Replace the busy region when the data arrives. The placeholder stays still in both motion settings.</p></div>
+    </dialog>
+  </article>
+<article class="entry" data-group="Feedback" id="EmptyState" aria-labelledby="EmptyState-title">
+    <div class="preview"><div class="sample"><div class="ens-empty ens-stack">
+  <strong>No favorites yet</strong>
+  <span class="ens-muted">Like a track to find it here.</span>
+</div></div></div>
+    <div class="caption"><h2 id="EmptyState-title"><a href="#EmptyState">EmptyState</a></h2>
+    <button class="utility inspect" type="button" aria-label="Code and API for EmptyState" aria-haspopup="dialog" aria-controls="EmptyState-docs"><svg class="icon icon-code" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Code</button></div>
+    <dialog class="ens-dialog reference" id="EmptyState-docs" aria-labelledby="EmptyState-heading">
+      <header><h2 id="EmptyState-heading">EmptyState</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+      <p>Explain why the list is empty and where the user can start.</p>
+      <div role="tablist" class="ens-tabs" aria-label="Implementation"><button type="button" class="ens-tab" data-ens="tab" id="EmptyState-choice-0" role="tab" aria-selected="true" aria-controls="EmptyState-panel-0" tabindex="0">React</button><button type="button" class="ens-tab" data-ens="tab" id="EmptyState-choice-1" role="tab" aria-selected="false" aria-controls="EmptyState-panel-1" tabindex="-1">HTML</button><button type="button" class="ens-tab" data-ens="tab" id="EmptyState-choice-2" role="tab" aria-selected="false" aria-controls="EmptyState-panel-2" tabindex="-1">API</button></div>
+      <div class="ens-panel" id="EmptyState-panel-0" role="tabpanel" aria-labelledby="EmptyState-choice-0" tabindex="0" ><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="EmptyState-react" aria-live="polite"><span>Copy React</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="EmptyState-react">'use client'
+import { Theme, EmptyState } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+export default function EmptyStateExample() {
+  return (
+    &lt;Theme theme="dark"&gt;
+      &lt;EmptyState title="No favorites yet"&gt;Like a track to find it here.&lt;/EmptyState&gt;
+    &lt;/Theme&gt;
+  )
+}</code></pre></div></div><div class="ens-panel" id="EmptyState-panel-1" role="tabpanel" aria-labelledby="EmptyState-choice-1" tabindex="0" hidden><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="EmptyState-html" aria-live="polite"><span>Copy HTML</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="EmptyState-html">&lt;div class="ens-empty ens-stack"&gt;
+  &lt;strong&gt;No favorites yet&lt;/strong&gt;
+  &lt;span class="ens-muted"&gt;Like a track to find it here.&lt;/span&gt;
+&lt;/div&gt;</code></pre></div></div><div class="ens-panel" id="EmptyState-panel-2" role="tabpanel" aria-labelledby="EmptyState-choice-2" tabindex="0" hidden><h3>Props and states</h3><p class="props">title: ReactNode · children? · action?: ReactNode</p><h3>Usage and accessibility</h3><p>Describe why the collection is empty. Offer one useful action when possible. Use a separate error message if loading failed.</p></div>
+    </dialog>
+  </article></div>
+    <div id="none" class="ens-empty ens-stack" hidden><h2>No matching components</h2><p>Try another name or clear both filters.</p><button type="button" class="ens-btn" id="clear">Show all</button></div>
+  </main>
+  <footer><span>Ensemble UI · MIT</span><a href="#top">Back to top <svg class="icon icon-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></footer>
+</div>
+<dialog class="ens-dialog reference" id="guide" aria-labelledby="getting">
+  <header><h2 id="getting">Get started</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <p>Open Code on a card for React, HTML and API details. Press / to search or use a component name to link directly to it.</p>
+  <h3>React and Next.js</h3>
+  <p>Install from the public repository in your app directory. Pin a commit for production. Use React 18 or 19. For Next.js App Router keep interactive examples in a client component.</p>
+  <div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="install" aria-live="polite"><span>Copy install</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="install">npm install github:kryssnaa/ensemble-ui</code></pre></div>
+  <p>Import the stylesheet once. Share one Theme around a group of components. Examples manage local state. Connect your own storage and server actions.</p>
+  <h3>Plain HTML</h3>
+  <p>Save both files in src and serve the page on localhost or HTTPS. Use unique IDs for repeated examples and update their references. Mount once per subtree.</p>
+  <details class="part"><summary>HTML setup</summary><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="setup" aria-live="polite"><span>Copy setup</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="setup">&lt;link rel="stylesheet" href="./src/style.css"&gt;
+&lt;div class="ens" data-theme="dark"&gt;
+  &lt;!-- Paste one HTML example here. --&gt;
+&lt;/div&gt;
+&lt;script type="module"&gt;
+  import { mount } from './src/kit.js'
+  mount()
+&lt;/script&gt;</code></pre></div></details>
+  <details class="part"><summary>style.css</summary><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="base-css" aria-live="polite"><span>Copy CSS</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="base-css">.ens .ens-anchor,.ens .ens-toaster { display:inline-flex; min-width:0; max-width:100% }
+.ens .ens-anchor &gt; [aria-expanded="true"] { box-shadow:inset 0 0 0 var(--ens-stroke) var(--ens-edge) }
+.ens :is(.ens-popover,.ens-tooltip,.ens-queue) {
+  position:fixed; inset:auto; margin:0; padding:0; border:0;
+  color:var(--ens-fg); font:400 var(--ens-small)/1.5 var(--ens-font);
+  overflow-wrap:anywhere; white-space:normal; text-align:start; overscroll-behavior:contain;
+}
+.ens :is(.ens-popover,.ens-tooltip) {
+  width:max-content; max-inline-size:var(--ens-dialog); overflow:auto;
+  padding:var(--ens-pad); border-radius:var(--ens-card); background:var(--ens-panel);
+  border:var(--ens-stroke) solid var(--ens-line);
+}
+.ens :is(.ens-popover,.ens-tooltip):popover-open { animation:ens-fade var(--ens-quick) var(--ens-ease) }
+.ens .ens-popover:focus-visible,.ens .ens-menuitem:focus-visible {
+  outline:var(--ens-ring) solid var(--ens-focus); outline-offset:calc(-1 * var(--ens-ring));
+}
+.ens .ens-tooltip {
+  padding:var(--ens-gap); border-radius:var(--ens-radius);
+  background:var(--ens-fg); color:var(--ens-bg);
+}
+.ens .ens-anchor [data-ens="dropdown"]::after {
+  content:""; display:block; width:var(--ens-tight); height:var(--ens-tight);
+  border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg);
+}
+.ens .ens-dropdown { padding:var(--ens-gap) }
+.ens .ens-menuitem {
+  display:block; min-block-size:var(--ens-hit); min-inline-size:var(--ens-hit); width:100%;
+  padding:var(--ens-gap) var(--ens-pad); border:0; border-radius:var(--ens-radius);
+  cursor:pointer; text-align:start; font:inherit; font-weight:500; color:inherit;
+  background-color:transparent; overflow-wrap:anywhere; white-space:normal;
+  transition:background-color var(--ens-quick) var(--ens-ease),transform var(--ens-press) var(--ens-ease);
+}
+.ens .ens-menuitem:enabled:is(:hover,:focus-visible) { background-color:var(--ens-raised) }
+.ens .ens-menuitem:enabled:active { transform:scale(.98) }
+.ens .ens-menuitem:disabled { cursor:default; opacity:var(--ens-disabled) }
+.ens .ens-menuitem[hidden] { display:none }
+.ens .ens-announcement { position:absolute; clip-path:inset(50%); width:var(--ens-stroke); height:var(--ens-stroke); overflow:hidden }
+.ens .ens-queue:empty { display:none }
+.ens .ens-queue {
+  inset-inline-end:var(--ens-pad); bottom:max(var(--ens-pad),env(safe-area-inset-bottom));
+  width:min(var(--ens-dialog),calc(100% - var(--ens-section))); max-height:50dvh;
+  background:transparent; overflow:auto;
+}
+.ens .ens-toast {
+  display:grid; grid-template-rows:1fr; animation:ens-fade var(--ens-move) var(--ens-ease);
+  transition:grid-template-rows var(--ens-move) var(--ens-ease),opacity var(--ens-move) var(--ens-ease);
+}
+.ens .ens-toast[inert] { grid-template-rows:0fr; opacity:0 }
+.ens .ens-toast &gt; div { overflow:hidden; min-height:0 }
+.ens .ens-toast .ens-notice {
+  display:flex; align-items:center; flex-wrap:wrap; gap:var(--ens-gap);
+  margin-top:var(--ens-gap); padding:var(--ens-gap);
+  border:var(--ens-stroke) solid var(--ens-line);
+}
+.ens .ens-toast .ens-notice &gt; span { flex:1 1 auto; min-width:0; padding-inline:var(--ens-gap) }
+.ens .ens-toast .ens-btn { padding-inline:var(--ens-gap) }
+@media (max-width: 520px) {
+  .ens .ens-queue { inset-inline:0; margin-inline:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ens .ens-menuitem:enabled:active { transform:none; opacity:var(--ens-active) }
+  .ens .ens-menuitem,.ens .ens-toast { transition-property:opacity }
+  .ens .ens-toast[inert] { grid-template-rows:1fr }
+}
+@media (forced-colors:active) {
+  .ens :is(.ens-menuitem,.ens-popover,.ens-tooltip,.ens-toast .ens-notice) { border:var(--ens-stroke) solid ButtonText }
+  .ens .ens-menuitem:disabled { color:GrayText; opacity:1 }
+}
+
+/* Ensemble UI · load once. Theme a containing element with class="ens". */
+.ens {
+  color-scheme: dark;
+  --ens-bg: #101113;
+  --ens-panel: #1c1e21;
+  --ens-raised: #282b30;
+  --ens-fg: #f5f6f7;
+  --ens-muted: #b5bac3;
+  --ens-line: rgb(255 255 255 / .14);
+  --ens-focus: #91caff;
+  --ens-ok: #5cde9c;
+  --ens-bad: #ff9797;
+  --ens-edge: #777e89;
+  --ens-scrim: rgb(0 0 0 / .3);
+  --ens-shadow: 0 2px 40px 12px rgb(0 0 0 / .1);
+  --ens-stroke: 1px;
+  --ens-ring: 3px;
+  --ens-disabled: .6;
+  --ens-hover: .9;
+  --ens-active: .7;
+  --ens-tight: 5px;
+  --ens-section: 40px;
+  --ens-display: 56px;
+  --ens-title: 32px;
+  --ens-heading: 24px;
+  --ens-modal: 32px;
+  --ens-icon: 20px;
+  --ens-disc: 60px;
+  --ens-disc-low: #6b808e;
+  --ens-disc-high: #d7e6eb;
+  --ens-groove: rgb(0 0 0 / .22);
+  --ens-switch: 46px;
+  --ens-thumb: 22px;
+  --ens-page: 1280px;
+  --ens-reading: 650px;
+  --ens-work: 850px;
+  --ens-dialog: 430px;
+  --ens-glide: cubic-bezier(.32, .72, 0, 1);
+  --ens-font: Inter, ui-sans-serif, system-ui, sans-serif;
+  --ens-font-size: 16px;
+  --ens-small: 14px;
+  --ens-gap: 10px;
+  --ens-pad: 20px;
+  --ens-radius: 10px;
+  --ens-card: 20px;
+  --ens-round: 9999px;
+  --ens-hit: 44px;
+  --ens-height: 50px;
+  --ens-press: 100ms;
+  --ens-quick: 200ms;
+  --ens-move: 300ms;
+  --ens-stage: 500ms;
+  --ens-ease: cubic-bezier(.22, 1, .36, 1);
+  color: var(--ens-fg);
+  font: 400 var(--ens-font-size)/1.5 var(--ens-font);
+}
+.ens[data-theme="light"] {
+  color-scheme: light;
+  --ens-bg: #f7f7f5;
+  --ens-panel: #fff;
+  --ens-raised: #eaebee;
+  --ens-fg: #14171b;
+  --ens-muted: #505662;
+  --ens-line: rgb(0 0 0 / .15);
+  --ens-edge: #727782;
+  --ens-focus: #005aad;
+  --ens-ok: #067241;
+  --ens-bad: #b52d37;
+}
+.ens :where([class^="ens-"],[class*=" ens-"]),.ens .ens-toggle input::before,.ens .ens-toggle input::after { box-sizing: border-box }
+.ens :where(.ens-btn,.ens-like,.ens-tab,.ens-field,.ens-toggle input,.ens-faq summary,.ens-panel):focus-visible {
+  outline: var(--ens-ring) solid var(--ens-focus); outline-offset: var(--ens-ring);
+}
+.ens .ens-btn,.ens .ens-tab,.ens .ens-like {
+  max-inline-size: 100%; overflow-wrap: anywhere; white-space: normal;
+  font: 500 var(--ens-small)/1.4 var(--ens-font); color: var(--ens-fg);
+  display: inline-flex; justify-content: center; align-items: center;
+  min-block-size: var(--ens-hit); min-inline-size: var(--ens-hit);
+  border: 0; border-radius: var(--ens-round); padding: var(--ens-gap) var(--ens-pad);
+  background-color: var(--ens-raised); cursor: pointer; gap: var(--ens-gap);
+  text-decoration: none; text-align: center;
+  transition: transform var(--ens-press) var(--ens-ease), background-color var(--ens-quick) var(--ens-ease),
+    color var(--ens-quick) var(--ens-ease), opacity var(--ens-quick) var(--ens-ease);
+}
+.ens .ens-btn[data-kind="primary"],.ens .ens-tab[aria-selected="true"] {
+  color: var(--ens-bg); background-color: var(--ens-fg);
+}
+.ens .ens-btn[data-kind="primary"] { min-block-size: var(--ens-height); font-size: var(--ens-font-size) }
+.ens .ens-btn[data-kind="quiet"],.ens .ens-tab { background-color: transparent }
+.ens .ens-btn[data-kind="danger"] { color: var(--ens-bad) }
+@media (hover:hover) {
+  .ens :is(.ens-btn,.ens-tab,.ens-like):not(:disabled):hover { opacity: var(--ens-hover) }
+}
+.ens :is(.ens-btn,.ens-tab,.ens-like):not(:disabled):active { transform: scale(.95) }
+.ens :is(.ens-btn,.ens-tab,.ens-like,.ens-toggle input,.ens-field):disabled { cursor: default; opacity: var(--ens-disabled) }
+.ens .ens-btn[aria-busy="true"] { cursor: progress }
+.ens .ens-copy { display: inline-grid; place-items: center; min-width: min(136px,100%) }
+.ens .ens-copy &gt; span { grid-area: 1 / 1; display:inline-flex; gap:var(--ens-gap); align-items:center; min-width:0 }
+.ens .ens-copy &gt; span:nth-child(2)::before { content:""; width:var(--ens-gap); height:var(--ens-tight); border:solid currentColor; border-width:0 0 2px 2px; transform:translateY(-2px) rotate(-45deg); flex:none }
+.ens .ens-copy &gt; span:nth-child(n+2) { visibility: hidden }
+.ens .ens-copy:is([data-result="ok"],[data-result="error"]) &gt; span:first-child { visibility: hidden }
+.ens .ens-copy[data-result="ok"] &gt; span:nth-child(2) { visibility: visible; color: var(--ens-ok) }
+.ens .ens-copy[data-result="error"] &gt; span:nth-child(3) { visibility: visible; color: var(--ens-bad) }
+.ens .ens-like { inline-size: var(--ens-hit); padding: 0 }
+.ens .ens-like[aria-pressed="true"] { color: var(--ens-bad) }
+.ens .ens-like svg { width: var(--ens-icon); height: var(--ens-icon); fill: none; stroke: currentColor; stroke-width: 1.8 }
+.ens .ens-like[aria-pressed="true"] svg { fill: currentColor }
+.ens .ens-stack,.ens .ens-row,.ens .ens-panel,.ens .ens-faq,.ens .ens-toggle,.ens .ens-status { overflow-wrap:anywhere }
+.ens .ens-stack &gt; *,.ens .ens-row &gt; * { min-width:0; max-width:100% }
+.ens .ens-stack { display: grid; gap: var(--ens-gap); min-width: 0 }
+.ens .ens-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ens-gap); min-width: 0 }
+.ens .ens-muted { color: var(--ens-muted); font-size: var(--ens-small) }
+.ens .ens-field {
+  display: block; width: 100%; min-height: var(--ens-height); min-width:0; padding: var(--ens-gap);
+  font: inherit; color: var(--ens-fg); background: var(--ens-panel); border: var(--ens-stroke) solid var(--ens-edge);
+  border-radius: var(--ens-radius);
+}
+.ens .ens-field[aria-invalid="true"] { border-color: var(--ens-bad) }
+.ens .ens-field::placeholder { color: var(--ens-muted) }
+.ens .ens-toggle { display:inline-flex; align-items:center; gap:var(--ens-gap); min-height:var(--ens-hit); cursor:pointer }
+.ens .ens-toggle input {
+  appearance:none; margin:0; width:var(--ens-switch); height:var(--ens-hit); flex:none; cursor:pointer; position:relative;
+  border-radius:var(--ens-radius); background:transparent;
+}
+.ens .ens-toggle input::before,.ens .ens-toggle input::after {
+  content:""; position:absolute; inset-block:0; left:0; margin-block:auto; border-radius:var(--ens-round);
+  width:var(--ens-switch); height:28px; background:var(--ens-muted);
+  transition:background-color var(--ens-quick) var(--ens-ease),transform var(--ens-quick) var(--ens-ease);
+}
+.ens .ens-toggle input::after { width:var(--ens-thumb); height:var(--ens-thumb); background:var(--ens-bg); left:3px }
+.ens .ens-toggle input:checked::before { background:var(--ens-ok) }
+.ens .ens-toggle input:checked::after { transform:translateX(calc(var(--ens-switch) - var(--ens-thumb) - 6px)) }
+.ens .ens-tabs { display:flex; width:fit-content; max-width:100%; flex-wrap:wrap; gap:var(--ens-tight); padding:var(--ens-tight); border-radius:var(--ens-round); background:var(--ens-raised) }
+.ens .ens-tab { padding-inline:var(--ens-gap) }
+.ens .ens-panel { padding-block:var(--ens-gap) }
+.ens .ens-panel:not([hidden]) { animation:ens-fade var(--ens-move) var(--ens-ease) }
+.ens .ens-faq { border-bottom:var(--ens-stroke) solid var(--ens-line) }
+.ens .ens-faq summary { display:flex; cursor:pointer; list-style:none; align-items:center; justify-content:space-between; gap:var(--ens-gap); min-height:var(--ens-height); font-weight:500 }
+.ens .ens-faq summary::-webkit-details-marker { display:none }
+.ens .ens-faq summary::after { content:"+"; font-size:var(--ens-heading) }
+.ens .ens-faq[open] &gt; summary::after { content:"−" }
+.ens .ens-faq &gt; :not(summary) { margin:0 0 var(--ens-gap); color:var(--ens-muted) }
+.ens .ens-box,.ens .ens-dialog,.ens .ens-notice,.ens .ens-empty,.ens .ens-track {
+  padding:var(--ens-pad); background:var(--ens-panel); color:var(--ens-fg); border-radius:var(--ens-card);
+  overflow-wrap:anywhere; min-width:0;
+}
+.ens .ens-dialog { border-radius:var(--ens-modal); box-shadow:var(--ens-shadow); width:min(var(--ens-dialog),calc(100% - var(--ens-section))); max-height:85dvh; border:var(--ens-stroke) solid var(--ens-line) }
+.ens .ens-dialog[open] { animation:ens-appear var(--ens-move) var(--ens-ease) }
+@keyframes ens-appear { from { opacity:0; transform:scale(.98) } to { opacity:1; transform:scale(1) } }
+@keyframes ens-fade { from { opacity:0 } to { opacity:1 } }
+.ens .ens-dialog::backdrop { background:var(--ens-scrim) }
+.ens .ens-notice { font-size:var(--ens-small) }
+.ens :is(.ens-status,.ens-notice,.ens-error)[data-tone="good"] { color:var(--ens-ok) }
+.ens :is(.ens-status,.ens-notice,.ens-error)[data-tone="bad"] { color:var(--ens-bad) }
+.ens .ens-empty { text-align:center; justify-items:center; padding-block:var(--ens-section) }
+.ens .ens-status { display:inline-flex; gap:var(--ens-gap); align-items:center; font-size:var(--ens-small) }
+.ens .ens-status::before { content:""; width:9px; height:9px; border-radius:50%; background:currentColor; flex:none }
+.ens .ens-progress { accent-color:var(--ens-ok); appearance:none; border-radius:var(--ens-round); background:var(--ens-raised); overflow:hidden; width:100%; height:12px; display:block; border:0 }
+.ens .ens-progress::-webkit-progress-bar { background:var(--ens-raised) }
+.ens .ens-progress::-webkit-progress-value { background:var(--ens-ok); border-radius:var(--ens-round) }
+.ens .ens-progress::-moz-progress-bar { background:var(--ens-ok); border-radius:var(--ens-round) }
+.ens .ens-progress:indeterminate { appearance:auto }
+.ens .ens-skeleton { display:block; height:var(--ens-height); border-radius:var(--ens-radius); background:var(--ens-raised) }
+.ens .ens-track { display:flex; flex-wrap:wrap; gap:var(--ens-gap); align-items:center }
+.ens .ens-disc {
+  width:var(--ens-disc); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle, var(--ens-bg) 0 11%, var(--ens-fg) 12% 14%, transparent 15%),
+    repeating-radial-gradient(circle, transparent 0 3px, var(--ens-groove) 3px 4px),
+    conic-gradient(from 110deg,var(--ens-disc-low),var(--ens-disc-high),var(--ens-disc-low),var(--ens-disc-high),var(--ens-disc-low));
+}
+.ens .ens-track &gt; :nth-child(2) { flex:1 1 6em; min-width:0 }
+.ens .ens-track audio { width:100%; flex-basis:100%; min-width:0 }
+.ens .ens-undo { display:grid; grid-template-columns:minmax(0,1fr); min-height:var(--ens-height); align-items:center }
+.ens .ens-undo &gt; * { grid-area:1/1 }
+.ens .ens-undo &gt; button { justify-self:end; animation:ens-fade var(--ens-move) var(--ens-ease) }
+.ens .ens-fold { display:grid; grid-template-rows:1fr; opacity:1;
+  transition:grid-template-rows var(--ens-move) var(--ens-ease),opacity var(--ens-move) var(--ens-ease) }
+.ens .ens-fold &gt; div { overflow:clip; overflow-clip-margin:calc(2 * var(--ens-ring)); min-height:0 }
+.ens .ens-fold[data-removed="true"] { grid-template-rows:0fr; opacity:0 }
+.ens :is(.ens-btn,.ens-panel,.ens-row,.ens-stack,.ens-field,.ens-toggle,.ens-progress,.ens-empty,.ens-track,.ens-tab,.ens-like,.ens-status,.ens-skeleton)[hidden] { display:none !important }
+@media (prefers-reduced-motion:reduce) {
+  .ens .ens-dialog[open] { animation-name:ens-fade }
+  .ens :is(.ens-btn,.ens-tab,.ens-like),.ens .ens-toggle input::before,.ens .ens-toggle input::after,.ens .ens-fold { transition-property:opacity }
+  .ens :is(.ens-btn,.ens-tab,.ens-like):not(:disabled):active { transform:none; opacity:var(--ens-active) }
+}
+@media (forced-colors:active) {
+  .ens .ens-toggle input,.ens .ens-progress { appearance:auto }
+  .ens .ens-toggle input::before,.ens .ens-toggle input::after { display:none }
+  .ens :is(.ens-btn,.ens-tab,.ens-like,.ens-progress) { border:1px solid ButtonText }
+  .ens .ens-tab[aria-selected="true"],.ens .ens-like[aria-pressed="true"] { outline:2px solid Highlight }
+}
+
+.ens .ens-btn[data-ens="tooltip"] { padding-inline:var(--ens-gap) }
+.ens .ens-btn[data-ens="tooltip"][aria-pressed="true"] svg { fill:currentColor; color:var(--ens-ok) }
+</code></pre></div></details>
+  <details class="part"><summary>kit.js</summary><div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="base-js" aria-live="polite"><span>Copy JS</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="base-js">/** Native overlays. Sharing a document stack keeps nested mounts in dismissal order. */
+const overlayRoots = new WeakMap()
+const overlayStacks = new WeakMap()
+const overlayEvents = new WeakSet()
+const toastStacks = new WeakMap()
+
+function placeOverlay(trigger, panel, hint) {
+  const doc = trigger.ownerDocument
+  const view = doc.defaultView.visualViewport
+  const x = view?.offsetLeft ?? 0
+  const y = view?.offsetTop ?? 0
+  const width = view?.width ?? doc.documentElement.clientWidth
+  const height = view?.height ?? doc.documentElement.clientHeight
+  const gap = parseFloat(getComputedStyle(panel).getPropertyValue('--ens-gap')) || 10
+  panel.style.maxWidth = `min(var(--ens-dialog), ${Math.max(0, width - 2 * gap)}px)`
+  panel.style.maxHeight = Math.max(0, height - 2 * gap) + 'px'
+  const anchor = trigger.getBoundingClientRect()
+  const box = panel.getBoundingClientRect()
+  const above = anchor.top - y - 2 * gap
+  const below = y + height - anchor.bottom - 2 * gap
+  const up = below &lt; box.height &amp;&amp; (above &gt; below || above &gt;= box.height)
+  const left = hint
+    ? anchor.left + (anchor.width - box.width) / 2
+    : getComputedStyle(trigger).direction === 'rtl'
+      ? anchor.right - box.width
+      : anchor.left
+  const top = up ? anchor.top - gap - box.height : anchor.bottom + gap
+  panel.style.left = Math.max(x + gap, Math.min(left, x + width - gap - box.width)) + 'px'
+  panel.style.top = Math.max(y + gap, Math.min(top, y + height - gap - box.height)) + 'px'
+}
+
+function isAvailable(item) {
+  return (
+    !item.closest('[hidden],[inert]') &amp;&amp;
+    item.getClientRects().length &amp;&amp;
+    getComputedStyle(item).visibility === 'visible'
+  )
+}
+
+function menuItems(panel) {
+  return [...panel.querySelectorAll('.ens-menuitem:enabled:not([aria-disabled="true"])')].filter(
+    (item) =&gt; isAvailable(item) &amp;&amp; item.closest('.ens-dropdown') === panel,
+  )
+}
+
+function menuNavigation(panel, close) {
+  let query = ''
+  let last = 0
+  return (event) =&gt; {
+    const { key, target } = event
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
+    if (key === 'Tab') {
+      close(true)
+      return
+    }
+    const items = menuItems(panel)
+    const index = items.indexOf(target)
+    let next
+    if (key === 'Home') next = items[0]
+    else if (key === 'End') next = items.at(-1)
+    else if (key === 'ArrowDown') next = items[index + 1] || items[0]
+    else if (key === 'ArrowUp') next = items[index - 1] || items.at(-1)
+    else if (key.length === 1 &amp;&amp; key !== ' ') {
+      const letter = key.toLocaleLowerCase()
+      query = event.timeStamp - last &gt; 600 || query === letter ? letter : query + letter
+      last = event.timeStamp
+      const start = query.length &gt; 1 ? Math.max(0, index) : index + 1
+      next = items
+        .slice(start)
+        .concat(items.slice(0, start))
+        .find((item) =&gt; item.textContent.trim().toLocaleLowerCase().startsWith(query))
+    } else return
+    event.preventDefault()
+    next?.focus()
+  }
+}
+
+function openOverlay(trigger, panel, stack, owned, last) {
+  const doc = trigger.ownerDocument
+  const win = doc.defaultView
+  const hint = trigger.dataset.ens === 'tooltip'
+  const menu = trigger.dataset.ens === 'dropdown'
+  const lifetime = new AbortController()
+  const { signal } = lifetime
+  let timer
+  let hovering = false
+  const contains = (node) =&gt; trigger.contains(node) || panel.contains(node)
+  const position = () =&gt; {
+    if (!trigger.isConnected || !panel.isConnected || trigger.disabled || !trigger.getClientRects().length)
+      close()
+    else placeOverlay(trigger, panel, hint)
+  }
+  const observer = new win.ResizeObserver(position)
+  function close(restore = false) {
+    if (signal.aborted) return
+    lifetime.abort()
+    observer.disconnect()
+    clearTimeout(timer)
+    stack.delete(trigger)
+    owned.delete(close)
+    if (!hint) trigger.setAttribute('aria-expanded', 'false')
+    if (panel.matches(':popover-open')) panel.hidePopover()
+    if (restore) trigger.focus({ preventScroll: true })
+  }
+  const enter = () =&gt; {
+    hovering = true
+    clearTimeout(timer)
+  }
+  const leave = () =&gt; {
+    hovering = false
+    clearTimeout(timer)
+    timer = setTimeout(() =&gt; {
+      if (!contains(doc.activeElement)) close()
+    }, 200)
+  }
+  const outside = (event) =&gt; {
+    if (!contains(event.target) &amp;&amp; !(hint &amp;&amp; hovering &amp;&amp; event.type === 'focusin')) close()
+  }
+  if (!hint) {
+    for (const entry of [...stack.values()]) {
+      if (!entry.panel.contains(trigger)) entry.close()
+    }
+    trigger.setAttribute('aria-expanded', 'true')
+  }
+  stack.set(trigger, { panel, close, enter })
+  owned.add(close)
+  doc.addEventListener(
+    'keydown',
+    (event) =&gt; {
+      if (event.key !== 'Escape' || event.isComposing || [...stack.keys()].at(-1) !== trigger) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      close(!hint)
+    },
+    { capture: true, signal },
+  )
+  for (const type of ['pointerdown', 'click', 'focusin']) {
+    doc.addEventListener(type, outside, { capture: true, signal })
+  }
+  if (hint) {
+    for (const node of [trigger, panel]) {
+      node.addEventListener('pointerenter', enter, { signal })
+      node.addEventListener('pointerleave', leave, { signal })
+    }
+    trigger.addEventListener(
+      'focusout',
+      () =&gt; {
+        if (!hovering) close()
+      },
+      { signal },
+    )
+  } else {
+    if (menu) panel.addEventListener('keydown', menuNavigation(panel, close), { signal })
+    panel.addEventListener(
+      'click',
+      (event) =&gt; {
+        const item = event.target.closest?.(menu ? '.ens-menuitem' : '[data-ens="dismiss"]')
+        if (
+          !item ||
+          item.closest('.ens-popover') !== panel ||
+          event.defaultPrevented ||
+          item.matches(':disabled,[aria-disabled="true"]')
+        )
+          return
+        close(true)
+        if (menu) {
+          const label = trigger.querySelector('[data-ens-label]')
+          if (label) label.textContent = item.textContent.trim()
+          trigger.dispatchEvent(
+            new CustomEvent('ens:select', {
+              bubbles: true,
+              detail: { value: item.dataset.value },
+            }),
+          )
+        }
+      },
+      { signal },
+    )
+  }
+  panel.addEventListener(
+    'toggle',
+    () =&gt; {
+      if (!panel.matches(':popover-open')) close()
+    },
+    { signal },
+  )
+  panel.showPopover()
+  // A consumer can veto the open operation in beforetoggle.
+  if (!panel.matches(':popover-open')) return close()
+  position()
+  if (signal.aborted) return
+  observer.observe(trigger)
+  observer.observe(panel)
+  win.addEventListener('scroll', position, { capture: true, signal })
+  win.addEventListener('resize', position, { signal })
+  win.visualViewport?.addEventListener('scroll', position, { signal })
+  win.visualViewport?.addEventListener('resize', position, { signal })
+  if (!hint) {
+    const first = menu
+      ? menuItems(panel).at(last ? -1 : 0)
+      : [
+          ...panel.querySelectorAll(
+            'button:enabled,a[href],input:enabled,select:enabled,textarea:enabled,[tabindex="0"]',
+          ),
+        ].find(isAvailable)
+    panel.tabIndex = -1
+    first?.focus({ preventScroll: true })
+    if (!panel.contains(doc.activeElement)) panel.focus({ preventScroll: true })
+    if (menu &amp;&amp; last) panel.scrollTop = panel.scrollHeight
+  }
+}
+
+// Use one top-layer queue per document or modal. If its owner goes away,
+// keep pending notices with the next mounted owner.
+function enqueueToast(trigger, owned, onAction) {
+  const doc = trigger.ownerDocument
+  const scope = trigger.closest('dialog[open]') || doc
+  const host = trigger.closest('.ens-toaster')?.querySelector('.ens-queue')
+  const { message, tone, action, duration } = trigger.dataset
+  if (!host || !message) return
+  const stack = toastStacks.get(scope) || new Map()
+  toastStacks.set(scope, stack)
+  const queue = stack.keys().next().value?.parentElement || host
+  const row = doc.createElement('div')
+  const notice = doc.createElement('div')
+  const text = doc.createElement('span')
+  row.className = 'ens-toast'
+  notice.className = 'ens-notice'
+  notice.dataset.tone = tone || 'info'
+  text.textContent = message
+  notice.append(text)
+  const inner = doc.createElement('div')
+  inner.append(notice)
+  row.append(inner)
+  stack.set(row, host)
+  queue.setAttribute('popover', 'manual')
+  queue.append(row)
+  if (!queue.matches(':popover-open')) queue.showPopover()
+  queue.scrollTop = queue.scrollHeight
+
+  const status = doc.createElement('span')
+  status.className = 'ens-announcement'
+  status.setAttribute('aria-live', 'polite')
+  host.parentNode.append(status)
+  const announce = requestAnimationFrame(() =&gt; {
+    status.textContent = message
+  })
+  let timer
+  let remaining = Number(duration ?? 5000)
+  let start
+  let hovered = false
+  function remove() {
+    clearTimeout(timer)
+    cancelAnimationFrame(announce)
+    status.remove()
+    owned.delete(remove)
+    const current = row.parentElement
+    row.inert = true
+    row.remove()
+    stack.delete(row)
+    const next = stack.values().next().value
+    if ([...stack.values()].includes(current)) return
+    if (current.matches(':popover-open')) current.hidePopover()
+    current.removeAttribute('popover')
+    if (next) {
+      next.setAttribute('popover', 'manual')
+      next.append(...stack.keys())
+      if (next.isConnected) next.showPopover()
+    }
+  }
+  owned.add(remove)
+  function dismiss() {
+    if (row.inert) return
+    if (row.contains(doc.activeElement)) trigger.focus({ preventScroll: true })
+    row.inert = true
+    clearTimeout(timer)
+    timer = setTimeout(remove, 300)
+  }
+  function button(label, run) {
+    const btn = doc.createElement('button')
+    btn.className = 'ens-btn'
+    btn.type = 'button'
+    btn.textContent = label
+    btn.addEventListener('click', run)
+    notice.append(btn)
+    return btn
+  }
+  if (action)
+    button(action, () =&gt; {
+      if (row.inert) return
+      dismiss()
+      trigger.dispatchEvent(new CustomEvent('ens:action', { bubbles: true }))
+      onAction?.()
+    })
+  button('Dismiss', dismiss).dataset.kind = 'quiet'
+  function pause() {
+    if (timer == null || row.inert) return
+    clearTimeout(timer)
+    timer = null
+    remaining -= performance.now() - start
+  }
+  function resume() {
+    if (hovered || row.inert || row.contains(doc.activeElement) || timer != null) return
+    start = performance.now()
+    timer = setTimeout(dismiss, remaining)
+  }
+  if (!action &amp;&amp; remaining &gt; 0) {
+    row.addEventListener('pointerenter', () =&gt; {
+      hovered = true
+      pause()
+    })
+    row.addEventListener('pointerleave', () =&gt; {
+      hovered = false
+      resume()
+    })
+    row.addEventListener('focusin', pause)
+    row.addEventListener('focusout', () =&gt; queueMicrotask(resume))
+    resume()
+  }
+}
+
+function mountOverlays(root, captureAction) {
+  if (overlayRoots.has(root)) return overlayRoots.get(root)
+  const doc = root.ownerDocument || root
+  if (!doc.defaultView) return () =&gt; {}
+  const stack = overlayStacks.get(doc) || new Map()
+  overlayStacks.set(doc, stack)
+  const owned = new Set()
+  const lifetime = new AbortController()
+  let touch
+  function handle(event) {
+    if (event.type === 'pointerdown') touch = event.pointerType === 'touch' ? event.target : null
+    if (event.type === 'keydown' || event.type === 'click') touch = null
+    if (event.defaultPrevented || overlayEvents.has(event)) return
+    const trigger = event.target.closest?.('button[data-ens]')
+    if (!trigger || trigger.disabled || !trigger.closest('.ens')) return
+    for (let node = trigger; node &amp;&amp; node !== root; node = node.parentNode) {
+      if (overlayRoots.has(node)) return
+    }
+    const kind = trigger.dataset.ens
+    if (kind === 'toast' &amp;&amp; event.type === 'click') {
+      overlayEvents.add(event)
+      // Each action belongs to the notification that was enqueued.
+      enqueueToast(trigger, owned, captureAction?.())
+      return
+    }
+    const hint = kind === 'tooltip'
+    const arrows =
+      kind === 'dropdown' &amp;&amp;
+      event.type === 'keydown' &amp;&amp;
+      (event.key === 'ArrowDown' || event.key === 'ArrowUp')
+    if (hint) {
+      if (touch &amp;&amp; trigger.contains(touch)) return
+      if (event.type !== 'focusin' &amp;&amp; (event.type !== 'pointerover' || event.pointerType === 'touch')) return
+    } else if (!['popover', 'dropdown'].includes(kind) || (!arrows &amp;&amp; event.type !== 'click')) return
+    const panel = trigger.nextElementSibling
+    if (
+      !panel?.matches(hint ? '.ens-tooltip' : '.ens-popover') ||
+      trigger.getAttribute(hint ? 'aria-describedby' : 'aria-controls') !== panel.id
+    )
+      return
+    overlayEvents.add(event)
+    if (arrows) event.preventDefault()
+    const active = stack.get(trigger)
+    if (active) {
+      if (!hint) active.close(true)
+      else if (event.type === 'pointerover') active.enter()
+      return
+    }
+    openOverlay(trigger, panel, stack, owned, event.key === 'ArrowUp')
+    if (hint &amp;&amp; event.type === 'pointerover') stack.get(trigger)?.enter()
+  }
+  for (const type of ['click', 'keydown', 'pointerdown', 'pointerover', 'focusin']) {
+    root.addEventListener(type, handle, { signal: lifetime.signal })
+  }
+  const cleanup = () =&gt; {
+    if (lifetime.signal.aborted) return
+    lifetime.abort()
+    overlayRoots.delete(root)
+    for (const remove of owned) remove()
+  }
+  overlayRoots.set(root, cleanup)
+  return cleanup
+}
+
+/** Ensemble UI · native controls. No global listeners or network requests on import. */
+const bindings = new WeakMap()
+const copies = new WeakMap()
+const handledClicks = new WeakSet()
+
+// Adapted from Cue's FAQ keyboard navigation. See THIRD_PARTY.md.
+export function nextIndex(index, count, key) {
+  if (!Number.isInteger(count) || count &lt; 1) return -1
+  if (key === 'Home') return 0
+  if (key === 'End') return count - 1
+  if (key === 'ArrowLeft' || key === 'ArrowUp') return (index - 1 + count) % count
+  if (key === 'ArrowRight' || key === 'ArrowDown') return (index + 1) % count
+  return -1
+}
+
+// Cue's CdPlayer time display, guarded for unavailable metadata.
+export function timeLabel(seconds) {
+  if (!Number.isFinite(seconds) || seconds &lt; 0) return '–:––'
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
+}
+
+export async function copyText(text, clipboard) {
+  try {
+    if (clipboard === undefined) clipboard = globalThis.navigator?.clipboard
+    if (typeof clipboard?.writeText !== 'function') return false
+    await clipboard.writeText(text)
+    return true
+  } catch {
+    return false
+  }
+}
+
+export async function copyFeedback(button, text, onError, signal) {
+  const previous = copies.get(button)
+  if (button.disabled || signal?.aborted || previous?.pending) return
+  previous?.reset()
+  const current = { pending: true }
+  current.reset = () =&gt; {
+    signal?.removeEventListener('abort', current.reset)
+    clearTimeout(current.timer)
+    if (copies.get(button) !== current) return
+    button.removeAttribute('aria-busy')
+    delete button.dataset.result
+    copies.delete(button)
+  }
+  signal?.addEventListener('abort', current.reset, { once: true })
+  copies.set(button, current)
+  button.setAttribute('aria-busy', 'true')
+  delete button.dataset.result
+  const ok = await copyText(text)
+  if (signal?.aborted || button.isConnected === false) return current.reset()
+  current.pending = false
+  button.removeAttribute('aria-busy')
+  button.dataset.result = ok ? 'ok' : 'error'
+  current.timer = setTimeout(current.reset, ok ? 1600 : 3600)
+  if (!ok) onError?.(text)
+}
+
+function selectTab(tab, own) {
+  const group = tab.closest('[role="tablist"]')
+  if (!own(group) || tab.disabled) return
+  for (const item of group.querySelectorAll('[role="tab"]')) {
+    if (!own(item) || item.dataset.ens !== 'tab' || item.closest('[role="tablist"]') !== group) continue
+    const selected = item === tab
+    item.setAttribute('aria-selected', String(selected))
+    item.tabIndex = selected ? 0 : -1
+    const panel = item.ownerDocument.getElementById(item.getAttribute('aria-controls'))
+    if (
+      own(panel) &amp;&amp;
+      panel.getAttribute('role') === 'tabpanel' &amp;&amp;
+      panel.getAttribute('aria-labelledby') === item.id
+    )
+      panel.hidden = !selected
+  }
+}
+
+export function mount(root = document) {
+  if (bindings.has(root)) return bindings.get(root)
+  const lifetime = new AbortController()
+  const releaseOverlays = mountOverlays(root)
+  // Nested mounts own their events. Do not double-toggle on bubbling.
+  const own = (node) =&gt; {
+    if (!node || !root.contains(node)) return false
+    for (let el = node; el &amp;&amp; el !== root; el = el.parentNode) {
+      if (bindings.has(el)) return false
+    }
+    return true
+  }
+  const click = (event) =&gt; {
+    const btn = event.target.closest?.('button[data-ens]')
+    if (
+      event.defaultPrevented ||
+      handledClicks.has(event) ||
+      !own(btn) ||
+      btn.disabled ||
+      !btn.closest('.ens')
+    )
+      return
+    // A callback may unmount this root before the same click reaches its parent.
+    handledClicks.add(event)
+    const ref = btn.ownerDocument.getElementById(btn.getAttribute('aria-controls') || '')
+    switch (btn.dataset.ens) {
+      case 'copy': {
+        const source = btn.ownerDocument.getElementById(btn.dataset.source || '')
+        if (btn.dataset.source &amp;&amp; !own(source)) return
+        const text = source ? source.textContent : btn.dataset.text
+        if (text == null) return
+        void copyFeedback(
+          btn,
+          text,
+          (value) =&gt; {
+            let selected = false
+            if (
+              source?.getClientRects().length &amp;&amp;
+              source.checkVisibility?.({ visibilityProperty: true }) !== false &amp;&amp;
+              own(source)
+            ) {
+              const range = source.ownerDocument.createRange()
+              range.selectNodeContents(source)
+              const selection = source.ownerDocument.getSelection()
+              selection?.removeAllRanges()
+              selection?.addRange(range)
+              selected = Boolean(selection?.toString() &amp;&amp; selection.toString() === value)
+            }
+            btn.dispatchEvent(
+              new CustomEvent('ens:copyerror', { bubbles: true, detail: { text: value, selected } }),
+            )
+          },
+          lifetime.signal,
+        )
+        break
+      }
+      case 'like': {
+        const active = btn.getAttribute('aria-pressed') !== 'true'
+        btn.setAttribute('aria-pressed', String(active))
+        btn.dispatchEvent(new CustomEvent('ens:like', { bubbles: true, detail: { active } }))
+        break
+      }
+      case 'tab':
+        selectTab(btn, own)
+        break
+      case 'open':
+        if (own(ref) &amp;&amp; ref.tagName === 'DIALOG' &amp;&amp; !ref.open) {
+          btn.focus()
+          ref.showModal()
+        }
+        break
+      case 'remove':
+      case 'undo': {
+        if (!own(ref) || !ref.classList.contains('ens-fold')) return
+        const undo = btn.ownerDocument.getElementById(btn.dataset.undo || '')
+        const remove = ref.querySelector('[data-ens="remove"]')
+        if (!own(undo) || !own(remove)) return
+        const gone = btn.dataset.ens === 'remove'
+        undo.hidden = false
+        if (gone) undo.focus()
+        ref.inert = gone
+        ref.dataset.removed = String(gone)
+        if (!gone) {
+          remove.focus()
+          undo.hidden = true
+        }
+        break
+      }
+    }
+  }
+  const keydown = (event) =&gt; {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const item = event.target.closest?.('[data-ens="tab"],.ens-faq summary')
+    if (!own(item) || !item.closest('.ens')) return
+    const isTab = item.dataset.ens === 'tab'
+    if (
+      (isTab &amp;&amp; ['ArrowUp', 'ArrowDown'].includes(event.key)) ||
+      (!isTab &amp;&amp; ['ArrowLeft', 'ArrowRight'].includes(event.key))
+    )
+      return
+    const selector = isTab ? '[role="tablist"]' : '[data-faq]'
+    const group = item.closest(selector)
+    if (!own(group)) return
+    const items = [
+      ...group.querySelectorAll(isTab ? '[data-ens="tab"]:not(:disabled)' : '.ens-faq summary'),
+    ].filter((el) =&gt; own(el) &amp;&amp; !el.closest('[hidden],[inert]') &amp;&amp; el.closest(selector) === group)
+    if (!items.includes(item)) return
+    const next = nextIndex(items.indexOf(item), items.length, event.key)
+    if (next &lt; 0) return
+    event.preventDefault()
+    items[next].focus()
+    if (isTab) selectTab(items[next], own)
+  }
+  root.addEventListener('click', click)
+  root.addEventListener('keydown', keydown)
+  const unmount = () =&gt; {
+    if (lifetime.signal.aborted) return
+    lifetime.abort()
+    releaseOverlays()
+    root.removeEventListener('click', click)
+    root.removeEventListener('keydown', keydown)
+    bindings.delete(root)
+  }
+  bindings.set(root, unmount)
+  return unmount
+}
+</code></pre></div></details>
+  <details class="part"><summary>Licenses and credits</summary><pre tabindex="0">MIT License
+
+Copyright (c) 2026 Ensemble UI contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# Third-party notices
+
+The free component sources in [madewithcue/cuedesign](https://github.com/madewithcue/cuedesign/tree/e8f5723d029c631cf0cfb867841a85a8b5b90240) informed these adaptations.
+
+- [FAQGuide](https://github.com/madewithcue/cuedesign/blob/e8f5723d029c631cf0cfb867841a85a8b5b90240/components/faq-card-with-contact/FAQGuide.tsx) supplied the wrapping arrow-key pattern. The kit adds first and last navigation and uses native disclosure elements.
+- [CdPlayer](https://github.com/madewithcue/cuedesign/blob/e8f5723d029c631cf0cfb867841a85a8b5b90240/components/cd-peek-music-card/CdPlayer.tsx) supplied the track time formatter and inspired the disc card. The player uses a caller-provided source and native controls.
+- The tab bar, copy control, like control and empty state take interaction ideas from MagneticTabs, CopyPlus, LikeHeart and MailEmptyScreen. The controls use local styles, explicit input and native semantics.
+
+The upstream license covers the free component code. This distribution includes no upstream photographs, logos, avatar, demo tracks or paid components. No affiliation or endorsement is implied.
+
+## Upstream notice
+
+MIT License
+
+Copyright (c) 2026 Cue (cuedesign.space)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+</dialog>
+<dialog class="ens-dialog reference" id="tokens" aria-labelledby="foundation">
+  <header><h2 id="foundation">Theme and tokens</h2><button type="button" class="utility close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <p>Theme accepts children, theme (dark by default or light), className and style. Override variables on your own wrapper. In HTML, add your class alongside ens and set data-theme.</p>
+  <div class="snippet">
+  <div class="tools"><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="theme-code" aria-live="polite"><span>Copy theme</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  <pre tabindex="0"><code id="theme-code">&lt;Theme theme="light" className="portfolio"&gt;…&lt;/Theme&gt;
+
+/* In your CSS */
+.ens.portfolio { --ens-card: var(--ens-radius); }</code></pre></div>
+  <h3>Default values</h3><p>Where values differ, dark comes first and light second.</p><div class="token"><code>--ens-bg</code><span>#101113</span><span>#f7f7f5</span></div><div class="token"><code>--ens-panel</code><span>#1c1e21</span><span>#fff</span></div><div class="token"><code>--ens-raised</code><span>#282b30</span><span>#eaebee</span></div><div class="token"><code>--ens-fg</code><span>#f5f6f7</span><span>#14171b</span></div><div class="token"><code>--ens-muted</code><span>#b5bac3</span><span>#505662</span></div><div class="token"><code>--ens-line</code><span>rgb(255 255 255 / .14)</span><span>rgb(0 0 0 / .15)</span></div><div class="token"><code>--ens-focus</code><span>#91caff</span><span>#005aad</span></div><div class="token"><code>--ens-ok</code><span>#5cde9c</span><span>#067241</span></div><div class="token"><code>--ens-bad</code><span>#ff9797</span><span>#b52d37</span></div><div class="token"><code>--ens-edge</code><span>#777e89</span><span>#727782</span></div><div class="token"><code>--ens-scrim</code><span>rgb(0 0 0 / .3)</span></div><div class="token"><code>--ens-shadow</code><span>0 2px 40px 12px rgb(0 0 0 / .1)</span></div><div class="token"><code>--ens-stroke</code><span>1px</span></div><div class="token"><code>--ens-ring</code><span>3px</span></div><div class="token"><code>--ens-disabled</code><span>.6</span></div><div class="token"><code>--ens-hover</code><span>.9</span></div><div class="token"><code>--ens-active</code><span>.7</span></div><div class="token"><code>--ens-tight</code><span>5px</span></div><div class="token"><code>--ens-section</code><span>40px</span></div><div class="token"><code>--ens-display</code><span>56px</span></div><div class="token"><code>--ens-title</code><span>32px</span></div><div class="token"><code>--ens-heading</code><span>24px</span></div><div class="token"><code>--ens-modal</code><span>32px</span></div><div class="token"><code>--ens-icon</code><span>20px</span></div><div class="token"><code>--ens-disc</code><span>60px</span></div><div class="token"><code>--ens-disc-low</code><span>#6b808e</span></div><div class="token"><code>--ens-disc-high</code><span>#d7e6eb</span></div><div class="token"><code>--ens-groove</code><span>rgb(0 0 0 / .22)</span></div><div class="token"><code>--ens-switch</code><span>46px</span></div><div class="token"><code>--ens-thumb</code><span>22px</span></div><div class="token"><code>--ens-page</code><span>1280px</span></div><div class="token"><code>--ens-reading</code><span>650px</span></div><div class="token"><code>--ens-work</code><span>850px</span></div><div class="token"><code>--ens-dialog</code><span>430px</span></div><div class="token"><code>--ens-glide</code><span>cubic-bezier(.32, .72, 0, 1)</span></div><div class="token"><code>--ens-font</code><span>Inter, ui-sans-serif, system-ui, sans-serif</span></div><div class="token"><code>--ens-font-size</code><span>16px</span></div><div class="token"><code>--ens-small</code><span>14px</span></div><div class="token"><code>--ens-gap</code><span>10px</span></div><div class="token"><code>--ens-pad</code><span>20px</span></div><div class="token"><code>--ens-radius</code><span>10px</span></div><div class="token"><code>--ens-card</code><span>20px</span></div><div class="token"><code>--ens-round</code><span>9999px</span></div><div class="token"><code>--ens-hit</code><span>44px</span></div><div class="token"><code>--ens-height</code><span>50px</span></div><div class="token"><code>--ens-press</code><span>100ms</span></div><div class="token"><code>--ens-quick</code><span>200ms</span></div><div class="token"><code>--ens-move</code><span>300ms</span></div><div class="token"><code>--ens-stage</code><span>500ms</span></div><div class="token"><code>--ens-ease</code><span>cubic-bezier(.22, 1, .36, 1)</span></div>
+</dialog>
+<script>
+(() => {
+/** Native overlays. Sharing a document stack keeps nested mounts in dismissal order. */
+const overlayRoots = new WeakMap()
+const overlayStacks = new WeakMap()
+const overlayEvents = new WeakSet()
+const toastStacks = new WeakMap()
+
+function placeOverlay(trigger, panel, hint) {
+  const doc = trigger.ownerDocument
+  const view = doc.defaultView.visualViewport
+  const x = view?.offsetLeft ?? 0
+  const y = view?.offsetTop ?? 0
+  const width = view?.width ?? doc.documentElement.clientWidth
+  const height = view?.height ?? doc.documentElement.clientHeight
+  const gap = parseFloat(getComputedStyle(panel).getPropertyValue('--ens-gap')) || 10
+  panel.style.maxWidth = `min(var(--ens-dialog), ${Math.max(0, width - 2 * gap)}px)`
+  panel.style.maxHeight = Math.max(0, height - 2 * gap) + 'px'
+  const anchor = trigger.getBoundingClientRect()
+  const box = panel.getBoundingClientRect()
+  const above = anchor.top - y - 2 * gap
+  const below = y + height - anchor.bottom - 2 * gap
+  const up = below < box.height && (above > below || above >= box.height)
+  const left = hint
+    ? anchor.left + (anchor.width - box.width) / 2
+    : getComputedStyle(trigger).direction === 'rtl'
+      ? anchor.right - box.width
+      : anchor.left
+  const top = up ? anchor.top - gap - box.height : anchor.bottom + gap
+  panel.style.left = Math.max(x + gap, Math.min(left, x + width - gap - box.width)) + 'px'
+  panel.style.top = Math.max(y + gap, Math.min(top, y + height - gap - box.height)) + 'px'
+}
+
+function isAvailable(item) {
+  return (
+    !item.closest('[hidden],[inert]') &&
+    item.getClientRects().length &&
+    getComputedStyle(item).visibility === 'visible'
+  )
+}
+
+function menuItems(panel) {
+  return [...panel.querySelectorAll('.ens-menuitem:enabled:not([aria-disabled="true"])')].filter(
+    (item) => isAvailable(item) && item.closest('.ens-dropdown') === panel,
+  )
+}
+
+function menuNavigation(panel, close) {
+  let query = ''
+  let last = 0
+  return (event) => {
+    const { key, target } = event
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
+    if (key === 'Tab') {
+      close(true)
+      return
+    }
+    const items = menuItems(panel)
+    const index = items.indexOf(target)
+    let next
+    if (key === 'Home') next = items[0]
+    else if (key === 'End') next = items.at(-1)
+    else if (key === 'ArrowDown') next = items[index + 1] || items[0]
+    else if (key === 'ArrowUp') next = items[index - 1] || items.at(-1)
+    else if (key.length === 1 && key !== ' ') {
+      const letter = key.toLocaleLowerCase()
+      query = event.timeStamp - last > 600 || query === letter ? letter : query + letter
+      last = event.timeStamp
+      const start = query.length > 1 ? Math.max(0, index) : index + 1
+      next = items
+        .slice(start)
+        .concat(items.slice(0, start))
+        .find((item) => item.textContent.trim().toLocaleLowerCase().startsWith(query))
+    } else return
+    event.preventDefault()
+    next?.focus()
+  }
+}
+
+function openOverlay(trigger, panel, stack, owned, last) {
+  const doc = trigger.ownerDocument
+  const win = doc.defaultView
+  const hint = trigger.dataset.ens === 'tooltip'
+  const menu = trigger.dataset.ens === 'dropdown'
+  const lifetime = new AbortController()
+  const { signal } = lifetime
+  let timer
+  let hovering = false
+  const contains = (node) => trigger.contains(node) || panel.contains(node)
+  const position = () => {
+    if (!trigger.isConnected || !panel.isConnected || trigger.disabled || !trigger.getClientRects().length)
+      close()
+    else placeOverlay(trigger, panel, hint)
+  }
+  const observer = new win.ResizeObserver(position)
+  function close(restore = false) {
+    if (signal.aborted) return
+    lifetime.abort()
+    observer.disconnect()
+    clearTimeout(timer)
+    stack.delete(trigger)
+    owned.delete(close)
+    if (!hint) trigger.setAttribute('aria-expanded', 'false')
+    if (panel.matches(':popover-open')) panel.hidePopover()
+    if (restore) trigger.focus({ preventScroll: true })
+  }
+  const enter = () => {
+    hovering = true
+    clearTimeout(timer)
+  }
+  const leave = () => {
+    hovering = false
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      if (!contains(doc.activeElement)) close()
+    }, 200)
+  }
+  const outside = (event) => {
+    if (!contains(event.target) && !(hint && hovering && event.type === 'focusin')) close()
+  }
+  if (!hint) {
+    for (const entry of [...stack.values()]) {
+      if (!entry.panel.contains(trigger)) entry.close()
+    }
+    trigger.setAttribute('aria-expanded', 'true')
+  }
+  stack.set(trigger, { panel, close, enter })
+  owned.add(close)
+  doc.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key !== 'Escape' || event.isComposing || [...stack.keys()].at(-1) !== trigger) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      close(!hint)
+    },
+    { capture: true, signal },
+  )
+  for (const type of ['pointerdown', 'click', 'focusin']) {
+    doc.addEventListener(type, outside, { capture: true, signal })
+  }
+  if (hint) {
+    for (const node of [trigger, panel]) {
+      node.addEventListener('pointerenter', enter, { signal })
+      node.addEventListener('pointerleave', leave, { signal })
+    }
+    trigger.addEventListener(
+      'focusout',
+      () => {
+        if (!hovering) close()
+      },
+      { signal },
+    )
+  } else {
+    if (menu) panel.addEventListener('keydown', menuNavigation(panel, close), { signal })
+    panel.addEventListener(
+      'click',
+      (event) => {
+        const item = event.target.closest?.(menu ? '.ens-menuitem' : '[data-ens="dismiss"]')
+        if (
+          !item ||
+          item.closest('.ens-popover') !== panel ||
+          event.defaultPrevented ||
+          item.matches(':disabled,[aria-disabled="true"]')
+        )
+          return
+        close(true)
+        if (menu) {
+          const label = trigger.querySelector('[data-ens-label]')
+          if (label) label.textContent = item.textContent.trim()
+          trigger.dispatchEvent(
+            new CustomEvent('ens:select', {
+              bubbles: true,
+              detail: { value: item.dataset.value },
+            }),
+          )
+        }
+      },
+      { signal },
+    )
+  }
+  panel.addEventListener(
+    'toggle',
+    () => {
+      if (!panel.matches(':popover-open')) close()
+    },
+    { signal },
+  )
+  panel.showPopover()
+  // A consumer can veto the open operation in beforetoggle.
+  if (!panel.matches(':popover-open')) return close()
+  position()
+  if (signal.aborted) return
+  observer.observe(trigger)
+  observer.observe(panel)
+  win.addEventListener('scroll', position, { capture: true, signal })
+  win.addEventListener('resize', position, { signal })
+  win.visualViewport?.addEventListener('scroll', position, { signal })
+  win.visualViewport?.addEventListener('resize', position, { signal })
+  if (!hint) {
+    const first = menu
+      ? menuItems(panel).at(last ? -1 : 0)
+      : [
+          ...panel.querySelectorAll(
+            'button:enabled,a[href],input:enabled,select:enabled,textarea:enabled,[tabindex="0"]',
+          ),
+        ].find(isAvailable)
+    panel.tabIndex = -1
+    first?.focus({ preventScroll: true })
+    if (!panel.contains(doc.activeElement)) panel.focus({ preventScroll: true })
+    if (menu && last) panel.scrollTop = panel.scrollHeight
+  }
+}
+
+// Use one top-layer queue per document or modal. If its owner goes away,
+// keep pending notices with the next mounted owner.
+function enqueueToast(trigger, owned, onAction) {
+  const doc = trigger.ownerDocument
+  const scope = trigger.closest('dialog[open]') || doc
+  const host = trigger.closest('.ens-toaster')?.querySelector('.ens-queue')
+  const { message, tone, action, duration } = trigger.dataset
+  if (!host || !message) return
+  const stack = toastStacks.get(scope) || new Map()
+  toastStacks.set(scope, stack)
+  const queue = stack.keys().next().value?.parentElement || host
+  const row = doc.createElement('div')
+  const notice = doc.createElement('div')
+  const text = doc.createElement('span')
+  row.className = 'ens-toast'
+  notice.className = 'ens-notice'
+  notice.dataset.tone = tone || 'info'
+  text.textContent = message
+  notice.append(text)
+  const inner = doc.createElement('div')
+  inner.append(notice)
+  row.append(inner)
+  stack.set(row, host)
+  queue.setAttribute('popover', 'manual')
+  queue.append(row)
+  if (!queue.matches(':popover-open')) queue.showPopover()
+  queue.scrollTop = queue.scrollHeight
+
+  const status = doc.createElement('span')
+  status.className = 'ens-announcement'
+  status.setAttribute('aria-live', 'polite')
+  host.parentNode.append(status)
+  const announce = requestAnimationFrame(() => {
+    status.textContent = message
+  })
+  let timer
+  let remaining = Number(duration ?? 5000)
+  let start
+  let hovered = false
+  function remove() {
+    clearTimeout(timer)
+    cancelAnimationFrame(announce)
+    status.remove()
+    owned.delete(remove)
+    const current = row.parentElement
+    row.inert = true
+    row.remove()
+    stack.delete(row)
+    const next = stack.values().next().value
+    if ([...stack.values()].includes(current)) return
+    if (current.matches(':popover-open')) current.hidePopover()
+    current.removeAttribute('popover')
+    if (next) {
+      next.setAttribute('popover', 'manual')
+      next.append(...stack.keys())
+      if (next.isConnected) next.showPopover()
+    }
+  }
+  owned.add(remove)
+  function dismiss() {
+    if (row.inert) return
+    if (row.contains(doc.activeElement)) trigger.focus({ preventScroll: true })
+    row.inert = true
+    clearTimeout(timer)
+    timer = setTimeout(remove, 300)
+  }
+  function button(label, run) {
+    const btn = doc.createElement('button')
+    btn.className = 'ens-btn'
+    btn.type = 'button'
+    btn.textContent = label
+    btn.addEventListener('click', run)
+    notice.append(btn)
+    return btn
+  }
+  if (action)
+    button(action, () => {
+      if (row.inert) return
+      dismiss()
+      trigger.dispatchEvent(new CustomEvent('ens:action', { bubbles: true }))
+      onAction?.()
+    })
+  button('Dismiss', dismiss).dataset.kind = 'quiet'
+  function pause() {
+    if (timer == null || row.inert) return
+    clearTimeout(timer)
+    timer = null
+    remaining -= performance.now() - start
+  }
+  function resume() {
+    if (hovered || row.inert || row.contains(doc.activeElement) || timer != null) return
+    start = performance.now()
+    timer = setTimeout(dismiss, remaining)
+  }
+  if (!action && remaining > 0) {
+    row.addEventListener('pointerenter', () => {
+      hovered = true
+      pause()
+    })
+    row.addEventListener('pointerleave', () => {
+      hovered = false
+      resume()
+    })
+    row.addEventListener('focusin', pause)
+    row.addEventListener('focusout', () => queueMicrotask(resume))
+    resume()
+  }
+}
+
+function mountOverlays(root, captureAction) {
+  if (overlayRoots.has(root)) return overlayRoots.get(root)
+  const doc = root.ownerDocument || root
+  if (!doc.defaultView) return () => {}
+  const stack = overlayStacks.get(doc) || new Map()
+  overlayStacks.set(doc, stack)
+  const owned = new Set()
+  const lifetime = new AbortController()
+  let touch
+  function handle(event) {
+    if (event.type === 'pointerdown') touch = event.pointerType === 'touch' ? event.target : null
+    if (event.type === 'keydown' || event.type === 'click') touch = null
+    if (event.defaultPrevented || overlayEvents.has(event)) return
+    const trigger = event.target.closest?.('button[data-ens]')
+    if (!trigger || trigger.disabled || !trigger.closest('.ens')) return
+    for (let node = trigger; node && node !== root; node = node.parentNode) {
+      if (overlayRoots.has(node)) return
+    }
+    const kind = trigger.dataset.ens
+    if (kind === 'toast' && event.type === 'click') {
+      overlayEvents.add(event)
+      // Each action belongs to the notification that was enqueued.
+      enqueueToast(trigger, owned, captureAction?.())
+      return
+    }
+    const hint = kind === 'tooltip'
+    const arrows =
+      kind === 'dropdown' &&
+      event.type === 'keydown' &&
+      (event.key === 'ArrowDown' || event.key === 'ArrowUp')
+    if (hint) {
+      if (touch && trigger.contains(touch)) return
+      if (event.type !== 'focusin' && (event.type !== 'pointerover' || event.pointerType === 'touch')) return
+    } else if (!['popover', 'dropdown'].includes(kind) || (!arrows && event.type !== 'click')) return
+    const panel = trigger.nextElementSibling
+    if (
+      !panel?.matches(hint ? '.ens-tooltip' : '.ens-popover') ||
+      trigger.getAttribute(hint ? 'aria-describedby' : 'aria-controls') !== panel.id
+    )
+      return
+    overlayEvents.add(event)
+    if (arrows) event.preventDefault()
+    const active = stack.get(trigger)
+    if (active) {
+      if (!hint) active.close(true)
+      else if (event.type === 'pointerover') active.enter()
+      return
+    }
+    openOverlay(trigger, panel, stack, owned, event.key === 'ArrowUp')
+    if (hint && event.type === 'pointerover') stack.get(trigger)?.enter()
+  }
+  for (const type of ['click', 'keydown', 'pointerdown', 'pointerover', 'focusin']) {
+    root.addEventListener(type, handle, { signal: lifetime.signal })
+  }
+  const cleanup = () => {
+    if (lifetime.signal.aborted) return
+    lifetime.abort()
+    overlayRoots.delete(root)
+    for (const remove of owned) remove()
+  }
+  overlayRoots.set(root, cleanup)
+  return cleanup
+}
+
+/** Ensemble UI · native controls. No global listeners or network requests on import. */
+const bindings = new WeakMap()
+const copies = new WeakMap()
+const handledClicks = new WeakSet()
+
+// Adapted from Cue's FAQ keyboard navigation. See THIRD_PARTY.md.
+function nextIndex(index, count, key) {
+  if (!Number.isInteger(count) || count < 1) return -1
+  if (key === 'Home') return 0
+  if (key === 'End') return count - 1
+  if (key === 'ArrowLeft' || key === 'ArrowUp') return (index - 1 + count) % count
+  if (key === 'ArrowRight' || key === 'ArrowDown') return (index + 1) % count
+  return -1
+}
+
+// Cue's CdPlayer time display, guarded for unavailable metadata.
+function timeLabel(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '–:––'
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
+}
+
+async function copyText(text, clipboard) {
+  try {
+    if (clipboard === undefined) clipboard = globalThis.navigator?.clipboard
+    if (typeof clipboard?.writeText !== 'function') return false
+    await clipboard.writeText(text)
+    return true
+  } catch {
+    return false
+  }
+}
+
+async function copyFeedback(button, text, onError, signal) {
+  const previous = copies.get(button)
+  if (button.disabled || signal?.aborted || previous?.pending) return
+  previous?.reset()
+  const current = { pending: true }
+  current.reset = () => {
+    signal?.removeEventListener('abort', current.reset)
+    clearTimeout(current.timer)
+    if (copies.get(button) !== current) return
+    button.removeAttribute('aria-busy')
+    delete button.dataset.result
+    copies.delete(button)
+  }
+  signal?.addEventListener('abort', current.reset, { once: true })
+  copies.set(button, current)
+  button.setAttribute('aria-busy', 'true')
+  delete button.dataset.result
+  const ok = await copyText(text)
+  if (signal?.aborted || button.isConnected === false) return current.reset()
+  current.pending = false
+  button.removeAttribute('aria-busy')
+  button.dataset.result = ok ? 'ok' : 'error'
+  current.timer = setTimeout(current.reset, ok ? 1600 : 3600)
+  if (!ok) onError?.(text)
+}
+
+function selectTab(tab, own) {
+  const group = tab.closest('[role="tablist"]')
+  if (!own(group) || tab.disabled) return
+  for (const item of group.querySelectorAll('[role="tab"]')) {
+    if (!own(item) || item.dataset.ens !== 'tab' || item.closest('[role="tablist"]') !== group) continue
+    const selected = item === tab
+    item.setAttribute('aria-selected', String(selected))
+    item.tabIndex = selected ? 0 : -1
+    const panel = item.ownerDocument.getElementById(item.getAttribute('aria-controls'))
+    if (
+      own(panel) &&
+      panel.getAttribute('role') === 'tabpanel' &&
+      panel.getAttribute('aria-labelledby') === item.id
+    )
+      panel.hidden = !selected
+  }
+}
+
+function mount(root = document) {
+  if (bindings.has(root)) return bindings.get(root)
+  const lifetime = new AbortController()
+  const releaseOverlays = mountOverlays(root)
+  // Nested mounts own their events. Do not double-toggle on bubbling.
+  const own = (node) => {
+    if (!node || !root.contains(node)) return false
+    for (let el = node; el && el !== root; el = el.parentNode) {
+      if (bindings.has(el)) return false
+    }
+    return true
+  }
+  const click = (event) => {
+    const btn = event.target.closest?.('button[data-ens]')
+    if (
+      event.defaultPrevented ||
+      handledClicks.has(event) ||
+      !own(btn) ||
+      btn.disabled ||
+      !btn.closest('.ens')
+    )
+      return
+    // A callback may unmount this root before the same click reaches its parent.
+    handledClicks.add(event)
+    const ref = btn.ownerDocument.getElementById(btn.getAttribute('aria-controls') || '')
+    switch (btn.dataset.ens) {
+      case 'copy': {
+        const source = btn.ownerDocument.getElementById(btn.dataset.source || '')
+        if (btn.dataset.source && !own(source)) return
+        const text = source ? source.textContent : btn.dataset.text
+        if (text == null) return
+        void copyFeedback(
+          btn,
+          text,
+          (value) => {
+            let selected = false
+            if (
+              source?.getClientRects().length &&
+              source.checkVisibility?.({ visibilityProperty: true }) !== false &&
+              own(source)
+            ) {
+              const range = source.ownerDocument.createRange()
+              range.selectNodeContents(source)
+              const selection = source.ownerDocument.getSelection()
+              selection?.removeAllRanges()
+              selection?.addRange(range)
+              selected = Boolean(selection?.toString() && selection.toString() === value)
+            }
+            btn.dispatchEvent(
+              new CustomEvent('ens:copyerror', { bubbles: true, detail: { text: value, selected } }),
+            )
+          },
+          lifetime.signal,
+        )
+        break
+      }
+      case 'like': {
+        const active = btn.getAttribute('aria-pressed') !== 'true'
+        btn.setAttribute('aria-pressed', String(active))
+        btn.dispatchEvent(new CustomEvent('ens:like', { bubbles: true, detail: { active } }))
+        break
+      }
+      case 'tab':
+        selectTab(btn, own)
+        break
+      case 'open':
+        if (own(ref) && ref.tagName === 'DIALOG' && !ref.open) {
+          btn.focus()
+          ref.showModal()
+        }
+        break
+      case 'remove':
+      case 'undo': {
+        if (!own(ref) || !ref.classList.contains('ens-fold')) return
+        const undo = btn.ownerDocument.getElementById(btn.dataset.undo || '')
+        const remove = ref.querySelector('[data-ens="remove"]')
+        if (!own(undo) || !own(remove)) return
+        const gone = btn.dataset.ens === 'remove'
+        undo.hidden = false
+        if (gone) undo.focus()
+        ref.inert = gone
+        ref.dataset.removed = String(gone)
+        if (!gone) {
+          remove.focus()
+          undo.hidden = true
+        }
+        break
+      }
+    }
+  }
+  const keydown = (event) => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    const item = event.target.closest?.('[data-ens="tab"],.ens-faq summary')
+    if (!own(item) || !item.closest('.ens')) return
+    const isTab = item.dataset.ens === 'tab'
+    if (
+      (isTab && ['ArrowUp', 'ArrowDown'].includes(event.key)) ||
+      (!isTab && ['ArrowLeft', 'ArrowRight'].includes(event.key))
+    )
+      return
+    const selector = isTab ? '[role="tablist"]' : '[data-faq]'
+    const group = item.closest(selector)
+    if (!own(group)) return
+    const items = [
+      ...group.querySelectorAll(isTab ? '[data-ens="tab"]:not(:disabled)' : '.ens-faq summary'),
+    ].filter((el) => own(el) && !el.closest('[hidden],[inert]') && el.closest(selector) === group)
+    if (!items.includes(item)) return
+    const next = nextIndex(items.indexOf(item), items.length, event.key)
+    if (next < 0) return
+    event.preventDefault()
+    items[next].focus()
+    if (isTab) selectTab(items[next], own)
+  }
+  root.addEventListener('click', click)
+  root.addEventListener('keydown', keydown)
+  const unmount = () => {
+    if (lifetime.signal.aborted) return
+    lifetime.abort()
+    releaseOverlays()
+    root.removeEventListener('click', click)
+    root.removeEventListener('keydown', keydown)
+    bindings.delete(root)
+  }
+  bindings.set(root, unmount)
+  return unmount
+}
+
+mount()
+const find = (id) => document.getElementById(id)
+const filters = [...document.querySelectorAll('[data-filter]')]
+const entries = [...document.querySelectorAll('.entry')].map((item) => ({
+  item,
+  search: [
+    item.id,
+    item.dataset.group,
+    item.querySelector('.reference p').textContent,
+    item.querySelector('.sample').textContent,
+  ]
+    .join(' ')
+    .toLowerCase(),
+}))
+const search = find('search')
+const category = find('category')
+function filter() {
+  const terms = search.value.toLowerCase().trim().split(/\s+/)
+  let count = 0
+  for (const entry of entries) {
+    entry.item.hidden =
+      (category.value !== 'All' && category.value !== entry.item.dataset.group) ||
+      !terms.every((term) => entry.search.includes(term))
+    if (!entry.item.hidden) count++
+  }
+  find('none').hidden = count !== 0
+  find('results').textContent = count
+  find('results').setAttribute('aria-label', count + (count === 1 ? ' component' : ' components'))
+  filters.forEach((btn) => btn.setAttribute('aria-pressed', String(category.value === btn.dataset.filter)))
+}
+filters.forEach((btn) =>
+  btn.addEventListener('click', () => {
+    category.value = btn.dataset.filter
+    filter()
+  }),
+)
+category.addEventListener('change', filter)
+search.addEventListener('input', filter)
+function reset() {
+  category.value = 'All'
+  search.value = ''
+  filter()
+}
+find('clear').addEventListener('click', () => {
+  reset()
+  search.focus()
+})
+let routedDialog
+function route(source) {
+  const id = location.hash.slice(1)
+  const target = find(id)
+  if (routedDialog && routedDialog !== target && routedDialog.open) routedDialog.close()
+  if (id === 'guide' || id === 'tokens') {
+    if (!target.open) {
+      const opener = source || document.querySelector('[aria-controls="' + id + '"]')
+      routedDialog = target
+      opener.focus({ preventScroll: true })
+      target.showModal()
+      target.addEventListener(
+        'close',
+        () => {
+          if (target.open) return
+          if (routedDialog === target) routedDialog = null
+          if (location.hash === '#' + id)
+            history.replaceState(null, '', location.pathname + location.search + '#components')
+        },
+        { once: true },
+      )
+    }
+  } else if (target?.matches('.entry')) {
+    if (target.hidden) reset()
+    target.scrollIntoView({ block: 'center' })
+  }
+}
+window.addEventListener('hashchange', () => route())
+document.querySelector('.quick-start').addEventListener('click', event => {
+  if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+  event.preventDefault()
+  // Native fragment navigation would move focus away from the clicked opener.
+  history.pushState(null, '', '#guide')
+  route(event.currentTarget)
+})
+document.addEventListener('keydown', (event) => {
+  if (
+    event.key === '/' &&
+    !event.altKey &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.target.matches('input,textarea,select') &&
+    !document.querySelector('dialog[open]')
+  ) {
+    event.preventDefault()
+    search.focus()
+  }
+})
+function theme(mode) {
+  document.body.setAttribute('data-switching-theme', '')
+  document.body.dataset.theme = mode
+  // Resolve the new palette before enabling hover transitions again.
+  void document.body.offsetWidth
+  document.body.removeAttribute('data-switching-theme')
+  const label = mode === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+  find('theme').setAttribute('aria-label', label)
+  find('theme').title = label
+}
+try {
+  if (localStorage.getItem('ensemble-theme') === 'light') theme('light')
+} catch {}
+find('theme').addEventListener('click', () => {
+  theme(document.body.dataset.theme === 'dark' ? 'light' : 'dark')
+  try {
+    localStorage.setItem('ensemble-theme', document.body.dataset.theme)
+  } catch {}
+})
+// Reset before the delegated write, even if the clipboard rejects immediately.
+document.addEventListener(
+  'click',
+  (event) => {
+    const btn = event.target.closest('button[data-ens="copy"]')
+    const hint = btn?.parentElement.querySelector('.hint')
+    if (hint) hint.textContent = ''
+  },
+  true,
+)
+document.addEventListener('ens:copyerror', (event) => {
+  const hint = event.target.parentElement.querySelector('.hint')
+  if (hint)
+    hint.textContent = event.detail.selected
+      ? 'Text selected. Use your device’s Copy command.'
+      : 'Select the text and copy it manually.'
+})
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest('button')
+  if (btn?.matches('.close')) btn.closest('dialog').close()
+  if (btn?.matches('.inspect')) {
+    const card = btn.closest('.entry')
+    const dialog = card.querySelector('.reference')
+    const preview = card.querySelector('.preview')
+    // Move the live sample so its state and HTML IDs are preserved.
+    card.style.minHeight = card.offsetHeight + 'px'
+    dialog.querySelector('header').after(preview)
+    dialog.addEventListener(
+      'close',
+      () => {
+        card.prepend(preview)
+        card.style.minHeight = ''
+      },
+      { once: true },
+    )
+    btn.focus()
+    dialog.showModal()
+    dialog.scrollTop = 0
+  }
+})
+search.value = new URLSearchParams(location.search).get('q') || ''
+filter()
+route()
+
+})()
+</script>
+</body>
+</html>

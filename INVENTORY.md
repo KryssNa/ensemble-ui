@@ -6,6 +6,8 @@ The [MIT license](https://github.com/madewithcue/cuedesign/blob/e8f5723d029c631c
 
 ## Decisions
 
+The table records the 0.1.0 baseline. Version 0.2.0 adds a shared menu and overlays for the patterns in rows 22, 23 and 25. See [the roadmap](ROADMAP.md) for current coverage.
+
 | Decision | Examples | Meaning |
 | --- | --- | --- |
 | Already implemented | 6 | The kit ships the core interaction with the limits described below. |

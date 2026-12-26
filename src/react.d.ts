@@ -1,4 +1,11 @@
-import type { CSSProperties, ButtonHTMLAttributes, InputHTMLAttributes, ReactElement, ReactNode } from 'react'
+import type {
+  CSSProperties,
+  ButtonHTMLAttributes,
+  InputHTMLAttributes,
+  MouseEventHandler,
+  ReactElement,
+  ReactNode,
+} from 'react'
 
 type View = ReactElement | null
 type Tone = 'info' | 'good' | 'bad'
@@ -45,6 +52,29 @@ export function Tabs(props: {
 }): View
 export function FAQ(props: { items: readonly { id: string; question: ReactNode; answer: ReactNode }[] }): View
 export function Dialog(props: Content & { trigger: ReactNode; title: ReactNode; closeLabel?: string }): View
+export function Popover(props: Content & { trigger: ReactNode; disabled?: boolean }): View
+export function Dropdown(props: {
+  label: string
+  items: readonly { value: string; label: string; disabled?: boolean }[]
+  onSelect: (value: string) => void
+  disabled?: boolean
+}): View
+export function Tooltip(props: {
+  label: string
+  tip: string
+  pressed?: boolean
+  children: ReactNode
+  onClick?: MouseEventHandler<HTMLButtonElement>
+  disabled?: boolean
+}): View
+export function Toast(props: {
+  trigger: ReactNode
+  message: string
+  tone?: Tone
+  duration?: number
+  action?: string
+  onAction?: () => void
+}): View
 export function Notice(props: Content & { tone?: Tone }): View
 export function EmptyState(props: Content & { title: ReactNode; action?: ReactNode }): View
 export function Status(props: Content & { tone?: Tone }): View

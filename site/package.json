@@ -1,0 +1,13 @@
+{
+  "name": "ensemble-ui-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild home.jsx --bundle --platform=node --packages=external --format=esm --outfile=node_modules/.cache/home.mjs && node node_modules/.cache/home.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

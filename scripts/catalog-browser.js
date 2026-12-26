@@ -45,12 +45,40 @@ find('clear').addEventListener('click', () => {
   reset()
   search.focus()
 })
-window.addEventListener('hashchange', () => {
-  const target = find(location.hash.slice(1))
-  if (target?.matches('.entry[hidden]')) {
-    reset()
-    target.scrollIntoView()
+let routedDialog
+function route(source) {
+  const id = location.hash.slice(1)
+  const target = find(id)
+  if (routedDialog && routedDialog !== target && routedDialog.open) routedDialog.close()
+  if (id === 'guide' || id === 'tokens') {
+    if (!target.open) {
+      const opener = source || document.querySelector('[aria-controls="' + id + '"]')
+      routedDialog = target
+      opener.focus({ preventScroll: true })
+      target.showModal()
+      target.addEventListener(
+        'close',
+        () => {
+          if (target.open) return
+          if (routedDialog === target) routedDialog = null
+          if (location.hash === '#' + id)
+            history.replaceState(null, '', location.pathname + location.search + '#components')
+        },
+        { once: true },
+      )
+    }
+  } else if (target?.matches('.entry')) {
+    if (target.hidden) reset()
+    target.scrollIntoView({ block: 'center' })
   }
+}
+window.addEventListener('hashchange', () => route())
+document.querySelector('.quick-start').addEventListener('click', event => {
+  if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
+  event.preventDefault()
+  // Native fragment navigation would move focus away from the clicked opener.
+  history.pushState(null, '', '#guide')
+  route(event.currentTarget)
 })
 document.addEventListener('keydown', (event) => {
   if (
@@ -65,12 +93,24 @@ document.addEventListener('keydown', (event) => {
     search.focus()
   }
 })
-find('theme').addEventListener('click', (event) => {
-  const light = document.body.dataset.theme === 'light'
-  document.body.dataset.theme = light ? 'dark' : 'light'
-  const label = light ? 'Light theme' : 'Dark theme'
-  event.currentTarget.setAttribute('aria-label', label)
-  event.currentTarget.title = label
+function theme(mode) {
+  document.body.setAttribute('data-switching-theme', '')
+  document.body.dataset.theme = mode
+  // Resolve the new palette before enabling hover transitions again.
+  void document.body.offsetWidth
+  document.body.removeAttribute('data-switching-theme')
+  const label = mode === 'light' ? 'Switch to dark theme' : 'Switch to light theme'
+  find('theme').setAttribute('aria-label', label)
+  find('theme').title = label
+}
+try {
+  if (localStorage.getItem('ensemble-theme') === 'light') theme('light')
+} catch {}
+find('theme').addEventListener('click', () => {
+  theme(document.body.dataset.theme === 'dark' ? 'light' : 'dark')
+  try {
+    localStorage.setItem('ensemble-theme', document.body.dataset.theme)
+  } catch {}
 })
 // Reset before the delegated write, even if the clipboard rejects immediately.
 document.addEventListener(
@@ -112,4 +152,6 @@ document.addEventListener('click', (event) => {
     dialog.scrollTop = 0
   }
 })
+search.value = new URLSearchParams(location.search).get('q') || ''
 filter()
+route()

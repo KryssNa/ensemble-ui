@@ -1,8 +1,10 @@
 # Ensemble UI roadmap
 
-Start with an account menu that works at the edge of a phone screen. Its placement and dismissal behavior can serve several later controls. Everything below is proposed. Row numbers refer to the [Cue inventory](INVENTORY.md#examples).
+Version 0.2.0 ships the first four controls. Forms and navigation are next. Row numbers refer to the [Cue inventory](INVENTORY.md#examples).
 
-## Priority 1 · Overlays and feedback
+## Phase 1 · Overlays and feedback · Released in 0.2.0
+
+Try [the live catalog](https://kryssnaa.github.io/ensemble-ui/catalog.html#Popover). The dropdown example changes the sort order label. A host application supplies its own menu actions.
 
 | Build in order | First use | Acceptance check |
 | --- | --- | --- |

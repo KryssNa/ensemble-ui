@@ -1,0 +1,44 @@
+.ens .ens-rail {
+  position:fixed; inset:0 auto 0 0; z-index:5; overflow:auto;
+  display:flex; flex-direction:column; align-items:center; gap:var(--ens-gap);
+  width:calc(2 * var(--ens-section)); padding-block:var(--ens-pad);
+  background:var(--ens-bg); border-right:var(--ens-stroke) solid var(--ens-line);
+}
+.ens .ens-mark {
+  width:var(--ens-section); height:var(--ens-section); flex:none; display:flex;
+  gap:var(--ens-tight); align-items:center; justify-content:center; transform:skewX(-17deg);
+  color:var(--ens-ok); margin-bottom:var(--ens-pad);
+}
+.ens .ens-mark b { height:50%; width:6px; background:currentColor; border-radius:var(--ens-round) }
+.ens .ens-mark b:nth-child(2) { height:85% }
+.ens .ens-rail :is(a,button) {
+  flex:none; display:grid; place-items:center; width:var(--ens-hit); height:var(--ens-hit);
+  padding:0; border:none; border-radius:var(--ens-round); background:transparent;
+  color:var(--ens-muted); cursor:pointer;
+  transition:background-color var(--ens-quick) var(--ens-ease), color var(--ens-quick) var(--ens-ease),
+    transform var(--ens-press) var(--ens-ease);
+}
+.ens .ens-rail :is(a,button):hover { background:var(--ens-raised); color:var(--ens-fg) }
+.ens .ens-rail a[aria-current] { color:var(--ens-ok); background:color-mix(in srgb,var(--ens-ok) 12%,transparent) }
+.ens .ens-rail :focus-visible { outline:var(--ens-ring) solid var(--ens-focus); outline-offset:var(--ens-stroke) }
+.ens .ens-rail a:last-of-type { margin-top:auto }
+.ens .ens-rail svg {
+  width:var(--ens-icon); height:var(--ens-icon); stroke:currentColor; fill:none;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
+.ens[data-theme="light"] .ens-rail-sun,.ens:not([data-theme="light"]) .ens-rail-moon { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .ens .ens-rail :is(a,button):active { transform:scale(.95) }
+}
+@media (max-width:700px) {
+  .ens .ens-rail {
+    inset:auto 0 0; flex-direction:row; justify-content:space-evenly; gap:0;
+    width:auto; border:0; border-top:var(--ens-stroke) solid var(--ens-line);
+    padding-block:var(--ens-gap) calc(var(--ens-gap) + env(safe-area-inset-bottom));
+  }
+  .ens .ens-rail a:last-of-type { margin:0 }
+  .ens .ens-rail .ens-mark { display:none }
+}
+
+/* Foreground and background must change together during a theme switch. */
+.ens[data-switching-theme] * { transition-property:opacity !important }

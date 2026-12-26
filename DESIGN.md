@@ -1,10 +1,10 @@
 # Ensemble UI design standard
 
-Version 0.1.0 · A personal convention for compact, accessible web interfaces.
+Version 0.2.0 · A personal convention for compact, accessible web interfaces.
 
 ## How to choose
 
-1. Search the [catalog](docs/index.html) for the user action. Look for a control that already handles its interaction and focus behavior.
+1. Search the [catalog](docs/catalog.html) for the user action. Look for a control that already handles its interaction and focus behavior.
 2. Compose existing controls first. An empty library needs an EmptyState and possibly a Button. A track with an action needs TrackCard and LikeButton.
 3. Add a shared component when the interaction can be specified independently of one project’s API. Keep persistence, payment, permissions and navigation decisions in that project.
 4. When drawing from an external example, read its license, retain credit, replace demonstration assets and remove simulated activity.
@@ -33,7 +33,7 @@ The catalog reads these values from the stylesheet. Keep role names stable and o
 | Surfaces and content | `--ens-bg`, `--ens-panel`, `--ens-raised`, `--ens-fg`, `--ens-muted` |
 | Feedback and focus | `--ens-ok`, `--ens-bad`, `--ens-focus`, `--ens-ring` |
 | Dividers, input edges and elevation | `--ens-line`, `--ens-edge`, `--ens-stroke`, `--ens-shadow`, `--ens-scrim` |
-| Type | `--ens-font`, `--ens-small`, `--ens-font-size`, `--ens-heading`, `--ens-title` |
+| Type | `--ens-font`, `--ens-small`, `--ens-font-size`, `--ens-heading`, `--ens-title`, `--ens-display` |
 | Space and shape | `--ens-tight`, `--ens-gap`, `--ens-pad`, `--ens-section`, `--ens-radius`, `--ens-card`, `--ens-modal`, `--ens-round` |
 | Control sizes | `--ens-hit`, `--ens-height`, `--ens-icon`, `--ens-switch`, `--ens-thumb`, `--ens-disc` |
 | Interaction opacity | `--ens-hover`, `--ens-active`, `--ens-disabled` |
@@ -43,6 +43,12 @@ The catalog reads these values from the stylesheet. Keep role names stable and o
 Use flexible widths, wrap long names and keep each label with its control. Let cards reflow before reducing the touch area. Use a solid surface for normal cards and reserve the shadow and scrim for a modal. Use the edge token for input boundaries and the quieter line token for dividers.
 
 To extend the system, add the new variable inside `.ens` in [the stylesheet](src/style.css). Choose a role such as a warning color, define its light override and check contrast against every surface where it appears. Apply it through scoped classes and pair it with text or an icon. Verify the generated reference in Tokens. A single app can instead set the variable through Theme’s typed `style` prop.
+
+## Discovery and overlays
+
+Use the same rail and theme preference across the homepage and catalog. The mark, active navigation and release highlights use the mint accent. Reserve display type for the homepage. Keep every result reachable by keyboard and use a direct link for each component.
+
+Keep overlays anchored as the page scrolls and the viewport changes. Limit them to the available space. Use a popover for nearby settings, a dropdown for actions and a native select for form values. A tooltip supplements an accessible button label. A toast announces one event without taking focus. Keep actions available until dismissed. Put actionable failures inline.
 
 ## Interaction contracts
 

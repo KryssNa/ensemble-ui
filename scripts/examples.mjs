@@ -22,6 +22,97 @@ const demo = (name, group, note, markup, jsx, extras = [], setup = '') => ({
 
 export const examples = [
   demo(
+    'Popover',
+    'Overlays',
+    'Keep view settings beside the button that opens them. Changes stay in this preview.',
+    `<span class="ens-anchor">
+  <button type="button" class="ens-btn" data-ens="popover" aria-expanded="false" aria-controls="display-options">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
+    </svg>
+    View options
+  </button>
+  <div class="ens-popover" id="display-options" popover="manual" role="group" aria-label="View options">
+    <div class="ens-stack">
+      <strong>Library view</strong>
+      <label class="ens-toggle"><input type="checkbox" role="switch" checked>Show artwork</label>
+      <label class="ens-toggle"><input type="checkbox" role="switch">Compact rows</label>
+      <button type="button" class="ens-btn" data-ens="dismiss">Done</button>
+    </div>
+  </div>
+</span>`,
+    `<Popover trigger={<>
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+    <path d="M3 7h4m6 0h8M3 17h8m6 0h4"/><circle cx="10" cy="7" r="3"/><circle cx="14" cy="17" r="3"/>
+  </svg>
+  View options
+</>}>
+  <div className="ens-stack">
+    <strong>Library view</strong>
+    <Switch label="Show artwork" checked={artwork} onChange={setArtwork} />
+    <Switch label="Compact rows" checked={compact} onChange={setCompact} />
+    <Button kind="secondary" data-ens="dismiss">Done</Button>
+  </div>
+</Popover>`,
+    ['Button', 'Switch'],
+    'const [artwork, setArtwork] = useState(true)\n  const [compact, setCompact] = useState(false)',
+  ),
+  demo(
+    'Dropdown',
+    'Overlays',
+    'Choose a sort order. Try the arrow keys or type the first letters of a menu item.',
+    `<span class="ens-anchor">
+  <button type="button" class="ens-btn" data-ens="dropdown" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu">
+    <span data-ens-label>Newest first</span>
+  </button>
+  <div class="ens-popover ens-dropdown" popover="manual" id="sort-menu" role="menu" aria-label="Sort by">
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="new">Newest first</button>
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="old">Oldest first</button>
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="popular" disabled>Most played</button>
+    <button type="button" class="ens-menuitem" role="menuitem" tabindex="-1" data-value="title">Title</button>
+  </div>
+</span>`,
+    `<Dropdown label={sort} items={[
+  { value: 'Newest first', label: 'Newest first' },
+  { value: 'Oldest first', label: 'Oldest first' },
+  { value: 'Most played', label: 'Most played', disabled: true },
+  { value: 'Title', label: 'Title' },
+]} onSelect={setSort} />`,
+    [],
+    "const [sort, setSort] = useState('Newest first')",
+  ),
+  demo(
+    'Tooltip',
+    'Overlays',
+    'Hover or focus the bookmark for a hint. Press the button to change its state.',
+    `<span class="ens-anchor">
+  <button type="button" class="ens-btn" aria-label="Bookmark" aria-pressed="false" aria-describedby="bookmark-hint" data-ens="tooltip" data-kind="quiet"
+    onclick="this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))">
+    <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+  </button>
+  <span class="ens-tooltip" popover="manual" role="tooltip" id="bookmark-hint">Keep this track in your library</span>
+</span>`,
+    `<Tooltip label="Bookmark" tip="Keep this track in your library"
+  pressed={saved} onClick={() => setSaved(!saved)}>
+  <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+    <path d="M6 3h12v18l-6-4-6 4z"/>
+  </svg>
+</Tooltip>`,
+    [],
+    'const [saved, setSaved] = useState(false)',
+  ),
+  demo(
+    'Toast',
+    'Overlays',
+    'Show a short confirmation. Trigger several, then hover or focus one to pause its timer.',
+    `<div class="ens-toaster">
+  <button type="button" class="ens-btn" data-ens="toast" data-message="Added to queue" data-tone="good" data-duration="5000">Show toast</button>
+  <div class="ens-queue"></div>
+</div>`,
+    `<Toast trigger="Show toast" message="Added to queue" tone="good" duration={5000} />`,
+  ),
+
+  demo(
     'TrackCard',
     'Media',
     'A disc, title and artist. Supply your own audio URL to reveal native controls. The heart is independent of playback.',

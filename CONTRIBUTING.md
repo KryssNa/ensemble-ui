@@ -10,7 +10,13 @@ npm test
 npm run check
 ```
 
-The combined check rebuilds `docs/index.html` and runs the Node suite. Open the resulting file directly. Check the page with networking disabled and serve [the HTML example](examples/index.html) from the repository root for module testing.
+The combined check rebuilds `docs/catalog.html` and runs the Node suite. Open the resulting file directly. Check the page with networking disabled and serve [the HTML example](examples/index.html) from the repository root for module testing.
+
+## Homepage and Pages
+
+The homepage uses React to render static HTML at build time. Its search and rail work without a framework runtime. Run `npm ci --prefix site` once, then `npm run build:site` after changing components, shared tokens or site files. The catalog builder uses the same list of examples and navigation.
+
+GitHub Pages serves `docs/` from `main`. Keep `docs/.nojekyll` and use relative links. Review the generated files before publishing. Validate both pages through the repository subpath as well as offline. Do not place other files, secrets or test artifacts in that directory.
 
 ## Browser tests
 

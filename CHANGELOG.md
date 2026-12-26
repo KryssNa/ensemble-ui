@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Added Popover, Dropdown, Tooltip and Toast in React and HTML with typed props and interactive examples.
+- Added anchored placement, keyboard menus, hoverable hints, focus restoration and individually dismissible notifications.
+- Added a React homepage with keyboard search, direct component links, shared navigation and a persistent theme preference.
+- Moved the offline catalog to `docs/catalog.html`. The homepage lives at `docs/index.html`. Both pages work without a server.
+- For projects copying HTML source manually, include `src/overlays.css` and `src/overlays.js` beside the original files. The package imports remain unchanged. The new controls require the native Popover API.
+
 ## 0.1.0
 
 First public source release.

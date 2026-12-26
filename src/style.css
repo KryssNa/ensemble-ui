@@ -1,3 +1,4 @@
+@import './overlays.css';
 /* Ensemble UI · load once. Theme a containing element with class="ens". */
 .ens {
   color-scheme: dark;
@@ -20,6 +21,7 @@
   --ens-active: .7;
   --ens-tight: 5px;
   --ens-section: 40px;
+  --ens-display: 56px;
   --ens-title: 32px;
   --ens-heading: 24px;
   --ens-modal: 32px;
@@ -188,3 +190,6 @@
   .ens :is(.ens-btn,.ens-tab,.ens-like,.ens-progress) { border:1px solid ButtonText }
   .ens .ens-tab[aria-selected="true"],.ens .ens-like[aria-pressed="true"] { outline:2px solid Highlight }
 }
+
+.ens .ens-btn[data-ens="tooltip"] { padding-inline:var(--ens-gap) }
+.ens .ens-btn[data-ens="tooltip"][aria-pressed="true"] svg { fill:currentColor; color:var(--ens-ok) }

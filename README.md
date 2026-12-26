@@ -1,8 +1,10 @@
 # Ensemble UI
 
-15 reusable controls and a Theme wrapper for React 18, React 19, Next.js and plain HTML. One scoped stylesheet powers every example. React is an optional peer. The HTML entry has no runtime dependencies.
+[Homepage](https://kryssnaa.github.io/ensemble-ui/) · [Interactive catalog](https://kryssnaa.github.io/ensemble-ui/catalog.html) · [Start with the new overlays](https://kryssnaa.github.io/ensemble-ui/catalog.html#Popover)
 
-**[Open the offline catalog](docs/index.html)** by downloading the file and opening it in your browser. GitHub shows the HTML source. Press `/` to search, filter by category and use **Code** on any card to switch between React, HTML and API details. **Get started** includes setup and license notices. **Tokens** lists the theme variables.
+19 reusable controls and a Theme wrapper for React 18, React 19, Next.js and plain HTML. One scoped stylesheet powers every example. React is an optional peer. The HTML entry has no runtime dependencies.
+
+**[Open the offline catalog](docs/catalog.html)** by downloading the file and opening it in your browser. GitHub shows the HTML source. Press `/` to search, filter by category and use **Code** on any card to switch between React, HTML and API details. **Get started** includes setup and license notices. **Tokens** lists the theme variables.
 
 ## Install
 
@@ -17,7 +19,7 @@ npm pack
 From a neighboring application, install the file. Adjust the path if you downloaded the archive separately.
 
 ```sh
-npm install ../ensemble-ui/ensemble-ui-0.1.0.tgz
+npm install ../ensemble-ui/ensemble-ui-0.2.0.tgz
 ```
 
 For a reproducible Git dependency, replace `COMMIT_SHA` with a reviewed full commit ID and run `npm install "github:kryssnaa/ensemble-ui#COMMIT_SHA"`. This package has no npm registry release.
@@ -53,7 +55,7 @@ This example keeps the preference in memory. Connect storage or an API in the ho
 
 ## Plain HTML
 
-Try [examples/index.html](examples/index.html) for a working page. Keep [style.css](src/style.css) and [kit.js](src/kit.js) together with the [upstream notice](THIRD_PARTY.md) and [license](LICENSE). Serve the page on localhost or HTTPS for ES modules. This setup loads the controls once.
+Try [examples/index.html](examples/index.html) for a working page. Keep [style.css](src/style.css), [overlays.css](src/overlays.css), [kit.js](src/kit.js) and [overlays.js](src/overlays.js) together with the [upstream notice](THIRD_PARTY.md) and [license](LICENSE). Serve the page on localhost or HTTPS for ES modules. This setup loads the controls once.
 
 ```html
 <link rel="stylesheet" href="./src/style.css">
@@ -68,6 +70,17 @@ Try [examples/index.html](examples/index.html) for a working page. Keep [style.c
 ```
 
 Use one root per subtree. Match HTML IDs to their references and give repeated examples distinct IDs. HTML like controls emit `ens:like` with `detail.active`. Failed clipboard writes emit `ens:copyerror` with `detail.text` and `detail.selected`. Copy supports plain text. Keep the visible source available for manual copy.
+
+## Overlays and feedback
+
+The new controls use the native Popover API in current browsers. The same positioning, keyboard and dismissal logic serves both React and HTML. For a copyable two-file HTML bundle, open **Get started** in the catalog. It includes the overlay code in the copied stylesheet and module.
+
+| Component | Behavior |
+| --- | --- |
+| [Popover](https://kryssnaa.github.io/ensemble-ui/catalog.html#Popover) | Keep settings near their trigger. Escape restores focus. A click outside dismisses the panel without redirecting focus. |
+| [Dropdown](https://kryssnaa.github.io/ensemble-ui/catalog.html#Dropdown) | Use arrows, Home, End or type to find an enabled item. In React pass `onSelect`. HTML emits `ens:select` with `detail.value`. Add `data-ens-label` to the text span to update a native trigger label. |
+| [Tooltip](https://kryssnaa.github.io/ensemble-ui/catalog.html#Tooltip) | Name the button and supply a separate hint. Hover or focus shows the hint. Escape hides it. A tap activates the button. |
+| [Toast](https://kryssnaa.github.io/ensemble-ui/catalog.html#Toast) | Queue a confirmation with a five-second default duration. Hover or focus pauses the timer. Attach an action with `action` and `onAction` or listen for `ens:action` on the HTML trigger. Toasts with actions persist. |
 
 ## Customize a theme
 
@@ -89,6 +102,7 @@ For a new project, pin one library version, choose one theme at the app boundary
 | Actions | Button, LikeButton, CopyButton, UndoRow |
 | Inputs | Field, Switch |
 | Navigation | Tabs, FAQ, Dialog |
+| Overlays | Popover, Dropdown, Tooltip, Toast |
 | Feedback | EmptyState, Notice, Status, Progress, Skeleton |
 | Media | TrackCard |
 | Foundation | Theme, CSS variables, native helpers, TypeScript declarations |
@@ -97,6 +111,6 @@ The track card shows metadata by default. Pass a URL for a recording you can use
 
 ## Maintain the library
 
-Use Node 22.14+ or 24. Run `npm run check` to regenerate the catalog and run the Node tests. The source checkout needs no install for these steps. See [Contributing](CONTRIBUTING.md) for the browser suite, integration checks and component workflow.
+Use Node 22.14+ or 24. Run `npm run check` to regenerate the catalog and run the Node tests. The catalog and Node tests need no install. The separate React homepage builds with `npm ci --prefix site` and `npm run build:site`. See [Contributing](CONTRIBUTING.md) for the browser suite, integration checks and component workflow.
 
 Read the [reference inventory](INVENTORY.md), [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md). Distributed under the [MIT license](LICENSE). Retain [third-party notices](THIRD_PARTY.md) for the free Cue adaptations.

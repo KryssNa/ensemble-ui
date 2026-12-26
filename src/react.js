@@ -1,6 +1,7 @@
 'use client'
-import { createElement as h, useCallback, useId, useRef, useState } from 'react'
+import { createElement as h, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { copyFeedback, nextIndex } from './kit.js'
+import { mountOverlays } from './overlays.js'
 
 export function Theme({ theme = 'dark', children, style, className = '' }) {
   return h('div', { className: ('ens ' + className).trim(), 'data-theme': theme, style }, children)
@@ -230,6 +231,128 @@ export function Dialog({ trigger, title, children, closeLabel = 'Close' }) {
     ),
   )
 }
+function useOverlay(onSelect, onAction) {
+  const ref = useRef(null)
+  const latest = useRef({ onSelect, onAction })
+  useEffect(() => {
+    latest.current = { onSelect, onAction }
+  }, [onSelect, onAction])
+  useEffect(() => {
+    const root = ref.current
+    const unmount = mountOverlays(root, () => latest.current.onAction)
+    const trigger = root.firstElementChild
+    const handle = (event) => latest.current.onSelect?.(event.detail.value)
+    trigger.addEventListener('ens:select', handle)
+    return () => {
+      trigger.removeEventListener('ens:select', handle)
+      unmount()
+    }
+  }, [])
+  return ref
+}
+
+function Panel({ trigger, children, disabled, onSelect, menu = false }) {
+  const id = useId()
+  const ref = useOverlay(onSelect)
+  return h(
+    'span',
+    { ref, className: 'ens-anchor' },
+    h(
+      Button,
+      {
+        kind: 'secondary',
+        disabled,
+        'data-ens': menu ? 'dropdown' : 'popover',
+        'aria-expanded': false,
+        'aria-controls': id,
+        'aria-haspopup': menu ? 'menu' : undefined,
+      },
+      trigger,
+    ),
+    h(
+      'div',
+      {
+        id,
+        popover: 'manual',
+        className: menu ? 'ens-popover ens-dropdown' : 'ens-popover',
+        role: menu ? 'menu' : undefined,
+        'aria-label': menu ? trigger : undefined,
+      },
+      children,
+    ),
+  )
+}
+
+export function Popover({ trigger, children, disabled }) {
+  return h(Panel, { trigger, disabled }, children)
+}
+
+export function Dropdown({ label, items, onSelect, disabled }) {
+  return h(
+    Panel,
+    { menu: true, trigger: label, onSelect, disabled: disabled || !items.some((item) => !item.disabled) },
+    items.map(({ value, label, disabled }) =>
+      h(
+        'button',
+        {
+          key: value,
+          type: 'button',
+          className: 'ens-menuitem',
+          role: 'menuitem',
+          tabIndex: -1,
+          'data-value': value,
+          disabled,
+        },
+        label,
+      ),
+    ),
+  )
+}
+
+export function Tooltip({ label, tip, children, onClick, disabled, pressed }) {
+  const id = useId()
+  const ref = useOverlay()
+  return h(
+    'span',
+    { ref, className: 'ens-anchor' },
+    h(
+      Button,
+      {
+        kind: 'quiet',
+        'data-ens': 'tooltip',
+        'aria-label': label,
+        'aria-describedby': id,
+        'aria-pressed': pressed,
+        onClick,
+        disabled,
+      },
+      children,
+    ),
+    h('span', { id, popover: 'manual', className: 'ens-tooltip', role: 'tooltip' }, tip),
+  )
+}
+
+export function Toast({ trigger, message, tone = 'info', duration = 5000, action, onAction }) {
+  const ref = useOverlay(undefined, onAction)
+  return h(
+    'div',
+    { ref, className: 'ens-toaster' },
+    h(
+      Button,
+      {
+        kind: 'secondary',
+        'data-ens': 'toast',
+        'data-message': message,
+        'data-tone': tone,
+        'data-duration': duration,
+        'data-action': action,
+      },
+      trigger,
+    ),
+    h('div', { className: 'ens-queue' }),
+  )
+}
+
 export function Notice({ tone = 'info', children }) {
   return h(
     'div',

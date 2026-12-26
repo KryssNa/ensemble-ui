@@ -82,9 +82,9 @@ try {
   console.log('Chrome', browser.version())
   mkdirSync('.qa/shots', { recursive: true })
   await context.setOffline(true)
-  await page.goto(new URL('../docs/index.html', import.meta.url).href)
+  await page.goto(new URL('../docs/catalog.html', import.meta.url).href)
   await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') })
-  assert.equal(await at('.entry').count(), 15)
+  assert.equal(await at('.entry').count(), 19)
   for (const theme of ['dark', 'light']) {
     if (theme === 'light') await at('#theme').click()
     for (const [width, height] of sizes) {
@@ -116,7 +116,7 @@ try {
   await at('[data-filter=Inputs]').click()
   assert.ok(await at('#none').isVisible())
   await at('#clear').click()
-  for (const group of ['Actions', 'Media', 'Inputs', 'Feedback', 'Navigation', 'All']) {
+  for (const group of ['Overlays', 'Actions', 'Media', 'Inputs', 'Feedback', 'Navigation', 'All']) {
     await at('[data-filter=' + group + ']').click()
     assert.equal(
       await at('.entry:visible').count(),

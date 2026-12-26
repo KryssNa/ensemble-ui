@@ -5,7 +5,7 @@ import { Script } from 'node:vm'
 import { nextIndex, timeLabel, copyText, copyFeedback, mount } from 'ensemble-ui'
 import { examples, reactExample } from '../scripts/examples.mjs'
 const file = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
-const html = file('docs/index.html')
+const html = file('docs/catalog.html')
 
 test('wraps enabled tab or disclosure positions and ignores unrelated keys', () => {
   for (const key of ['ArrowUp', 'ArrowLeft', 'End']) assert.equal(nextIndex(0, 4, key), 3)
@@ -211,7 +211,7 @@ test('catalog has one example per public React component and matching declaratio
   const api = (path) =>
     [...file(path).matchAll(/^export (?:async )?function (\w+)/gm)].map((m) => m[1]).sort()
   const expected = ['Theme', ...examples.map((x) => x.name)].sort()
-  assert.equal(new Set(expected).size, 16)
+  assert.equal(new Set(expected).size, 20)
   assert.deepEqual(api('src/react.js'), expected)
   assert.deepEqual(api('src/react.d.ts'), expected)
   assert.deepEqual(api('src/kit.js'), api('src/kit.d.ts'))
@@ -229,12 +229,14 @@ test('catalog script parses and all ID references resolve to unique targets', ()
   )
   const ids = [...actual.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])
   assert.equal(ids.length, new Set(ids).size)
-  for (const m of actual.matchAll(/\s(?:aria-controls|aria-labelledby|data-undo|data-source)="([^"]+)"/g))
+  for (const m of actual.matchAll(
+    /\s(?:aria-controls|aria-labelledby|aria-describedby|data-undo|data-source)="([^"]+)"/g,
+  ))
     assert.ok(ids.includes(m[1]), m[1])
   assert.doesNotMatch(actual, /<(?:script|link|img|audio|iframe)\b[^>]*\b(?:href|src)=/i)
 })
 test('motion and theme rules stay scoped and the upstream notice ships', () => {
-  const css = file('src/style.css')
+  const css = file('src/style.css').replace("@import './overlays.css';", file('src/overlays.css'))
   assert.match(css, /prefers-reduced-motion:\s*reduce/)
   assert.match(css, /data-theme="light"/)
   assert.doesNotMatch(css, /transition:\s*all\b|@import\b|url\(/i)
@@ -338,4 +340,14 @@ test('every catalog reference documents props, semantics and both examples', () 
     for (const token of ['Props and states', 'Usage and accessibility', name + '-react', name + '-html'])
       assert.ok(doc.includes(token), token)
   }
+})
+
+test('catalog bundles the native entry and overlays into a complete offline setup', () => {
+  const native = html.split('<code id="base-js">')[1].split('</code>')[0]
+  const styles = html.split('<code id="base-css">')[1].split('</code>')[0]
+  assert.ok(native.includes('function mountOverlays('))
+  assert.ok(native.includes('export function mount('))
+  assert.doesNotMatch(native, /^import /m)
+  assert.ok(styles.includes('.ens-popover'))
+  assert.doesNotMatch(styles, /@import/)
 })
