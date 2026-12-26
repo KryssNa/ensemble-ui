@@ -4,7 +4,6 @@ const bindings = new WeakMap()
 const copies = new WeakMap()
 const handledClicks = new WeakSet()
 
-// Adapted from Cue's FAQ keyboard navigation. See THIRD_PARTY.md.
 export function nextIndex(index, count, key) {
   if (!Number.isInteger(count) || count < 1) return -1
   if (key === 'Home') return 0
@@ -14,7 +13,6 @@ export function nextIndex(index, count, key) {
   return -1
 }
 
-// Cue's CdPlayer time display, guarded for unavailable metadata.
 export function timeLabel(seconds) {
   if (!Number.isFinite(seconds) || seconds < 0) return '–:––'
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')

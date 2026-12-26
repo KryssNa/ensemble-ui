@@ -1,4 +1,3 @@
-/** Adapted from Cue · MIT. See THIRD_PARTY.md. */
 "use client";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as RKeyboardEvent, type MouseEvent as RMouseEvent } from "react";
 

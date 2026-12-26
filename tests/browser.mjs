@@ -158,7 +158,7 @@ try {
     if (e.name === 'TrackCard') {
       await shot('inspector')
       await accessibility('inspector')
-      const copy = doc.locator('.ens-copy:visible')
+      const copy = doc.locator('.snippet .ens-copy:visible')
       await copy.click()
       await doc.locator('[data-result=ok]').waitFor()
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), reactExample(e))

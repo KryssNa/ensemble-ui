@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arc carousel</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var Fe=Object.create;var oe=Object.defineProperty;var Ie=Object.getOwnPropertyDescriptor;var $e=Object.getOwnPropertyNames;var Be=Object.getPrototypeOf,Xe=Object.prototype.hasOwnProperty;var W=(s,l)=>()=>(l||s((l={exports:{}}).exports,l),l.exports);var Ye=(s,l,L,M)=>{if(l&&typeof l=="object"||typeof l=="function")for(let y of $e(l))!Xe.call(s,y)&&y!==L&&oe(s,y,{get:()=>l[y],enumerable:!(M=Ie(l,y))||M.enumerable});return s};var F=(s,l,L)=>(L=s!=null?Fe(Be(s)):{},Ye(l||!s||!s.__esModule?oe(L,"default",{value:s,enumerable:!0}):L,s));var se=W((Ke,ie)=>{ie.exports=window.illustrations});var le=W((Oe,ce)=>{ce.exports=window.React});var U=W((_e,ue)=>{ue.exports=window.jsxRuntime});var h=F(se(),1),a=F(le(),1),n=F(U(),1),He=[(0,h.art)(28),(0,h.art)(31),(0,h.art)(34),(0,h.art)(37),(0,h.art)(40),(0,h.art)(3),(0,h.art)(6),(0,h.art)(9),(0,h.art)(12),(0,h.art)(15)],We=["Portrait","Street","Urban","Fashion","Vintage","Nature","Minimal","Classic","Modern","Edgy"],Ue=`
 :where(.acx) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }

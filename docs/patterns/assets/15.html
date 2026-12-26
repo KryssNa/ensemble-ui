@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Expanding benefits</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var g=Object.create;var p=Object.defineProperty;var w=Object.getOwnPropertyDescriptor;var y=Object.getOwnPropertyNames;var v=Object.getPrototypeOf,z=Object.prototype.hasOwnProperty;var f=(i,t)=>()=>(t||i((t={exports:{}}).exports,t),t.exports);var N=(i,t,c,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of y(t))!z.call(i,o)&&o!==c&&p(i,o,{get:()=>t[o],enumerable:!(n=w(t,o))||n.enumerable});return i};var r=(i,t,c)=>(c=i!=null?g(v(i)):{},N(t||!i||!i.__esModule?p(c,"default",{value:i,enumerable:!0}):c,i));var m=f((B,b)=>{b.exports=window.illustrations});var l=f((P,h)=>{h.exports=window.jsxRuntime});var a=r(m(),1),e=r(l(),1),s=(0,a.art)(6),k=(0,a.art)(7),x=(0,a.art)(8),S=(0,a.art)(9),I=[{num:"01.",title:"Collect references",mosaic:k,chat:s,desc:"A good reference can be a bus ticket or a leaf. Keep a folder of pieces that catch your eye, with a note about the detail you want to remember."},{num:"02.",title:"Test the palette",mosaic:x,chat:s,desc:"Print a small strip of each color on the same paper as the final work. Compare them in daylight and under the lights where the piece will hang."},{num:"03.",title:"Plan the edition",mosaic:x,chat:s,desc:"Choose a size and paper weight before you set up the press. Keep the first clean print as the reference for the rest of the run."},{num:"04.",title:"Hang the work",mosaic:S,chat:s,desc:"Lay the prints out on the floor and try a few different orders. Move the whole sequence to the wall once the spacing feels right."}];function d({eyebrow:i="Workshop",headline:t=["From sketchbook","to gallery wall"],blurb:c="Follow a small edition of prints through four stages. Start with a collection of found objects and finish with the opening of an exhibition.",items:n=I}){return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)("style",{children:M}),(0,e.jsxs)("section",{className:"cb-section",children:[(0,e.jsxs)("div",{className:"cb-header",children:[(0,e.jsxs)("div",{className:"cb-header-left",children:[(0,e.jsx)("p",{className:"cb-eyebrow",children:i}),(0,e.jsxs)("h2",{className:"cb-title",children:[t[0],(0,e.jsx)("br",{}),t[1]]})]}),(0,e.jsx)("p",{className:"cb-blurb",children:c})]}),(0,e.jsx)("div",{className:"cb-cards",children:n.map((o,u)=>(0,e.jsxs)("article",{className:"cb-card",tabIndex:0,children:[(0,e.jsxs)("div",{className:"cb-closed",children:[(0,e.jsx)("div",{className:"cb-num",children:o.num}),(0,e.jsx)("div",{className:"cb-mosaic-wrap",children:(0,e.jsx)("img",{src:o.mosaic,className:"cb-mosaic",alt:""})}),(0,e.jsx)("h3",{className:"cb-closed-title",children:o.title})]}),(0,e.jsxs)("div",{className:"cb-opened",children:[(0,e.jsx)("img",{src:o.chat,className:"cb-chat",alt:""}),(0,e.jsxs)("div",{className:"cb-opened-body",children:[(0,e.jsx)("h3",{className:"cb-opened-title",children:o.title}),(0,e.jsx)("p",{className:"cb-opened-desc",children:o.desc})]})]})]},u))})]})]})}var M=`
 

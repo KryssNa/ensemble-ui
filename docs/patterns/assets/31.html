@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev workspace</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var q=Object.create;var R=Object.defineProperty;var U=Object.getOwnPropertyDescriptor;var Y=Object.getOwnPropertyNames;var G=Object.getPrototypeOf,K=Object.prototype.hasOwnProperty;var T=(i,a)=>()=>(a||i((a={exports:{}}).exports,a),a.exports);var O=(i,a,n,p)=>{if(a&&typeof a=="object"||typeof a=="function")for(let s of Y(a))!K.call(i,s)&&s!==n&&R(i,s,{get:()=>a[s],enumerable:!(p=U(a,s))||p.enumerable});return i};var y=(i,a,n)=>(n=i!=null?q(G(i)):{},O(a||!i||!i.__esModule?R(n,"default",{value:i,enumerable:!0}):n,i));var W=T((oe,I)=>{I.exports=window.React});var k=T((re,H)=>{H.exports=window.jsxRuntime});var o=y(W(),1),e=y(k(),1),J=["Source","Tickets","Storage","Deployments"],X=[{title:"Review Pull Request",desc:"Analyze code changes for bugs, performance issues, and standards.",prompt:"Can you help me review the latest pull request? Please check for performance bottlenecks and standard compliance.",icon:(0,e.jsxs)("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,children:[(0,e.jsx)("path",{d:"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"}),(0,e.jsx)("polyline",{points:"14 2 14 8 20 8"}),(0,e.jsx)("line",{x1:"16",y1:"13",x2:"8",y2:"13"}),(0,e.jsx)("line",{x1:"16",y1:"17",x2:"8",y2:"17"}),(0,e.jsx)("polyline",{points:"10 9 9 9 8 9"})]})},{title:"Generate Unit Tests",desc:"Automatically write comprehensive test suites for your components.",prompt:"Generate a comprehensive unit test suite using Jest and React Testing Library for the main navigation component.",icon:(0,e.jsxs)("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,children:[(0,e.jsx)("circle",{cx:"11",cy:"11",r:"8"}),(0,e.jsx)("line",{x1:"21",y1:"21",x2:"16.65",y2:"16.65"})]})},{title:"Debug Stack Trace",desc:"Paste an error log to find the root cause and get a fix instantly.",prompt:"I have a memory leak in my Node.js application. Where should I start looking to debug the stack trace?",icon:(0,e.jsxs)("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2,children:[(0,e.jsx)("rect",{x:"3",y:"3",width:"18",height:"18",rx:"2",ry:"2"}),(0,e.jsx)("line",{x1:"3",y1:"9",x2:"21",y2:"9"}),(0,e.jsx)("line",{x1:"9",y1:"21",x2:"9",y2:"9"})]})}];function Q(i){return i.replace(/[&<>'"]/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"})[a]||a)}function Z(i){let a=i.toLowerCase();return/review|pull request/.test(a)?`
       <p>I've reviewed the latest changes in the pull request. The logic looks sound, but there is a potential performance bottleneck in the loop.</p>

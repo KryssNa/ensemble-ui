@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Envelope collection</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var ke=Object.create;var se=Object.defineProperty;var ye=Object.getOwnPropertyDescriptor;var Se=Object.getOwnPropertyNames;var Ne=Object.getPrototypeOf,ze=Object.prototype.hasOwnProperty;var R=(n,c)=>()=>(c||n((c={exports:{}}).exports,c),c.exports);var Ee=(n,c,d,g)=>{if(c&&typeof c=="object"||typeof c=="function")for(let p of Se(c))!ze.call(n,p)&&p!==d&&se(n,p,{get:()=>c[p],enumerable:!(g=ye(c,p))||g.enumerable});return n};var z=(n,c,d)=>(d=n!=null?ke(Ne(n)):{},Ee(c||!n||!n.__esModule?se(d,"default",{value:n,enumerable:!0}):d,n));var re=R((Me,oe)=>{oe.exports=window.illustrations});var ce=R((Re,ne)=>{ne.exports=window.React});var $=R(($e,ie)=>{ie.exports=window.jsxRuntime});var L=z(re(),1),a=z(ce(),1),t=z($(),1),Ce=[{image:(0,L.art)(25,"landscape"),title:"Kyoto",subtitle:"JAPAN",desc:`Cherry blossoms
 and quiet mornings.

@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Product grid</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var le=Object.create;var Bt=Object.defineProperty;var ge=Object.getOwnPropertyDescriptor;var ce=Object.getOwnPropertyNames;var ue=Object.getPrototypeOf,fe=Object.prototype.hasOwnProperty;var xt=(n,o)=>()=>(o||n((o={exports:{}}).exports,o),o.exports);var me=(n,o,d,f)=>{if(o&&typeof o=="object"||typeof o=="function")for(let u of ce(o))!fe.call(n,u)&&u!==d&&Bt(n,u,{get:()=>o[u],enumerable:!(f=ge(o,u))||f.enumerable});return n};var ot=(n,o,d)=>(d=n!=null?le(ue(n)):{},me(o||!n||!n.__esModule?Bt(d,"default",{value:n,enumerable:!0}):d,n));var Ot=xt((ke,jt)=>{jt.exports=window.illustrations});var Xt=xt((ze,Kt)=>{Kt.exports=window.React});var wt=xt((Ce,Yt)=>{Yt.exports=window.jsxRuntime});var _=ot(Ot(),1),s=ot(Xt(),1),i=ot(wt(),1),he=[{id:"print-0",name:"Drift",category:"Prints",price:40,note:"A small archival print on uncoated stock.",image:(0,_.art)(1,"cover"),sizes:["A5","A4","A3"],defaultSize:"A4",tall:!1,small:.64,big:.82},{id:"print-1",name:"Nightfall",category:"Posters",price:50,note:"A full bleed poster on warm white paper.",image:(0,_.art)(6,"cover"),sizes:["A5","A4","A3"],defaultSize:"A4",tall:!0,small:.64,big:.82},{id:"print-2",name:"Bloom",category:"Prints",price:60,note:"A flat matte finish for a sunny wall.",image:(0,_.art)(11,"cover"),sizes:["A5","A4","A3"],defaultSize:"A4",tall:!1,small:.64,big:.82},{id:"print-3",name:"Tides",category:"Posters",price:70,note:"A numbered edition of fifty on satin stock.",image:(0,_.art)(16,"cover"),sizes:["A5","A4","A3"],defaultSize:"A4",tall:!1,small:.64,big:.82},{id:"print-4",name:"Frost",category:"Prints",price:80,note:"Heavy paper with a deckled edge.",image:(0,_.art)(21,"cover"),sizes:["A5","A4","A3"],defaultSize:"A4",tall:!1,small:.64,big:.82}],be={all:"All",cart:n=>`Cart ${n}`,add:"Add",added:"Added",adding:"Adding…",retry:"Retry",addToCart:"Add to Cart",again:"Try Again",failed:"Could not add it.",open:n=>`Open ${n}`,close:"Close",size:"Size",products:"Products",filter:"Filter",dark:"Dark",light:"Light"},ve=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2)),ye=`
 :where(.pgd) *,:where(.pgd) *::before,:where(.pgd) *::after{box-sizing:border-box;border:0 solid;margin:0;padding:0}

@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portal flythrough</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script src="./space.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var bt=Object.create;var ot=Object.defineProperty;var gt=Object.getOwnPropertyDescriptor;var Rt=Object.getOwnPropertyNames;var Tt=Object.getPrototypeOf,vt=Object.prototype.hasOwnProperty;var he=(l,c)=>()=>(c||l((c={exports:{}}).exports,c),c.exports);var Ht=(l,c,a,z)=>{if(c&&typeof c=="object"||typeof c=="function")for(let m of Rt(c))!vt.call(l,m)&&m!==a&&ot(l,m,{get:()=>c[m],enumerable:!(z=gt(c,m))||z.enumerable});return l};var ne=(l,c,a)=>(a=l!=null?bt(Tt(l)):{},Ht(c||!l||!l.__esModule?ot(a,"default",{value:l,enumerable:!0}):a,l));var st=he((St,rt)=>{rt.exports=window.React});var at=he((Ct,it)=>{it.exports=window.THREE});var me=he((kt,ct)=>{ct.exports=window.jsxRuntime});var C=ne(st(),1),t=ne(at(),1),N=ne(me(),1),F={sky:[[-4,"#ff8a1e"],[-.6,"#ff5b2e"],[2.6,"#ff1fe0"],[7,"#e010f0"],[12,"#4a0a6a"],[20,"#0a0212"]],sun:"#ffffff",glow:["rgba(255,170,60,.85)","rgba(255,150,40,.6)","rgba(255,100,60,.28)","rgba(255,50,150,.08)","rgba(255,40,200,0)"],stars:"#ffffff",hills:[[[-1.4,"#ff86c0"],[-.5,"#ffb2a6"],[-.1,"#fff0d8"]],[[-1.4,"#ff5fc8"],[-.6,"#ff86b4"],[-.3,"#ffa0a8"]],[[-1.4,"#d24ee0"],[-.75,"#f070d8"],[-.45,"#ff8fd0"]],[[-1.3,"#6a12b8"],[-.75,"#8a2fd0"],[-.4,"#b257e8"]],[[-1.3,"#4a0a96"],[-.95,"#6a18b8"]]],tree:"#c75be0"},Mt=`
 .ptc-root{box-sizing:border-box;position:relative;width:100%;overflow:hidden;line-height:1.2;outline:none;-webkit-tap-highlight-color:transparent}

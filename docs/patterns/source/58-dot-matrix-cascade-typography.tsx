@@ -1,4 +1,3 @@
-/** Adapted from Cue · MIT. See THIRD_PARTY.md. */
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 

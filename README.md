@@ -1,10 +1,28 @@
 # Ensemble UI
 
-[Homepage](https://kryssna.github.io/ensemble-ui/) · [Interactive catalog](https://kryssna.github.io/ensemble-ui/catalog.html) · [75 interactive patterns](https://kryssna.github.io/ensemble-ui/patterns.html) · [Start with the new overlays](https://kryssna.github.io/ensemble-ui/catalog.html#Popover)
+[Homepage](https://kryssna.github.io/ensemble-ui/) · [Interactive catalog](https://kryssna.github.io/ensemble-ui/catalog.html) · [75 interactive patterns](https://kryssna.github.io/ensemble-ui/patterns.html) · [Layouts](https://kryssna.github.io/ensemble-ui/layouts.html) · [Agents and MCP](https://kryssna.github.io/ensemble-ui/agents.html) · [Start with the new overlays](https://kryssna.github.io/ensemble-ui/catalog.html#Popover)
 
 19 reusable controls and a Theme wrapper for React 18, React 19, Next.js and plain HTML. One scoped stylesheet powers every example. React is an optional peer. The HTML entry has no runtime dependencies.
 
 **[Open the offline catalog](docs/catalog.html)** by downloading the file and opening it in your browser. GitHub shows the HTML source. Press `/` to search, filter by category and use **Code** on any card to switch between React, HTML and API details. **Get started** includes setup and license notices. **Tokens** lists the theme variables.
+
+## Layouts
+
+[Try the four layouts](https://kryssna.github.io/ensemble-ui/layouts.html) at full width, tablet or phone size. Inspect a chart, move a task, reply to a thread or update selected customers. Each layout is one React TSX file with scoped styles and sample data. Preview sizes and theme changes preserve the current state. Changing layouts resets it. Choose **Code** to copy or download the file. Use **Open preview** for a separate tab.
+
+## Agent integration
+
+Use **Copy for LLMs** to get a reference with source and API notes. **Copy for agents** adds integration steps and checks. In the component catalog, select React or HTML to limit the snippet to that format. The API tab includes both. On the [Agents page](https://kryssna.github.io/ensemble-ui/agents.html), the buttons copy the library-wide [reference](https://kryssna.github.io/ensemble-ui/llms.txt) and [project guide](https://kryssna.github.io/ensemble-ui/AGENTS.md).
+
+The optional read-only MCP server runs locally over stdio with Node 22.14+ or 24. Copy the configuration on the Agents page or use this command from a source checkout.
+
+```sh
+node bin/ensemble-ui-mcp.mjs
+```
+
+- Call `search_ensemble` with a query and optional kind (`component`, `layout`, `pattern`, `guide`). Use `limit` to request 1 to 50 matches.
+- Call `get_ensemble` with an exact ID such as `component/popover`, `guide/tokens` or `layout/inbox`. Components accept `format` of `react` or `html`. Layouts and patterns include their source files.
+- A complete checkout works offline. The packaged server has the index and component examples. It retrieves missing layout and pattern files from the public site and verifies each SHA-256 digest. If the site has changed, use a matching checkout. The server never writes project files.
 
 ## Patterns
 
@@ -69,7 +87,7 @@ This example keeps the preference in memory. Connect storage or an API in the ho
 
 ## Plain HTML
 
-Try [examples/index.html](examples/index.html) for a working page. Keep [style.css](src/style.css), [overlays.css](src/overlays.css), [kit.js](src/kit.js) and [overlays.js](src/overlays.js) together with the [upstream notice](THIRD_PARTY.md) and [license](LICENSE). Serve the page on localhost or HTTPS for ES modules. This setup loads the controls once.
+Try [examples/index.html](examples/index.html) for a working page. Keep [style.css](src/style.css), [overlays.css](src/overlays.css), [scrollbars.css](src/scrollbars.css), [kit.js](src/kit.js) and [overlays.js](src/overlays.js) together with the [upstream notice](THIRD_PARTY.md) and [license](LICENSE). Serve the page on localhost or HTTPS for ES modules. This setup loads the controls once.
 
 ```html
 <link rel="stylesheet" href="./src/style.css">

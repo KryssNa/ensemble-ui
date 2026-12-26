@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retention chart</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var pe=Object.create;var Ct=Object.defineProperty;var de=Object.getOwnPropertyDescriptor;var ue=Object.getOwnPropertyNames;var me=Object.getPrototypeOf,ge=Object.prototype.hasOwnProperty;var zt=(e,a)=>()=>(a||e((a={exports:{}}).exports,a),a.exports);var fe=(e,a,g,w)=>{if(a&&typeof a=="object"||typeof a=="function")for(let s of ue(a))!ge.call(e,s)&&s!==g&&Ct(e,s,{get:()=>a[s],enumerable:!(w=de(a,s))||w.enumerable});return e};var st=(e,a,g)=>(g=e!=null?pe(me(e)):{},fe(a||!e||!e.__esModule?Ct(g,"default",{value:e,enumerable:!0}):g,e));var Nt=zt((Ne,Rt)=>{Rt.exports=window.React});var lt=zt((Te,Tt)=>{Tt.exports=window.jsxRuntime});var l=st(Nt(),1),o=st(lt(),1),be={joined:"Joined",people:"People",month:"Month",mo:"Mo",percent:"Percent",peopleMode:"People",light:"Light",dark:"Dark",hint:"Click two months to compare them",stayed:"stayed",average:"Average"},we={light:{page:"#f3f3f1",card:"#ffffff",ink:"#17181a",muted:"#6b6b68",line:"#efefec",ghost:"#d3d3ce",ring:"rgba(42,120,214,.55)"},dark:{page:"#111110",card:"#191918",ink:"#f2f2ef",muted:"#a5a5a0",line:"#272725",ghost:"#464642",ring:"rgba(91,157,240,.6)"}},xe={light:["#e6f0fc","#b7d3f6","#7fb0ee","#3f86dc","#1c5cab"],dark:["#1b2a3d","#1f416b","#285f9e","#4a8ddb","#9cc6f8"]},ve={light:["#2a78d6","#d9541e"],dark:["#5b9df0","#f08a5d"]},St=[["Jan","January"],["Feb","February"],["Mar","March"],["Apr","April"],["May","May"],["Jun","June"],["Jul","July"],["Aug","August"],["Sep","September"],["Oct","October"],["Nov","November"]],Et=[1240,1410,1385,1602,1544,1718,1893,1836,2041,2210,2164],ke=Et.map((e,a)=>{let g=a<5?a*.012:.13+(a-5)*.012,w=e,s=Array.from({length:Et.length-a},(d,J)=>{let j=.25+g*.9+(.3+g*.1)*Math.exp(-J/2.7)+((a*7+J*5)%5-2)*.004;return w=Math.min(w-3,Math.round(e*j)),w});return{label:St[a][0],name:St[a][1],size:e,kept:s}}),ye=typeof window>"u"?l.useEffect:l.useLayoutEffect,Me=()=>typeof window<"u"&&!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches,G=e=>e.toLocaleString("en-US"),f=e=>Math.round(e*100),At=e=>[1,3,5].map(a=>parseInt(e.slice(a,a+2),16)),$e=e=>{let[a,g,w]=e.map(s=>(s/=255,s<=.03928?s/12.92:((s+.055)/1.055)**2.4));return .2126*a+.7152*g+.0722*w},Pt=e=>`${e} point${e===1?"":"s"}`,W=e=>`${e+1} month${e?"s":""}`;function ht(e){let a=e.length;if(a<2)return"";let g=e.map((s,d)=>d&&d<a-1?(e[d+1][1]-e[d-1][1])/(e[d+1][0]-e[d-1][0]):d?(e[d][1]-e[d-1][1])/(e[d][0]-e[d-1][0]):(e[1][1]-e[0][1])/(e[1][0]-e[0][0])),w=`M${e[0][0]},${e[0][1]}`;for(let s=1;s<a;s++){let d=(e[s][0]-e[s-1][0])/3;w+=`C${e[s-1][0]+d},${e[s-1][1]+g[s-1]*d} ${e[s][0]-d},${e[s][1]-g[s]*d} ${e[s][0]},${e[s][1]}`}return w}var Ce=`
 :where(.crt) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }

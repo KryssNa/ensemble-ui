@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Disc player</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var st=Object.create;var ge=Object.defineProperty;var dt=Object.getOwnPropertyDescriptor;var pt=Object.getOwnPropertyNames;var lt=Object.getPrototypeOf,ut=Object.prototype.hasOwnProperty;var J=(a,i)=>()=>(i||a((i={exports:{}}).exports,i),i.exports);var ft=(a,i,p,u)=>{if(i&&typeof i=="object"||typeof i=="function")for(let s of pt(i))!ut.call(a,s)&&s!==p&&ge(a,s,{get:()=>i[s],enumerable:!(u=dt(i,s))||u.enumerable});return a};var X=(a,i,p)=>(p=a!=null?st(lt(a)):{},ft(i||!a||!a.__esModule?ge(p,"default",{value:a,enumerable:!0}):p,a));var he=J((xt,be)=>{be.exports=window.illustrations});var xe=J((yt,ve)=>{ve.exports=window.React});var Q=J((wt,ye)=>{ye.exports=window.jsxRuntime});var R=X(he(),1),t=X(xe(),1),n=X(Q(),1),V=[(0,R.art)(35,"cover"),(0,R.art)(36,"cover"),(0,R.art)(37,"cover"),(0,R.art)(38,"cover")],we=[...["Alpine light","Last tram","Night market","Daybreak"].map((a,i)=>({title:a,artist:"Silent preview",duration:126+i*15,cover:V[i],lyrics:["Scene one","Opening titles","Street level","From the roof","Evening light","Closing credits"]}))],mt=`/* kit-shield: undo Tailwind preflight inside the component (Kit) */
 :where(.cdp) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }

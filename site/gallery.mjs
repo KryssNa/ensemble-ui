@@ -1,3 +1,4 @@
+import { contextControls } from './context.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { favicon, rail, pageAssets } from './rail.mjs'
 import { copy } from '../scripts/examples.mjs'
@@ -48,7 +49,8 @@ ${favicon(style)}
 ${style}
 ${read('site/rail.css')}
 ${read('scripts/catalog.css')}
-${read('site/gallery.css')}</style></head>
+${read('site/gallery.css')}
+${read('site/context.css')}</style></head>
 <body class="ens" data-theme="dark">
 <script>try{if(localStorage.getItem('ensemble-theme')==='light')document.body.dataset.theme='light'}catch{}</script>
 ${rail('patterns', version)}
@@ -74,6 +76,7 @@ ${rail('patterns', version)}
   <section id="code" hidden aria-label="Pattern source">
     <div class="files"><select class="ens-field" aria-label="Source file" id="file"></select>
       ${copy('Copy code', 'snippet')}<a id="download" class="ens-btn" download>Download</a></div>
+    ${contextControls('pattern')}<div hidden id="pattern-files"></div>
     <p id="info"></p><div class="manual" role="status"></div>
     <pre tabindex="0"><code id="snippet"></code></pre>
   </section>
@@ -82,5 +85,6 @@ ${rail('patterns', version)}
 mount()
 })()</script>
 <script>${read('site/theme.js')}
+${read('site/context.js')}
 ${read('site/gallery.js')}</script></body></html>`
 writeFileSync(new URL('../docs/patterns.html', import.meta.url), html)

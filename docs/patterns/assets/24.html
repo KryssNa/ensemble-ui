@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scroll tracker</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var ie=Object.create;var F=Object.defineProperty;var ae=Object.getOwnPropertyDescriptor;var le=Object.getOwnPropertyNames;var ce=Object.getPrototypeOf,pe=Object.prototype.hasOwnProperty;var z=(t,n)=>()=>(n||t((n={exports:{}}).exports,n),n.exports);var he=(t,n,h,u)=>{if(n&&typeof n=="object"||typeof n=="function")for(let d of le(n))!pe.call(t,d)&&d!==h&&F(t,d,{get:()=>n[d],enumerable:!(u=ae(n,d))||u.enumerable});return t};var v=(t,n,h)=>(h=t!=null?ie(ce(t)):{},he(n||!t||!t.__esModule?F(h,"default",{value:t,enumerable:!0}):h,t));var Y=z((fe,$)=>{$.exports=window.illustrations});var I=z((ge,j)=>{j.exports=window.React});var E=z((we,K)=>{K.exports=window.jsxRuntime});var O=v(Y(),1),a=v(I(),1),o=v(E(),1),de=[{id:"step-0",label:"Collect references",title:"Collect references",paragraphs:["A good reference can be a bus ticket or a leaf. Keep a folder of pieces that catch your eye, with a note about the detail you want to remember.","Sort the pieces by shape. A round date stamp can sit next to the shadow of a cup.","Draw each shape once, then turn the paper and draw it again from memory."]},{id:"step-1",label:"Test the palette",title:"Test the palette",paragraphs:["Print a small strip of each color on the same paper as the final work. Compare them in daylight and under the lights where the piece will hang.","Write the proportions on the back of each sample. Leave a strip of unprinted paper alongside the ink.","Let the sheet dry overnight. The darkest color often changes the most."]},{id:"step-2",label:"Plan the edition",title:"Plan the edition",paragraphs:["Choose a size and paper weight before you set up the press. Keep the first clean print as the reference for the rest of the run.","Leave space below the image for a number and a signature. Make a pencil mark where each edge of the sheet meets the board.","Lay fresh sheets in a single layer on a drying rack. Check the registration every few pulls."]},{id:"step-3",label:"Hang the work",title:"Hang the work",paragraphs:["Lay the prints out on the floor and try a few different orders. Move the whole sequence to the wall once the spacing feels right.","Cut paper templates the size of each frame and tape them in place. Test the arrangement from the doorway.","Check the glass for reflections and label each print with its paper, ink and edition size."]}],be=`
 :where(.ssb) { line-height: normal; -webkit-text-size-adjust: auto; }

@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Share panel</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var Xt=Object.create;var Nt=Object.defineProperty;var Gt=Object.getOwnPropertyDescriptor;var Wt=Object.getOwnPropertyNames;var zt=Object.getPrototypeOf,jt=Object.prototype.hasOwnProperty;var Ye=(i,a)=>()=>(a||i((a={exports:{}}).exports,a),a.exports);var Qt=(i,a,f,T)=>{if(a&&typeof a=="object"||typeof a=="function")for(let D of Wt(a))!jt.call(i,D)&&D!==f&&Nt(i,D,{get:()=>a[D],enumerable:!(T=Gt(a,D))||T.enumerable});return i};var Pe=(i,a,f)=>(f=i!=null?Xt(zt(i)):{},Qt(a||!i||!i.__esModule?Nt(f,"default",{value:i,enumerable:!0}):f,i));var It=Ye((ln,Bt)=>{Bt.exports=window.illustrations});var Ht=Ye((dn,_t)=>{_t.exports=window.React});var Ze=Ye((cn,Ft)=>{Ft.exports=window.jsxRuntime});var qt=Pe(It(),1),x=Pe(Ht(),1),s=Pe(Ze(),1),Vt={hint:"Hold to share",open:"Share",opened:"Opened {name}",copied:"Copied",linkCopied:"Saved",shared:"Shared",failed:"Couldn’t share",dark:"Dark",light:"Light",whatsapp:"Messages",gmail:"Mail",x:"Favorites",telegram:"Team",copy:"Collection",more:"More"},Yt=["whatsapp","gmail","x","telegram","copy"];var ae=i=>(0,s.jsx)("svg",{viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"1.8",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:i}),Zt={whatsapp:ae((0,s.jsx)("path",{d:"M4 4h16v13H9l-5 4z"})),gmail:ae((0,s.jsx)("path",{d:"M3 5h18v14H3zM3 5l9 8 9-8"})),x:ae((0,s.jsx)("path",{d:"M12 21 3 11Q0 1 12 6Q24 1 21 11Z"})),telegram:ae((0,s.jsxs)(s.Fragment,{children:[(0,s.jsx)("circle",{cx:"12",cy:"7",r:"4"}),(0,s.jsx)("path",{d:"M3 21q0-13 18 0Z"})]})),copy:ae((0,s.jsxs)(s.Fragment,{children:[(0,s.jsx)("rect",{x:"8.5",y:"8.5",width:"12",height:"12",rx:"3.5"}),(0,s.jsx)("path",{d:"M15.5 5A2.5 2.5 0 0 0 13 3.500H6.500a3 3 0 0 0-3 3V13A2.500 2.500 0 0 0 5 15.500"})]})),more:ae((0,s.jsxs)(s.Fragment,{children:[(0,s.jsx)("path",{d:"M12 14.500V3.500M8 7l4-3.800L16 7"}),(0,s.jsx)("path",{d:"M7 10.500H6.500a2.500 2.500 0 0 0-2.500 2.500v5A2.500 2.500 0 0 0 6.500 20.500h11A2.500 2.500 0 0 0 20 18v-5a2.500 2.500 0 0 0-2.500-2.500H17"})]}))},w=i=>Math.max(0,Math.min(1,i)),F=i=>i*i*(3-2*i),K=(i,a,f)=>i+(a-i)*f,Ot=()=>typeof matchMedia<"u"&&matchMedia("(prefers-reduced-motion: reduce)").matches,Ne=12,se=25,Jt="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",en=`precision highp float;uniform vec2 S;uniform float K,M,KN,Q,RD,E;uniform vec4 C[6],B;uniform vec3 T;uniform sampler2D P;
 float box(vec2 p,vec2 h,float r){vec2 q=abs(p)-h+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}

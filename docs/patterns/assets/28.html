@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Review edits</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var tt=Object.create;var ze=Object.defineProperty;var nt=Object.getOwnPropertyDescriptor;var rt=Object.getOwnPropertyNames;var st=Object.getPrototypeOf,it=Object.prototype.hasOwnProperty;var Ne=(o,a)=>()=>(a||o((a={exports:{}}).exports,a),a.exports);var ot=(o,a,p,w)=>{if(a&&typeof a=="object"||typeof a=="function")for(let b of rt(a))!it.call(o,b)&&b!==p&&ze(o,b,{get:()=>a[b],enumerable:!(w=nt(a,b))||w.enumerable});return o};var ae=(o,a,p)=>(p=o!=null?tt(st(o)):{},ot(a||!o||!o.__esModule?ze(p,"default",{value:o,enumerable:!0}):p,o));var Re=Ne((mt,Ee)=>{Ee.exports=window.React});var ce=Ne((bt,je)=>{je.exports=window.jsxRuntime});var s=ae(Re(),1),t=ae(ce(),1),at={to:"To",subject:"Subject",reading:"Reading your draft",count:(o,a)=>o?`${o} of ${a} suggestions`:`${a} suggestion${a===1?"":"s"}`,done:"All suggestions reviewed",accept:"Accept",reject:"Reject",acceptAll:"Accept All",rejectAll:"Reject All",accepted:"Accepted",rejected:"Rejected",acceptedN:o=>`Accepted ${o}`,rejectedN:o=>`Rejected ${o}`,undo:"Undo",send:"Finish",sending:"Finishing",sent:"Reviewed",notSent:"Try again",prev:"Previous suggestion",next:"Next suggestion",light:"Light",dark:"Dark"},P=(o,a,p,w,b)=>({id:o,from:a,to:p,title:w,why:b}),ct="Print workshop on Saturday",lt=[["Hello everyone,"],["The print room ",P("s1","will be opening its doors","opens","Use a verb","Keeps the invitation short.")," on Saturday. ",P("s2","Participants should arrive by ten.","Please arrive by 10 am.","Address the group","Speak directly to the reader.")],["Bring ",P("s3","a couple of","two","Be specific","Name the quantity.")," sketches and ",P("s4","something to write with","a pencil","Name the tool","Pens can mark the screens."),"."],["The studio has space for twelve. ",P("s5","Please make a reply by Thursday","Reply by Thursday","Shorten","Keep the deadline clear."),"."],["See you ",P("s6","soon","at the press","Add detail","Close on a place."),"."],["The print team"]],dt=`.sge{--page:#f5f5f7;--card:#fff;--pop:#fff;--ink:#1d1d1f;--mid:#6e6e73;--line:#e8e8ed;--line2:#d2d2d7;--fill:#f5f5f7;--fill2:#e8e8ed;--hov:#dcdce1;--ins:#1a7f37;--insb:rgba(52,168,83,.12);--del:#b42318;--mark:rgba(0,113,227,.35);--accent:#0071e3;--ring:rgba(0,125,250,.6);color:var(--ink);font:400 14px/1.45 var(--ff);letter-spacing:-.006em;text-align:left;-webkit-font-smoothing:antialiased;color-scheme:light}
 .sge.dark{--page:#000;--card:#161618;--pop:#2c2c2e;--ink:#f5f5f7;--mid:#a1a1a6;--line:#2a2a2e;--line2:#3a3a3e;--fill:#222225;--fill2:#333336;--hov:#414145;--ins:#5cd37a;--insb:rgba(52,199,89,.17);--del:#ff8a80;--mark:rgba(64,156,255,.45);color-scheme:dark}

@@ -1,3 +1,4 @@
+import { contextControls } from '../site/context.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { examples, copy, reactExample } from './examples.mjs'
 import { api } from './api.mjs'
@@ -61,6 +62,7 @@ const items = order
     <dialog class="ens-dialog reference" id="${name}-docs" aria-labelledby="${name}-heading">
       <header><h2 id="${name}-heading">${name}</h2>${close}</header>
       <p>${escape(item.note)}</p>
+      ${contextControls('component')}
       <div role="tablist" class="ens-tabs" aria-label="Implementation">${choices.map((label, i) => `<button type="button" class="ens-tab" data-ens="tab" id="${name}-choice-${i}" role="tab" aria-selected="${!i}" aria-controls="${name}-panel-${i}" tabindex="${i ? -1 : 0}">${label}</button>`).join('')}</div>
       ${panels.map((panel, i) => `<div class="ens-panel" id="${name}-panel-${i}" role="tabpanel" aria-labelledby="${name}-choice-${i}" tabindex="0" ${i ? 'hidden' : ''}>${panel}</div>`).join('')}
     </dialog>
@@ -113,6 +115,7 @@ ${typography}
 ${style}
 ${read('site/rail.css')}
 ${read('scripts/catalog.css')}
+${read('site/context.css')}
 </style>
 </head>
 <body class="ens" data-theme="dark">
@@ -164,6 +167,7 @@ ${rail('components', version)}
 (() => {
 ${runtime}
 ${read('scripts/catalog-browser.js')}
+${read('site/context.js')}
 })()
 </script>
 </body>

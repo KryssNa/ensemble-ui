@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper folds</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script src="./space.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var Ae=Object.create;var de=Object.defineProperty;var Ce=Object.getOwnPropertyDescriptor;var Ie=Object.getOwnPropertyNames;var ke=Object.getPrototypeOf,De=Object.prototype.hasOwnProperty;var N=(n,l)=>()=>(l||n((l={exports:{}}).exports,l),l.exports);var Ne=(n,l,w,I)=>{if(l&&typeof l=="object"||typeof l=="function")for(let b of Ie(l))!De.call(n,b)&&b!==w&&de(n,b,{get:()=>l[b],enumerable:!(I=Ce(l,b))||I.enumerable});return n};var C=(n,l,w)=>(w=n!=null?Ae(ke(n)):{},Ne(l||!n||!n.__esModule?de(w,"default",{value:n,enumerable:!0}):w,n));var me=N((Be,fe)=>{fe.exports=window.illustrations});var ve=N((Xe,he)=>{he.exports=window.React});var xe=N((je,ge)=>{ge.exports=window.THREE});var B=N((We,we)=>{we.exports=window.jsxRuntime});var x=C(me(),1),c=C(ve(),1),s=C(xe(),1),o=C(B(),1),Le=[{img:(0,x.art)(31,"cover"),title:"Icons of Style",credit:"Print series"},{img:(0,x.art)(32,"cover"),title:"Ochre & Static",credit:"Print series"},{img:(0,x.art)(33,"cover"),title:"Long Shadow",credit:"Print series"},{img:(0,x.art)(34,"cover"),title:"Room Nº 4",credit:"Print series"},{img:(0,x.art)(35,"cover"),title:"North Wind",credit:"Print series"},{img:(0,x.art)(36,"cover"),title:"Slow Burn",credit:"Print series"},{img:(0,x.art)(37,"cover"),title:"Salt & Copper",credit:"Print series"}],Oe=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"],Ve=`varying vec2 vUv;
 uniform float uTime, uAmplitude, uFoldProgress, uPointerStrength, uPointerAmplitude, uHalftoneDotSize, uHalftoneStrength, uMorphProgress, uDistortionStrength, uPointerActive;

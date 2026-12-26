@@ -2,6 +2,11 @@
 
 ## 0.2.0
 
+- Added four responsive React layouts with working local examples, resizable previews and copyable TSX.
+- Added a read-only MCP server, a searchable catalog index, project references and paired context copy buttons.
+- Added slim native scrollbars inside themed content. Include `src/scrollbars.css` when copying the individual files.
+- Consolidated notices in the shared license files and removed boilerplate from copied examples.
+
 - Added 75 optional interactive patterns with search, isolated previews, copyable source and local thumbnails. React, motion and WebGL preview bundles load separately from the library.
 
 - Added Popover, Dropdown, Tooltip and Toast in React and HTML with typed props and interactive examples.

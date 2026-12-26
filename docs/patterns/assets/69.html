@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coupon wave</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var Xe=Object.create;var Le=Object.defineProperty;var Ye=Object.getOwnPropertyDescriptor;var Je=Object.getOwnPropertyNames;var Qe=Object.getPrototypeOf,Ze=Object.prototype.hasOwnProperty;var ze=(i,a)=>()=>(a||i((a={exports:{}}).exports,a),a.exports);var et=(i,a,n,l)=>{if(a&&typeof a=="object"||typeof a=="function")for(let p of Je(a))!Ze.call(i,p)&&p!==n&&Le(i,p,{get:()=>a[p],enumerable:!(l=Ye(a,p))||l.enumerable});return i};var ye=(i,a,n)=>(n=i!=null?Xe(Qe(i)):{},et(a||!i||!i.__esModule?Le(n,"default",{value:i,enumerable:!0}):n,i));var Fe=ze((mt,Pe)=>{Pe.exports=window.React});var ke=ze((bt,Ie)=>{Ie.exports=window.jsxRuntime});var r=ye(Fe(),1),t=ye(ke(),1),tt={field:"Discount code",apply:"Apply",save:"You save",total:"Total",pay:"Pay Now",remove:"Remove code",invalid:"This code isn’t valid. Check the spelling.",failed:"We couldn’t check this code. Try again.",percentOff:"{value}% off",amountOff:"{value} off",demoCodes:"Demo codes:",dark:"Dark",light:"Light"},nt=[{name:"Desk print",price:180},{name:"Print mount",price:40}],at={WINTER25:{percent:25},SAVE10:{percent:10}},it=["#ff5c9e","#ff9957","#ffdb61","#6be6bd","#57b8ff","#a175ff"],ot=["#ff5c9e","#ff9957","#ff80b8","#4ddbe6","#57b8ff","#a175ff"],ce=i=>Math.round(i*100)/100,$e=(i,a)=>i?ce(Math.max(0,Math.min(a,i.amount??a*(i.percent??0)/100))):0,re=()=>typeof matchMedia<"u"&&matchMedia("(prefers-reduced-motion: reduce)").matches,rt=2400,ct=1080,qe=i=>rt*(1-Math.pow(1-Math.min(i/ct,1),1/1.5)),pt="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",st=`precision highp float;uniform vec2 R,O;uniform float T,D,K,S;uniform vec3 C[6];
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}

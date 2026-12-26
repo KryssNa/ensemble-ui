@@ -1,0 +1,94 @@
+.ens :is(.ens-layouts,.ens-agents) [hidden] { display:none }
+.ens .head .ens-context { width:min(100%,var(--ens-dialog)) }
+.ens :is(.ens-bar,.ens-choices,.ens-note,.ens-request) {
+  display:flex; align-items:center; gap:var(--ens-gap); flex-wrap:wrap;
+}
+.ens .ens-bar { margin-block:var(--ens-pad) }
+.ens .ens-bar > :first-child { margin-right:auto }
+.ens .ens-layouts #standalone { color:var(--ens-muted); font-size:var(--ens-small); padding-inline:var(--ens-gap) }
+.ens .ens-layouts #standalone:hover { color:var(--ens-fg) }
+.ens .ens-choices { gap:var(--ens-tight) }
+.ens .ens-choices a {
+  justify-content:center; color:var(--ens-muted); border-radius:var(--ens-round);
+  font-size:var(--ens-small); font-weight:500; padding-inline:var(--ens-pad);
+  transition:background-color var(--ens-quick) var(--ens-ease), transform var(--ens-press) var(--ens-ease);
+}
+.ens .ens-choices a:hover { background:var(--ens-raised); color:var(--ens-fg); text-decoration:none }
+.ens .ens-choices [aria-current],.ens .ens-choices [aria-current]:hover { background:var(--ens-fg); color:var(--ens-bg) }
+.ens .ens-canvas {
+  height:clamp(540px,75dvh,960px); overflow:hidden; border-radius:var(--ens-card);
+  border:var(--ens-stroke) solid var(--ens-line);
+  background:radial-gradient(var(--ens-line) var(--ens-stroke),transparent var(--ens-stroke)) center / var(--ens-pad) var(--ens-pad) var(--ens-surface);
+}
+.ens .ens-canvas iframe {
+  display:block; margin:auto; width:100%; max-width:100%; height:100%;
+  border:none; box-shadow:var(--ens-shadow);
+}
+.ens #layout-code:not([hidden]) { display:flex; flex-direction:column; padding:0 var(--ens-pad) var(--ens-pad); height:100%; background:var(--ens-surface) }
+.ens :is(.ens-layouts,.ens-agents) pre {
+  overflow:auto; margin:0; padding:var(--ens-pad); border-radius:var(--ens-radius); background:var(--ens-bg);
+  font:var(--ens-small)/1.6 ui-monospace,monospace;
+}
+.ens :is(.ens-layouts,.ens-agents) pre:focus-visible { outline:var(--ens-ring) solid var(--ens-focus) }
+.ens .ens-note { margin-block:var(--ens-pad); justify-content:space-between; font-size:var(--ens-small) }
+.ens :is(.ens-note span,.ens-guide p,.ens-request p,.ens-files span,.ens-hint) { color:var(--ens-muted) }
+.ens .ens-connect {
+  display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr); gap:var(--ens-section);
+  padding-block:var(--ens-section); border-top:var(--ens-stroke) solid var(--ens-line);
+}
+.ens .ens-guide { display:flex; flex-direction:column; justify-content:center; gap:var(--ens-pad); max-width:var(--ens-reading) }
+.ens .ens-agents h2 { font-size:var(--ens-heading) }
+.ens .ens-agents .ens-guide h2 { font-size:var(--ens-title) }
+.ens .ens-guide ol { padding-left:var(--ens-pad); margin:0 }
+.ens .ens-guide li { padding-left:var(--ens-gap) }
+.ens .ens-guide li+li { margin-top:var(--ens-gap) }
+.ens .ens-guide li::marker,.ens .ens-guide code,.ens .ens-files b { color:var(--ens-accent) }
+.ens .ens-agents code { font-size:var(--ens-small) }
+.ens .ens-safe-text { font-size:var(--ens-small) }
+.ens .ens-config,.ens .ens-request { padding:var(--ens-pad); background:var(--ens-surface); box-shadow:var(--ens-inset); border-radius:var(--ens-card) }
+.ens .ens-config .ens-bar { margin-top:0 }
+.ens .ens-config h2,.ens .ens-request h2 { font-size:var(--ens-font-size) }
+.ens .ens-config pre { white-space:pre-wrap; overflow-wrap:anywhere }
+.ens .ens-request { background:var(--ens-tint); gap:var(--ens-pad) }
+.ens .ens-request div:first-child { flex:1 1 var(--ens-dialog) }
+.ens .ens-request p { margin-top:var(--ens-tight) }
+.ens .ens-hint:empty { display:none }
+.ens .ens-hint { margin-bottom:var(--ens-gap) }
+.ens .ens-files { display:grid; margin-top:var(--ens-section) }
+.ens .ens-files h2 { margin-bottom:var(--ens-pad) }
+.ens .ens-files a {
+  display:grid; grid-template-columns:1fr 3fr auto; border-top:var(--ens-stroke) solid var(--ens-line);
+  padding:var(--ens-gap) 0; font-size:var(--ens-small);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .ens .ens-choices a:active { transform:scale(.95) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ens .ens-choices a { transition:opacity var(--ens-press) var(--ens-ease) }
+  .ens .ens-choices a:active { opacity:var(--ens-active) }
+}
+@media(max-width:860px) {
+  .ens .ens-connect { grid-template-columns:minmax(0,1fr); gap:var(--ens-pad); padding-block:var(--ens-pad); margin-top:var(--ens-pad) }
+  .ens .ens-choices { width:100% }
+  .ens .ens-choices a { flex:auto; padding-inline:var(--ens-tight) }
+  .ens .ens-devices { margin-right:auto }
+  .ens .ens-bar { justify-content:space-between }
+  .ens .ens-files a { grid-template-columns:1fr auto }
+  .ens .ens-files span { grid-area:2/1 }
+}
+@media(max-width:600px) {
+  .ens .ens-layouts .head,.ens .ens-agents .head { align-items:flex-start; flex-direction:column; gap:var(--ens-gap) }
+  .ens .ens-layouts .ens-bar { margin-block:var(--ens-gap) }
+  .ens .ens-canvas { height:68dvh; min-height:var(--ens-dialog) }
+  .ens .ens-layouts .ens-devices { display:none }
+  .ens .ens-layouts .ens-bar > .view-mode:last-child { margin-left:auto }
+  .ens #layout-code,.ens .ens-config { padding:var(--ens-gap) }
+  .ens #layout-code .ens-bar strong { width:100% }
+  .ens #layout-code .ens-bar .ens-btn { flex:auto; padding-inline:var(--ens-gap) }
+  .ens .ens-choices { flex-wrap:nowrap; gap:0; justify-content:space-between }
+  .ens .ens-choices a { padding-inline:var(--ens-tight) }
+}
+@media(max-width:360px) {
+  .ens .ens-choices a { padding-inline:0 }
+  .ens .ens-config .ens-bar { flex-wrap:wrap }
+}

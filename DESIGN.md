@@ -26,6 +26,8 @@ The variables in [style.css](src/style.css) define the theme. Set `data-theme="l
 
 ## Token map
 
+Native scrollbars use a transparent track and a 6 px rounded thumb. The thumb uses the theme edge color and gains contrast on hover. Firefox uses its thin scrollbar setting. Forced colors keep the browser defaults. The document scrollbar opts in when the body has the `.ens` class.
+
 The catalog reads these values from the stylesheet. Keep role names stable and override values on the smallest relevant theme wrapper. Use the same names in both modes.
 
 | Purpose | Variables |

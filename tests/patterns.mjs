@@ -1,27 +1,9 @@
 import { strict as assert } from 'node:assert'
 import { createRequire } from 'node:module'
-import { createServer } from 'node:http'
-import { readFile, mkdir } from 'node:fs/promises'
-import { resolve, sep } from 'node:path'
+import { mkdir } from 'node:fs/promises'
+import { server } from './serve.mjs'
 const require = createRequire(import.meta.url)
 const { chromium } = require('playwright')
-const root = resolve('docs')
-const server = createServer(async (req, res) => {
-  const path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname)
-  if (!path.startsWith(root + sep)) return res.writeHead(404).end()
-  try {
-    const data = await readFile(path)
-    const types = { html: 'text/html', js: 'text/javascript', woff2: 'font/woff2', webp: 'image/webp' }
-    res.writeHead(200, {
-      'Content-Type': types[path.split('.').pop()] || 'text/plain',
-      'Access-Control-Allow-Origin': '*',
-    })
-    res.end(data)
-  } catch {
-    res.writeHead(404).end()
-  }
-})
-await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const base = process.env.PATTERNS_BASE || 'http://127.0.0.1:' + server.address().port + '/'
 const b = await chromium.launch({
   channel: process.env.BROWSER_CHANNEL || 'chrome',
@@ -90,7 +72,7 @@ try {
   await at('#name').getByText('Card sphere').waitFor()
   await at('#source').click()
   assert.equal(await at('#live iframe').count(), 0)
-  await at('#code .ens-copy:enabled').click()
+  await at('#code .files .ens-copy:enabled').click()
   await at('#code [data-result=ok]').waitFor()
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), await at('#snippet').textContent())
   await at('#file').selectOption('art.ts')

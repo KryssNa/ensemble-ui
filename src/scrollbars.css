@@ -1,0 +1,19 @@
+/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  :where(.ens,.ens *,:root:has(> body.ens))::-webkit-scrollbar { width:6px; height:6px }
+  :where(.ens,.ens *,:root:has(> body.ens))::-webkit-scrollbar-track,
+  :where(.ens,.ens *,:root:has(> body.ens))::-webkit-scrollbar-corner { background:transparent }
+  :where(.ens,.ens *,:root:has(> body.ens))::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  :where(.ens,.ens *,:root:has(> body.ens))::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    :where(.ens,.ens *,:root:has(> body.ens)) {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}

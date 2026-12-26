@@ -1,0 +1,6 @@
+[
+  { "id": "analytics", "name": "Analytics", "description": "Compare date ranges and inspect daily views, likes, shares and follows." },
+  { "id": "projects", "name": "Projects", "description": "Search the board, add tasks and move work between columns." },
+  { "id": "inbox", "name": "Inbox", "description": "Filter unread conversations, reply to a message or archive a thread." },
+  { "id": "customers", "name": "Customers", "description": "Sort accounts, filter by plan and update selected customers together." }
+]

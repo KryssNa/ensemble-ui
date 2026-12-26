@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Burn reveal</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var A=Object.create;var L=Object.defineProperty;var D=Object.getOwnPropertyDescriptor;var O=Object.getOwnPropertyNames;var F=Object.getPrototypeOf,G=Object.prototype.hasOwnProperty;var B=(o,t)=>()=>(t||o((t={exports:{}}).exports,t),t.exports);var H=(o,t,d,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let e of O(t))!G.call(o,e)&&e!==d&&L(o,e,{get:()=>t[e],enumerable:!(n=D(t,e))||n.enumerable});return o};var M=(o,t,d)=>(d=o!=null?A(F(o)):{},H(t||!o||!o.__esModule?L(d,"default",{value:o,enumerable:!0}):d,o));var S=B((W,P)=>{P.exports=window.React});var y=B((j,T)=>{T.exports=window.jsxRuntime});var f=M(S(),1),r=M(y(),1);function R(){let o=(0,f.useRef)(null),t=(0,f.useRef)(()=>{}),d=(0,f.useRef)(()=>{});return(0,f.useEffect)(()=>{let n=o.current,e=n.getContext("2d"),z=matchMedia("(prefers-reduced-motion: reduce)"),s=0,u=0,w=0,m=[];function x(a,b){let h=w,c=new Path2D;for(let l=0;l<92;l++){let i=l*Math.PI/46,p=h*(1+.046*Math.sin(7*i+a/35)+.026*Math.sin(17*i+b/12)+.019*Math.cos(37*i));c.lineTo(a+Math.cos(i)*p,b+Math.sin(i)*p)}c.closePath(),e.save(),e.globalCompositeOperation="source-atop",e.shadowColor="#ff5317",e.shadowBlur=28;for(let[l,i]of[["#3c160d",16],["#dd3b05",8],["#ffaf31",4],["#fffbd0",2]])e.strokeStyle=l,e.lineWidth=i,e.stroke(c);e.globalCompositeOperation="destination-out",e.shadowBlur=0,e.fillStyle="#000",e.fill(c),e.restore()}function E(){m=[],s=n.clientWidth,u=n.clientHeight;let a=Math.min(devicePixelRatio,2);n.width=s*a,n.height=u*a,e.scale(a,a),w=Math.min(s*.135,u*.2),e.fillStyle="#eee9dd",e.fillRect(0,0,s,u),e.fillStyle="#211a14",e.font="italic 700 "+Math.min(s*.23,u*.48)+"px Georgia,serif",e.textBaseline="middle",e.textAlign="center",e.fillText("Ashes",s/2,u/2,s*.86),x(s*.61,u*.47)}function v(a){let b=n.getBoundingClientRect(),h=a.clientX-b.left,c=a.clientY-b.top;if(m.length&&!z.matches){let[l,i]=m,p=Math.min(28,Math.ceil(Math.hypot(h-l,c-i)/(w*.38)));for(let g=1;g<p;g++)x(l+(h-l)*g/p,i+(c-i)*g/p)}x(h,c),m=[h,c]}let C=()=>{m=[]};t.current=E,d.current=()=>e.clearRect(0,0,s,u);let k=new ResizeObserver(E);return k.observe(n),n.addEventListener("pointermove",v),n.addEventListener("pointerdown",v),n.addEventListener("pointerleave",C),()=>{k.disconnect(),n.removeEventListener("pointermove",v),n.removeEventListener("pointerdown",v),n.removeEventListener("pointerleave",C)}},[]),(0,r.jsxs)("main",{className:"ember",children:[(0,r.jsx)("style",{children:`
       body{margin:0}

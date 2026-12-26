@@ -1,4 +1,5 @@
 import React from 'react'
+import layouts from './layouts.json'
 import patterns from './patterns.json'
 import { Button } from '../src/react.js'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -26,6 +27,8 @@ function Search() {
   const entries = [
     ...examples,
     { name: 'Theme', group: 'Tokens' },
+    ...layouts.map(({ id, name }) => ({ name, group: 'Layouts', href: './layouts.html#' + id })),
+    { name: 'Agents', group: 'MCP · LLMs', href: './agents.html' },
     ...patterns.map(([file, name, group]) => ({ name, group: 'Patterns · ' + group, file })),
   ]
   return (
@@ -50,15 +53,15 @@ function Search() {
       </Button>
       <div className="ens-matches" hidden>
         <div id="matches" role="listbox" aria-label="Components">
-          {entries.map(({ name, group, file }) => (
+          {entries.map(({ name, group, file, href }) => (
             <a
-              key={name}
-              href={
+              key={file || href || name}
+              href={href || (
                 file
                   ? './patterns.html#' + file.split('.')[0]
                   : './catalog.html#' + (name === 'Theme' ? 'tokens' : name)
-              }
-              id={'option-' + (file || name)}
+              )}
+              id={'option-' + (file || href?.split('#').pop() || name)}
               role="option"
               tabIndex={-1}
               aria-selected="false"
@@ -150,7 +153,7 @@ function Home() {
             Ensemble <span>UI</span>
           </h1>
           <p>
-            {examples.length} components and {patterns.length} interactive patterns for React and HTML.
+            {examples.length} components, {layouts.length} layouts and {patterns.length} interactive patterns for React and HTML.
           </p>
           <Search />
         </div>

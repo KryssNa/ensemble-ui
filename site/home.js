@@ -79,6 +79,11 @@ finder.addEventListener('submit', (event) => {
     location.assign('./patterns.html?q=' + encodeURIComponent(input.value.trim()))
     return
   }
+  if (!target && matches.length && matches.every((link) => link.getAttribute('href').startsWith('./layouts.html'))) {
+    event.preventDefault()
+    location.assign('./layouts.html')
+    return
+  }
   if (target) {
     event.preventDefault()
     target.click()

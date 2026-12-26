@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fluid testimonials</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var ze=Object.create;var oe=Object.defineProperty;var Ne=Object.getOwnPropertyDescriptor;var Ce=Object.getOwnPropertyNames;var Te=Object.getPrototypeOf,Me=Object.prototype.hasOwnProperty;var W=(r,o)=>()=>(o||r((o={exports:{}}).exports,o),o.exports);var $e=(r,o,a,i)=>{if(o&&typeof o=="object"||typeof o=="function")for(let p of Ce(o))!Me.call(r,p)&&p!==a&&oe(r,p,{get:()=>o[p],enumerable:!(i=Ne(o,p))||i.enumerable});return r};var $=(r,o,a)=>(a=r!=null?ze(Te(r)):{},$e(o||!r||!r.__esModule?oe(a,"default",{value:r,enumerable:!0}):a,r));var ae=W((We,re)=>{re.exports=window.illustrations});var ie=W((qe,ne)=>{ne.exports=window.React});var q=W((De,se)=>{se.exports=window.jsxRuntime});var k=$(ae(),1),s=$(ie(),1),t=$(q(),1),y=[(0,k.art)(15,"avatar"),(0,k.art)(16,"avatar"),(0,k.art)(17,"avatar"),(0,k.art)(18,"avatar")],Le=[{quote:"Collect references",text:"I keep a box of tickets and labels beside my desk.",name:"Archive",role:"Workshop notes",avatar:y[0]},{quote:"Test the palette",text:"The paper changed the ink from red to rust.",name:"Ink room",role:"Workshop notes",avatar:y[1]},{quote:"Plan the edition",text:"We numbered each sheet in pencil.",name:"Workshop",role:"Workshop notes",avatar:y[2]},{quote:"Hang the work",text:"We tried the whole sequence on the floor first.",name:"Gallery",role:"Workshop notes",avatar:y[3]},{quote:"Store the prints",text:"A sheet of tissue protects the ink.",name:"Library",role:"Workshop notes",avatar:y[0]}],Be={orange:["#ff6b00","#ffb347","#ff3c00","#ff9500"],blue:["#0055ff","#66a3ff","#0033cc","#3377ff"],green:["#00a859","#5cd68d","#00733c","#2eb872"]},Ee={"--bg":"#ffffff","--tm":"#111111","--ts":"#666666","--ti":"#555555","--cb":"#f4f4f5","--cs":"rgba(0,0,0,0.02)","--csh":"rgba(0,0,0,0.1)","--tb":"#f4f4f5","--tbo":"#eaeaea","--tt":"#777777","--tab":"#ffffff","--tat":"#111111","--tas":"rgba(0,0,0,0.06)"},Pe={"--bg":"#0a0a0a","--tm":"#ffffff","--ts":"#a0a0a0","--ti":"#888888","--cb":"#141415","--cs":"rgba(0,0,0,0.3)","--csh":"rgba(0,0,0,0.6)","--tb":"#1a1a1c","--tbo":"#333333","--tt":"#999999","--tab":"#2a2a2c","--tat":"#ffffff","--tas":"rgba(0,0,0,0.3)"};function Re(r){let o=0,a=0,i=0;r.length===4?(o=parseInt(r[1]+r[1],16),a=parseInt(r[2]+r[2],16),i=parseInt(r[3]+r[3],16)):r.length===7&&(o=parseInt(r.slice(1,3),16),a=parseInt(r.slice(3,5),16),i=parseInt(r.slice(5,7),16)),o/=255,a/=255,i/=255;let p=Math.min(o,a,i),x=Math.max(o,a,i),u=x-p,b=0;u===0?b=0:x===o?b=(a-i)/u%6:x===a?b=(i-o)/u+2:b=(o-a)/u+4,b=Math.round(b*60),b<0&&(b+=360);let z=(x+p)/2,L=u===0?0:u/(1-Math.abs(2*z-1));return{h:b,s:+(L*100).toFixed(1),l:+(z*100).toFixed(1)}}function me(r){let{h:o,s:a,l:i}=Re(r);return[`hsl(${o}, ${a}%, ${i}%)`,`hsl(${(o+15)%360}, ${a}%, ${Math.min(i+15,90)}%)`,`hsl(${(o-15+360)%360}, ${a}%, ${Math.max(i-15,10)}%)`,`hsl(${o}, ${a}%, ${Math.min(i+25,95)}%)`]}var Se=`
 :where(.mb) { line-height: normal; -webkit-text-size-adjust: auto; }

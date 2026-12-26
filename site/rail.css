@@ -57,12 +57,12 @@ body.ens {
   .ens .ens-rail :is(a,button) { transition:opacity var(--ens-press) var(--ens-ease) }
   .ens .ens-rail :is(a,button):active { opacity:var(--ens-active) }
 }
-@media(max-width:1130px) {
+@media(max-width:1280px) {
   body.ens { --ens-gutter:var(--ens-pad) }
   .ens .ens-rail .nav-item { padding-inline:var(--ens-gap) }
   .ens .version { display:none }
 }
-@media(max-width:930px) {
+@media(max-width:1000px) {
   body.ens { padding-bottom:var(--ens-safe) }
   .ens .ens-rail { min-height:calc(var(--ens-section) + var(--ens-pad) + var(--ens-gap)) }
   .ens .nav-tabs {
@@ -75,6 +75,7 @@ body.ens {
   .ens .nav-item svg { display:block }
   .ens .nav-tabs .nav-item { min-width:max-content; padding-inline:var(--ens-tight) }
   .ens .nav-tabs { gap:0 }
+  .ens .nav-tabs .nav-home { display:none }
   .ens .ens-rail .brand { font-size:var(--ens-font-size); letter-spacing:-.025em; gap:var(--ens-tight) }
   .ens .nav-actions .quick-start { padding-inline:var(--ens-gap); margin-left:var(--ens-tight); gap:var(--ens-tight) }
   .ens .ens-queue { bottom:var(--ens-safe) }
@@ -85,6 +86,12 @@ body.ens {
   .ens .ens-rail { gap:0 }
   .ens .nav-actions .quick-start { box-shadow:none; background:none; padding:0; margin-left:var(--ens-tight) }
 }
+@media(max-width:390px) {
+  .ens .nav-tabs .nav-item { padding-inline:0; min-width:var(--ens-hit); flex:auto }
+}
+@media(max-width:345px) {
+  .ens .nav-item:not([aria-current]) span { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden }
+}
 @media(max-width:370px) {
   body.ens { --ens-gutter:var(--ens-gap) }
   .ens .ens-rail .brand { font-size:var(--ens-font-size); gap:0 }
@@ -93,3 +100,10 @@ body.ens {
   .ens .nav-tabs { padding-inline:0 }
 }
 .ens[data-switching-theme] * { transition-property:opacity !important }
+
+/* Keep the draggable thumb clear of rounded dialog and code panel corners. */
+@media (forced-colors:none) {
+  .ens .ens-dialog::-webkit-scrollbar-track:vertical { margin-block:var(--ens-pad) }
+  .ens pre::-webkit-scrollbar-track:vertical { margin-block:var(--ens-gap) }
+  .ens pre::-webkit-scrollbar-track:horizontal { margin-inline:var(--ens-gap) }
+}

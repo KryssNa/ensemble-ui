@@ -22,6 +22,10 @@ GitHub Pages serves `docs/` from `main`. Keep `docs/.nojekyll` and use relative 
 
 Keep examples in docs/patterns/source. Add the file, label and category to site/patterns.json and a 480 by 320 WebP capture to docs/patterns/thumbs. Use local art and sample data. Rebuild with npm run build:site. The generated pages and runtime bundles belong in docs/patterns/assets. Test the gallery with npm run test:browser after building both pages. Check its initial network requests, one heavy scene, the source helper and keyboard dismissal. Keep the gallery out of the npm files list.
 
+## Layouts and reference data
+
+Add each layout to `site/layouts.json` and provide its TSX source in `docs/layouts`. Export a client component with an optional light or dark theme. Use local state and synthetic records. Keep the preview independent of external services. Rebuild the site and run the catalog check to update source digests and examples. The site bundles the layout previews separately. The package includes the read-only CLI, the reference index and two text guides. Keep the CLI out of browser imports.
+
 ## Browser tests
 
 Install the optional test dependencies in the checkout. The browser suite uses an isolated Chrome profile, reads its test clipboard and saves screenshots to the ignored `.qa/shots` directory.

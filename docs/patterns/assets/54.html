@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Empty inbox</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var St=Object.create;var We=Object.defineProperty;var Lt=Object.getOwnPropertyDescriptor;var zt=Object.getOwnPropertyNames;var Nt=Object.getPrototypeOf,Tt=Object.prototype.hasOwnProperty;var je=(a,o)=>()=>(o||a((o={exports:{}}).exports,o),o.exports);var Ct=(a,o,i,u)=>{if(o&&typeof o=="object"||typeof o=="function")for(let c of zt(o))!Tt.call(a,c)&&c!==i&&We(a,c,{get:()=>o[c],enumerable:!(u=Lt(o,c))||u.enumerable});return a};var ce=(a,o,i)=>(i=a!=null?St(Nt(a)):{},Ct(o||!a||!a.__esModule?We(i,"default",{value:a,enumerable:!0}):i,a));var Ze=je((Gt,Ue)=>{Ue.exports=window.React});var de=je((Wt,qe)=>{qe.exports=window.jsxRuntime});var r=ce(Ze(),1),e=ce(de(),1),Ft={used:14.7,total:15},Et={used:4.3,total:15},Rt={used:14.7,total:50},Oe={to:"hello@example.com",text:"The new prints are ready for pickup."},$t={inbox:"Inbox",starred:"Starred",sent:"Sent",archive:"Archive",trash:"Trash",newMessage:"New Message",upgrade:"Get 50 GB",clear:"Clear Space",undo:"Undo",goToInbox:"Go to Inbox",write:"Write a Message",to:"To",placeholder:"Write something",message:"Message",send:"Send",close:"Close",failed:"That did not work. Please try again.",notSent:"Not sent. Try again.",folders:"Folders",dark:"Dark",light:"Light",storage:(a,o,i)=>`${a} of ${o} ${i}`,remove:a=>`Delete message to ${a}`},Pt=["inbox","starred","sent","archive","trash"],O=a=>String(Math.round(a*10)/10),Z={inbox:"M2 9.5V12A1.5 1.5 0 0 0 3.5 13.5h9A1.5 1.5 0 0 0 14 12V9.5M2 9.5l2-6.5h8l2 6.5M2 9.5h3.5l1 2h3l1-2H14",starred:"M8 2l1.800 3.800 4.200.6-3 2.900.7 4.200L8 11.500l-3.700 2 .7-4.200-3-2.900 4.200-.6z",sent:"M14 2L7 9M14 2L9.5 14 7 9 2 6.5z",archive:"M2 3h12v3.500H2zM3 6.500V13h10V6.500M6.500 9.500h3",trash:"M2.5 4.5h11M6 4.5V2.5h4v2M4 4.5l.7 9h6.600l.7-9",new:"M7.5 2.5H4A1.5 1.5 0 0 0 2.5 4v8A1.5 1.5 0 0 0 4 13.5h8a1.5 1.5 0 0 0 1.5-1.5V8.5M12 2l2 2-6 6-2.500.5L6 8z",x:"M4 4l8 8M12 4l-8 8"},ue={full:["in","alert"],clear:["shut","tick"],upgraded:["in","tick"],starred:["shut","star"],sent:["open","up"],archive:["shut","box"],trash:["open","bin"]},It=[[-7,-6],[9,7],[-10,-8],[7,5],[-5,-7]],Qt=`
 :where(.mes) *,:where(.mes) *::before,:where(.mes) *::after{box-sizing:border-box;border:0 solid;margin:0;padding:0}

@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dot cascade</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var Fe=Object.create;var ve=Object.defineProperty;var Xe=Object.getOwnPropertyDescriptor;var $e=Object.getOwnPropertyNames;var Ue=Object.getPrototypeOf,Be=Object.prototype.hasOwnProperty;var ye=(e,t)=>()=>(t||e((t={exports:{}}).exports,t),t.exports);var je=(e,t,n,f)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of $e(t))!Be.call(e,a)&&a!==n&&ve(e,a,{get:()=>t[a],enumerable:!(f=Xe(t,a))||f.enumerable});return e};var oe=(e,t,n)=>(n=e!=null?Fe(Ue(e)):{},je(t||!e||!e.__esModule?ve(n,"default",{value:e,enumerable:!0}):n,e));var Ee=ye((et,Se)=>{Se.exports=window.React});var se=ye((tt,Te)=>{Te.exports=window.jsxRuntime});var d=oe(Ee(),1),g=oe(se(),1),E=600,P=337,Z=281.5,Ce=76.5,Re=20.5,qe=10,Me=18,Ve=4.85,Ye=.58,Ge=4.56,Ke=.42,Ie=[4.98,.68],We=[4.73,.4],ke=[.001,.003,.009,.028,.07,.148,.334,.674,.872,.95,.985,.998,.998,.985,.95,.873,.676,.33,.129,.052,.016,.003,.001,0,.001];function Ae(e){e=e.replace(/^#/,""),e.length===3&&(e=e.split("").map(p=>p+p).join(""));let t=parseInt(e.substring(0,2),16)/255,n=parseInt(e.substring(2,4),16)/255,f=parseInt(e.substring(4,6),16)/255,a=Math.max(t,n,f),b=Math.min(t,n,f),x=0,c=0,v=(a+b)/2;if(a!==b){let p=a-b;c=v>.5?p/(2-a-b):p/(a+b),a===t?x=(n-f)/p+(n<f?6:0):a===n?x=(f-t)/p+2:x=(t-n)/p+4,x/=6}return[x*360,c,v]}function Je(e,t){return t===0?Ve+e*Ye:t===2?Ge+e*Ke:e%2===0?Ie[0]+e*Ie[1]:We[0]+e*We[1]}function Qe(e){let t=document.createElement("canvas");t.width=E,t.height=P;let n=t.getContext("2d",{willReadFrequently:!0});if(!n)return[];n.fillStyle="#000",n.fillRect(0,0,E,P),n.font="900 170px sans-serif",n.textAlign="center",n.textBaseline="middle",n.fillStyle="#fff",n.fillText(e,E/2,P/2+15);let f=[],a=n.measureText(e).width,b=(E-a)/2;for(let c=0;c<e.length;c++){let v=n.measureText(e[c]).width;f.push({minX:b,maxX:b+v,i:c}),b+=v}let x=[];for(let c=0;c<qe;c++){let v=Math.round(Ce+c*Re),p=n.getImageData(0,v,E,1).data,R=!1,M=0;for(let y=0;y<=E;y++){let O=y<E?p[y*4]:0;if(O>128&&!R)R=!0,M=y;else if(O<=128&&R){R=!1;let w=y-1;if(w>=M){let j=(M+w)/2,L=1,z=0;for(let N of f)if(j>=N.minX&&j<=N.maxX){z=N.i;break}z===0?L=0:z===e.length-1&&e.length>1&&(L=2),x.push({row:c,rowY:Ce+c*Re,zone:L,x0:M,x1:w,delay:Je(c,L)})}}}}return x}var Ze=`
 :where(.dmc) { line-height: normal; -webkit-text-size-adjust: auto; }

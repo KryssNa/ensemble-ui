@@ -32,7 +32,11 @@
     "CONTRIBUTING.md",
     "CHANGELOG.md",
     "docs/index.html",
-    "docs/catalog.html"
+    "docs/catalog.html",
+    "bin/ensemble-ui-mcp.mjs",
+    "docs/agents-index.json",
+    "docs/llms.txt",
+    "docs/AGENTS.md"
   ],
   "sideEffects": [
     "*.css"
@@ -46,9 +50,9 @@
     }
   },
   "scripts": {
-    "build": "node scripts/catalog.mjs",
+    "build": "node scripts/catalog.mjs && node site/build-index.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/overlays.mjs && node tests/home.mjs && node tests/patterns.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/overlays.mjs && node tests/home.mjs && node tests/patterns.mjs && node tests/layouts.mjs",
     "check": "npm run build && npm test",
     "build:site": "npm --prefix site run build"
   },
@@ -56,5 +60,8 @@
     "type": "git",
     "url": "git+https://github.com/KryssNa/ensemble-ui.git"
   },
-  "homepage": "https://kryssna.github.io/ensemble-ui/"
+  "homepage": "https://kryssna.github.io/ensemble-ui/",
+  "bin": {
+    "ensemble-ui-mcp": "./bin/ensemble-ui-mcp.mjs"
+  }
 }

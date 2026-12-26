@@ -1,4 +1,3 @@
-/** Adapted from Cue · MIT. See THIRD_PARTY.md. */
 "use client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 

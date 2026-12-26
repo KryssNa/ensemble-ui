@@ -105,17 +105,32 @@ async function readSource() {
   const button = el('code').querySelector('.ens-copy')
   const message = el('code').querySelector('.manual')
   const url = './patterns/source/' + file.value
+  const context = [...el('code').querySelectorAll('[data-context]')]
+  const sourceFiles = [...file.options].map(option => option.value)
+  el('pattern-files').textContent = ''
+  for (const item of context) item.disabled = true
+  el('code').querySelector('.ens-context label').hidden = true
   el('download').href = url
   message.textContent = ''
   el('snippet').textContent = ''
   button.disabled = true
   delete button.dataset.result
   try {
-    const response = await fetch(url, { signal: request.signal })
-    if (!response.ok) throw Error('Unavailable')
-    const text = await response.text()
+    const files = await Promise.allSettled(sourceFiles.map(async name => {
+      const response = await fetch('./patterns/source/' + name, { signal: request.signal })
+      if (!response.ok) throw Error('Unavailable')
+      return response.text()
+    }))
     if (request.signal.aborted) return
-    el('snippet').textContent = text
+    const selected = files[sourceFiles.indexOf(file.value)]
+    if (selected.status !== 'fulfilled') throw Error('Unavailable')
+    el('snippet').textContent = selected.value
+    if (files.every(record => record.status === 'fulfilled')) {
+      el('pattern-files').textContent = files.map((record, i) => sourceFiles[i] + '\n' + record.value).join('\n\n')
+      for (const item of context) item.disabled = false
+    } else {
+      message.textContent = 'Another file is unavailable. Copy this file or download the others separately.'
+    }
     el('snippet').parentNode.scrollTop = 0
     button.disabled = false
   } catch {
@@ -125,6 +140,7 @@ async function readSource() {
 }
 file.onchange = readSource
 el('code').addEventListener('ens:copyerror', (e) => {
+  if (e.target.dataset.context) return
   el('code').querySelector('.manual').textContent = e.detail.selected
     ? 'Code selected. Use Copy on your device.'
     : 'Select the code and copy it manually.'

@@ -1,0 +1,14 @@
+.ens .ens-pair {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ens-gap);
+  width:min(100%,var(--ens-dialog));
+}
+.ens .ens-pair .ens-copy { min-width:0; padding-inline:var(--ens-tight) }
+.ens .ens-context label { font-size:var(--ens-small); color:var(--ens-muted) }
+.ens .ens-context textarea { width:100%; margin-top:var(--ens-gap) }
+.ens .reference .ens-context { margin:var(--ens-pad) 0 var(--ens-gap) }
+.ens .reference .ens-pair { width:100% }
+.ens .ens-context [hidden] { display:none }
+@media(max-width:460px) {
+  .ens .ens-pair { gap:var(--ens-tight) }
+  .ens .ens-pair .ens-copy > span { gap:var(--ens-tight) }
+}

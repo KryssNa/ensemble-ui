@@ -10,7 +10,9 @@ export function pageAssets(read) {
     read('src/overlays.js').replace(/^export /gm, ''),
   )
   const runtime = native.replace(/^export /gm, '')
-  const style = read('src/style.css').replace("@import './overlays.css';", read('src/overlays.css'))
+  const style = read('src/style.css')
+    .replace("@import './scrollbars.css';", read('src/scrollbars.css'))
+    .replace("@import './overlays.css';", read('src/overlays.css'))
   return { typography, native, runtime, style }
 }
 
@@ -18,6 +20,8 @@ const paths = {
   home: 'M3 10 12 2l9 8v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2Z',
   patterns: 'M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
   components: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  layouts: 'M3 4h18v16H3zM3 9h18M10 9v11',
+  agents: 'M7 7h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4ZM12 7V3M8 12v3m8-3v3',
   guide: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
   tokens: 'M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10',
   github:
@@ -31,7 +35,7 @@ export const icon = (name) =>
 
 export function rail(active, version) {
   const item = (name, label, href) => {
-    const attrs = `class="nav-item nav-${name}"`
+    const attrs = `class="nav-item nav-${name}" aria-label="${label}"`
     const content = `${icon(name)}<span>${label}</span>`
     if (active === 'components' && name === 'tokens') {
       return `<button type="button" data-ens="open" aria-controls="tokens" ${attrs}>${content}</button>`
@@ -47,6 +51,8 @@ export function rail(active, version) {
         ${item('home', 'Overview', './index.html')}
         ${item('components', 'Components', './catalog.html#components')}
         ${item('patterns', 'Patterns', './patterns.html')}
+        ${item('layouts', 'Layouts', './layouts.html')}
+        ${item('agents', 'Agents', './agents.html')}
         ${item('tokens', 'Tokens', './catalog.html#tokens')}
       </div>
       <div class="nav-actions">

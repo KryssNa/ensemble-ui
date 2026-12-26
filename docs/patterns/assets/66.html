@@ -1,6 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orbit welcome</title>
   <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
-  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}/* Native scrolling stays within the theme boundary, including a themed document. */
+@media (forced-colors:none) {
+  *::-webkit-scrollbar { width:6px; height:6px }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner { background:transparent }
+  *::-webkit-scrollbar-thumb {
+    background:color-mix(in srgb,var(--ens-edge,GrayText) 55%,transparent);
+    border-radius:var(--ens-round,9999px);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background:var(--ens-edge,GrayText);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width:thin;
+      scrollbar-color:color-mix(in srgb,var(--ens-edge,GrayText) 70%,transparent) transparent;
+    }
+  }
+}
+</style>
   </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
 (()=>{var qe=Object.create;var xe=Object.defineProperty;var De=Object.getOwnPropertyDescriptor;var Be=Object.getOwnPropertyNames;var Ne=Object.getPrototypeOf,_e=Object.prototype.hasOwnProperty;var ye=(o,i)=>()=>(i||o((i={exports:{}}).exports,i),i.exports);var He=(o,i,c,a)=>{if(i&&typeof i=="object"||typeof i=="function")for(let n of Be(i))!_e.call(o,n)&&n!==c&&xe(o,n,{get:()=>i[n],enumerable:!(a=De(i,n))||a.enumerable});return o};var ie=(o,i,c)=>(c=o!=null?qe(Ne(o)):{},He(i||!o||!o.__esModule?xe(c,"default",{value:o,enumerable:!0}):c,o));var Me=ye((Ze,ke)=>{ke.exports=window.React});var ne=ye((Qe,Se)=>{Se.exports=window.jsxRuntime});var l=ie(Me(),1),f=ie(ne(),1),G=(o,i,c,a,n,I)=>({id:o,name:i,colors:[c,a,n,I]}),ae=[G("ember","Ember","#9e1a0c","#ee4a1c","#ffc07a","#ff8a3a"),G("tide","Tide","#0a2a78","#2d6fd6","#9fd4ff","#38c2c8"),G("sun","Sunfield","#a3460c","#f2a83a","#fff0b0","#9ad07a"),G("lilac","Lilac","#3a1a80","#8a63f0","#e6d6ff","#ff9ad0"),G("meadow","Meadow","#4f9a43","#7dbb5c","#cfe08f","#a8cfc3")],Ge={title:"Choose a colour for your workspace.",cta:"Get started",started:"Let's go"},Ue={page:"#f2f2f0",card:"#ffffff",text:"#17181a",ctaBg:"#1d1c20",ctaText:"#ffffff"},Ke=`#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`,$e=`#version 300 es
