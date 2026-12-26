@@ -30,3 +30,10 @@ export function rail(active) {
     <button type="button" id="theme" aria-label="Switch to light theme" title="Switch to light theme">${icon('sun')}${icon('moon')}</button>
   </nav>`
 }
+
+// Keep the tab mark available in downloaded pages and at any hosting subpath.
+export function favicon(css) {
+  const color = (name) => css.match(new RegExp('--ens-' + name + ':\\s*(#[0-9a-f]+);', 'i'))[1]
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="${color('bg')}"/><path d="M8 26l4-12m4 18 8-24m4 18 4-12" stroke="${color('ok')}" stroke-linecap="round" stroke-width="5"/></svg>`
+  return `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(svg)}">`
+}

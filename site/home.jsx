@@ -3,7 +3,7 @@ import { Button } from '../src/react.js'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { examples } from '../scripts/examples.mjs'
-import { rail } from './rail.mjs'
+import { favicon, rail } from './rail.mjs'
 
 const read = (path) => readFileSync(path, 'utf8')
 const { version } = JSON.parse(read('../package.json'))
@@ -153,6 +153,7 @@ const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${favicon(styles)}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ensemble UI · Component library</title>
 <meta name="description" content="Browse ${examples.length} UI controls and Theme with live demos and copyable React and HTML examples.">

@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { examples, copy, reactExample } from './examples.mjs'
 import { api } from './api.mjs'
-import { rail } from '../site/rail.mjs'
+import { favicon, rail } from '../site/rail.mjs'
 
 const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const { version } = JSON.parse(read('package.json'))
@@ -95,6 +95,7 @@ const html = `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${favicon(style)}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="Try portable React and HTML controls, explore their APIs and copy examples offline.">

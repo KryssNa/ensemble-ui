@@ -233,7 +233,12 @@ test('catalog script parses and all ID references resolve to unique targets', ()
     /\s(?:aria-controls|aria-labelledby|aria-describedby|data-undo|data-source)="([^"]+)"/g,
   ))
     assert.ok(ids.includes(m[1]), m[1])
-  assert.doesNotMatch(actual, /<(?:script|link|img|audio|iframe)\b[^>]*\b(?:href|src)=/i)
+  const icon = actual.match(/<link rel="icon" href="data:image\/svg\+xml,([^"]+)">/)
+  assert.ok(icon)
+  const svg = decodeURIComponent(icon[1])
+  assert.match(svg, /^<svg .*<path .*<\/svg>$/)
+  assert.doesNotMatch(svg, /<script|href=|url\(/i)
+  assert.doesNotMatch(actual.replace(icon[0], ''), /<(?:script|link|img|audio|iframe)\b[^>]*\b(?:href|src)=/i)
 })
 test('motion and theme rules stay scoped and the upstream notice ships', () => {
   const css = file('src/style.css').replace("@import './overlays.css';", file('src/overlays.css'))
