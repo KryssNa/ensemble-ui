@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Split features</title>
+  <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
+(()=>{var k=Object.create;var g=Object.defineProperty;var q=Object.getOwnPropertyDescriptor;var I=Object.getOwnPropertyNames;var z=Object.getPrototypeOf,E=Object.prototype.hasOwnProperty;var l=(a,t)=>()=>(t||a((t={exports:{}}).exports,t),t.exports);var T=(a,t,i,s)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of I(t))!E.call(a,o)&&o!==i&&g(a,o,{get:()=>t[o],enumerable:!(s=q(t,o))||s.enumerable});return a};var p=(a,t,i)=>(i=a!=null?k(z(a)):{},T(t||!a||!a.__esModule?g(i,"default",{value:a,enumerable:!0}):i,a));var u=l((F,h)=>{h.exports=window.illustrations});var w=l((L,b)=>{b.exports=window.React});var m=l((M,y)=>{y.exports=window.jsxRuntime});var r=p(u(),1),c=p(w(),1),e=p(m(),1),P=[{num:"01",question:"Collect references",answer:"A good reference can be a bus ticket or a leaf. Keep a folder of pieces that catch your eye, with a note about the detail you want to remember.",img:(0,r.art)(3)},{num:"02",question:"Test the palette",answer:"Print a small strip of each color on the same paper as the final work. Compare them in daylight and under the lights where the piece will hang.",img:(0,r.art)(4)},{num:"03",question:"Plan the edition",answer:"Choose a size and paper weight before you set up the press. Keep the first clean print as the reference for the rest of the run.",img:(0,r.art)(5)},{num:"04",question:"Hang the work",answer:"Lay the prints out on the floor and try a few different orders. Move the whole sequence to the wall once the spacing feels right.",img:(0,r.art)(6)},{num:"05",question:"Store prints",answer:"Keep the work flat and out of direct sunlight. Use a fresh sheet of tissue between each print.",img:(0,r.art)(7)}];function d({eyebrow:a="Print workshop",items:t=P,defaultOpen:i=0}){let[s,o]=(0,c.useState)(i),[x,v]=(0,c.useState)(i),N=n=>{if(s===n){o(null);return}o(n),v(n)};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)("style",{children:A}),(0,e.jsxs)("div",{className:"fa-stage",children:[(0,e.jsxs)("aside",{className:"fa-panel-left",children:[(0,e.jsx)("span",{className:"fa-eyebrow",children:a}),(0,e.jsx)("div",{className:"fa-faq",children:t.map((n,f)=>(0,e.jsxs)("div",{className:`fa-item${s===f?" open":""}`,children:[(0,e.jsxs)("button",{className:"fa-row",type:"button",onClick:()=>N(f),children:[(0,e.jsx)("span",{className:"fa-num",children:n.num}),(0,e.jsx)("span",{className:"fa-q",children:n.question}),(0,e.jsxs)("span",{className:"fa-icon",children:[(0,e.jsx)("span",{className:"fa-v"}),(0,e.jsx)("span",{className:"fa-h"})]})]}),(0,e.jsxs)("div",{className:"fa-body",children:[(0,e.jsx)("span",{className:"fa-spacer1"}),(0,e.jsx)("div",{className:"fa-content-wrap",children:(0,e.jsx)("div",{className:"fa-content",children:(0,e.jsx)("p",{children:n.answer})})}),(0,e.jsx)("span",{className:"fa-spacer2"})]})]},n.num))})]}),(0,e.jsx)("aside",{className:"fa-panel-right",children:t.map((n,f)=>(0,e.jsx)("img",{className:x===f?"active":"",src:n.img,alt:"",draggable:!1},n.num))})]})]})}var A=`
+
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: 'Inter Tight', 'Inter', -apple-system, sans-serif;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.fa-stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100vh;
+}
+
+/* ============ LEFT PANEL ============ */
+.fa-panel-left {
+  position: relative;
+  background: #000;
+  padding: 56px 72px;
+  display: flex; flex-direction: column;
+}
+.fa-eyebrow {
+  font-family: 'Geist Mono', 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: auto;
+}
+.fa-faq { margin-top: 0; }
+.fa-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.20);
+}
+.fa-row {
+  appearance: none;
+  border: none; background: transparent;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 40px 1fr 22px;
+  column-gap: 24px;
+  align-items: center;
+  padding: 22px 0;
+  cursor: pointer;
+  color: #fff;
+  text-align: left;
+  opacity: 0.30;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: inherit;
+}
+.fa-item.open .fa-row { opacity: 1; }
+.fa-item:not(.open):hover .fa-row { opacity: 0.55; }
+
+.fa-num {
+  font-family: 'Geist Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.fa-q {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.fa-icon {
+  position: relative;
+  width: 14px; height: 14px;
+  justify-self: end;
+  display: inline-block;
+}
+.fa-icon .fa-v, .fa-icon .fa-h {
+  position: absolute;
+  background: #fff;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fa-icon .fa-v { left: 50%; top: 0;  width: 1px; height: 100%; transform: translateX(-50%); }
+.fa-icon .fa-h { left: 0;  top: 50%; width: 100%; height: 1px; transform: translateY(-50%); }
+.fa-item.open .fa-icon .fa-v { transform: translateX(-50%) rotate(90deg); }
+.fa-item.open .fa-icon .fa-h { transform: translateY(-50%) rotate(180deg); }
+
+.fa-body {
+  display: grid;
+  grid-template-columns: 40px 1fr 22px;
+  column-gap: 24px;
+}
+.fa-content-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fa-item.open .fa-content-wrap { grid-template-rows: 1fr; }
+.fa-content { overflow: hidden; min-height: 0; }
+.fa-body p {
+  padding: 0 0 26px 0;
+  margin: 0;
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.48;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============ RIGHT PANEL ============ */
+.fa-panel-right {
+  position: relative;
+  overflow: hidden;
+  background: #0E1214;
+}
+.fa-panel-right img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(1.15);
+  transform: scale(1.18);
+  opacity: 0;
+  transition:
+    opacity   0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter    0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fa-panel-right img.active {
+  opacity: 1;
+  transform: scale(1.10);
+}
+.fa-panel-right::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(80% 60% at 60% 40%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(0,  10,  20, 0.20) 100%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .fa-stage { grid-template-columns: 1fr; grid-template-rows: 1fr 40vh; }
+  .fa-panel-left { padding: 32px 24px; }
+  .fa-q { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fa-content-wrap, .fa-row, .fa-icon .fa-v, .fa-icon .fa-h {
+    transition-duration: 0.15s !important;
+  }
+}
+`;window.client.createRoot(document.getElementById("preview")).render(window.React.createElement(d));})();
+</script></body></html>

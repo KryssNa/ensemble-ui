@@ -178,3 +178,12 @@
 @media(forced-colors:active) {
   .ens .entry,.ens .view-mode button[aria-pressed=true],.ens .groups button[aria-pressed=true] { outline:var(--ens-stroke) solid Highlight }
 }
+.ens .library .gallery-link {
+  font-size:var(--ens-small); color:var(--ens-muted); margin-bottom:var(--ens-gap);
+  flex-wrap:wrap; gap:var(--ens-gap);
+}
+.ens .gallery-link span { font-weight:500; color:var(--ens-accent) }
+.ens .gallery-link .icon { transform:rotate(45deg); width:var(--ens-font-size) }
+@media(max-width:430px) {
+  .ens .library .gallery-link { gap:var(--ens-tight) }
+}

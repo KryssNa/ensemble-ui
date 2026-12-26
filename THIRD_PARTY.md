@@ -6,6 +6,8 @@ The free component sources in [madewithcue/cuedesign](https://github.com/madewit
 - [CdPlayer](https://github.com/madewithcue/cuedesign/blob/e8f5723d029c631cf0cfb867841a85a8b5b90240/components/cd-peek-music-card/CdPlayer.tsx) supplied the track time formatter and inspired the disc card. The player uses a caller-provided source and native controls.
 - The tab bar, copy control, like control and empty state take interaction ideas from MagneticTabs, CopyPlus, LikeHeart and MailEmptyScreen. The controls use local styles, explicit input and native semantics.
 
+The optional Patterns gallery adapts 72 React examples and 2 HTML examples from the same revision. Pattern 57 is an independent implementation. The previews use original local artwork, project fonts and local sample content. The included preview runtimes have separate notices in docs/patterns/LICENSES.txt on the website.
+
 The upstream license covers the free component code. This distribution includes no upstream photographs, logos, avatar, demo tracks or paid components. No affiliation or endorsement is implied.
 
 ## Upstream notice

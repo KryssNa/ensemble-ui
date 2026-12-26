@@ -1,22 +1,3 @@
-const theme = document.getElementById('theme')
-function labelTheme() {
-  theme.title = document.body.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-  theme.setAttribute('aria-label', theme.title)
-}
-labelTheme()
-theme.addEventListener('click', () => {
-  const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark'
-  document.body.setAttribute('data-switching-theme', '')
-  document.body.dataset.theme = next
-  // Resolve the new palette before enabling hover transitions again.
-  void document.body.offsetWidth
-  document.body.removeAttribute('data-switching-theme')
-  try {
-    localStorage.setItem('ensemble-theme', next)
-  } catch {}
-  labelTheme()
-})
-
 const finder = document.querySelector('.ens-finder')
 const input = finder.elements.q
 const popup = finder.querySelector('.ens-matches')
@@ -89,6 +70,15 @@ document.addEventListener('pointerdown', (event) => {
 finder.addEventListener('submit', (event) => {
   if (!current) filter()
   const target = current || (input.value.trim() && matches.length === 1 && matches[0])
+  if (
+    !target &&
+    matches.length &&
+    matches.every((link) => link.getAttribute('href').startsWith('./patterns.html'))
+  ) {
+    event.preventDefault()
+    location.assign('./patterns.html?q=' + encodeURIComponent(input.value.trim()))
+    return
+  }
   if (target) {
     event.preventDefault()
     target.click()

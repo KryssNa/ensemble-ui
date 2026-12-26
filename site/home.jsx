@@ -1,4 +1,5 @@
 import React from 'react'
+import patterns from './patterns.json'
 import { Button } from '../src/react.js'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -22,14 +23,18 @@ function Icon({ name }) {
 }
 
 function Search() {
-  const entries = [...examples, { name: 'Theme', group: 'Tokens' }]
+  const entries = [
+    ...examples,
+    { name: 'Theme', group: 'Tokens' },
+    ...patterns.map(([file, name, group]) => ({ name, group: 'Patterns · ' + group, file })),
+  ]
   return (
     <form className="ens-finder" action="./catalog.html#components" role="search">
       <Icon name="search" />
       <input
         type="text"
         name="q"
-        placeholder="Search components"
+        placeholder="Search the library"
         aria-label="Search components"
         role="combobox"
         aria-expanded="false"
@@ -45,11 +50,15 @@ function Search() {
       </Button>
       <div className="ens-matches" hidden>
         <div id="matches" role="listbox" aria-label="Components">
-          {entries.map(({ name, group }) => (
+          {entries.map(({ name, group, file }) => (
             <a
               key={name}
-              href={'./catalog.html#' + (name === 'Theme' ? 'tokens' : name)}
-              id={'option-' + name}
+              href={
+                file
+                  ? './patterns.html#' + file.split('.')[0]
+                  : './catalog.html#' + (name === 'Theme' ? 'tokens' : name)
+              }
+              id={'option-' + (file || name)}
               role="option"
               tabIndex={-1}
               aria-selected="false"
@@ -76,14 +85,30 @@ function Sculpture() {
     const y = 206 - 39 * Math.sin(angle - 0.42)
     const lift = Math.sin(t * Math.PI)
     const height = 76 + 182 * lift + 47 * Math.sin(2 * angle - 1.25) * lift
-    const tilt = 21 + 23 * Math.cos(angle + .35)
-    const width = 32 + 15 * Math.cos(angle - .5)
+    const tilt = 21 + 23 * Math.cos(angle + 0.35)
+    const width = 32 + 15 * Math.cos(angle - 0.5)
     return (
       <g key={index} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})`}>
-        <rect x={-width/2} y={-height/2} width={width} height={height}
-          rx={width/2} fill="url(#facet)" stroke="url(#rim)" strokeWidth="1.4" />
-        <rect x={-width/2 + 3} y={-height/2 + 3} width={width - 6} height={height - 6}
-          rx={width/2 - 3} fill="none" stroke="url(#edge)" strokeWidth="1" />
+        <rect
+          x={-width / 2}
+          y={-height / 2}
+          width={width}
+          height={height}
+          rx={width / 2}
+          fill="url(#facet)"
+          stroke="url(#rim)"
+          strokeWidth="1.4"
+        />
+        <rect
+          x={-width / 2 + 3}
+          y={-height / 2 + 3}
+          width={width - 6}
+          height={height - 6}
+          rx={width / 2 - 3}
+          fill="none"
+          stroke="url(#edge)"
+          strokeWidth="1"
+        />
       </g>
     )
   })
@@ -121,22 +146,61 @@ function Home() {
     <main className="ens-home">
       <section className="ens-hero" aria-labelledby="library-name">
         <div className="ens-intro">
-          <h1 id="library-name">Ensemble <span>UI</span></h1>
-          <p>{examples.length} components for React and HTML. Try them live and copy the code.</p>
+          <h1 id="library-name">
+            Ensemble <span>UI</span>
+          </h1>
+          <p>
+            {examples.length} components and {patterns.length} interactive patterns for React and HTML.
+          </p>
           <Search />
         </div>
         <Sculpture />
       </section>
+      <section className="ens-feature ens-picks" aria-labelledby="patterns">
+        <div className="ens-titlebar">
+          <h2 id="patterns">Featured patterns</h2>
+          <a href="./patterns.html">
+            All {patterns.length} <Icon name="arrow" />
+          </a>
+        </div>
+        <div className="ens-demos">
+          {[3, 7, 67, 57].map((id) => {
+            const [file, name] = patterns[id - 1]
+            return (
+              <a className="ens-pick" key={file} href={'./patterns.html#' + file.split('.')[0]}>
+                <img
+                  src={
+                    'data:image/webp;base64,' +
+                    readFileSync('../docs/patterns/thumbs/' + file.slice(0, 2) + '.webp', 'base64')
+                  }
+                  alt=""
+                  width="480"
+                  height="320"
+                  loading="lazy"
+                />
+                <span>
+                  {name} <Icon name="link" />
+                </span>
+              </a>
+            )
+          })}
+        </div>
+      </section>
       <section className="ens-feature" aria-labelledby="overlays">
         <div className="ens-titlebar">
           <h2 id="overlays">Overlays</h2>
-          <a href="./catalog.html#components">All components <Icon name="arrow" /></a>
+          <a href="./catalog.html#components">
+            All components <Icon name="arrow" />
+          </a>
         </div>
         <div className="ens-demos">
-          {featured.map(({name, markup}) => (
+          {featured.map(({ name, markup }) => (
             <article key={name} className="ens-demo">
-              <div className="ens-face" dangerouslySetInnerHTML={{__html: markup}} />
-              <a href={'./catalog.html#' + name}>{name}<Icon name="link" /></a>
+              <div className="ens-face" dangerouslySetInnerHTML={{ __html: markup }} />
+              <a href={'./catalog.html#' + name}>
+                {name}
+                <Icon name="link" />
+              </a>
             </article>
           ))}
         </div>
@@ -145,7 +209,9 @@ function Home() {
   )
 }
 
-const { typography, runtime, style } = pageAssets((path, encoding = 'utf8') => readFileSync('../' + path, encoding))
+const { typography, runtime, style } = pageAssets((path, encoding = 'utf8') =>
+  readFileSync('../' + path, encoding),
+)
 const license = read('../THIRD_PARTY.md').split('## Inter')[1].replace(/^-+$/gm, '')
 const html = `<!doctype html>
 <html lang="en">
@@ -167,7 +233,8 @@ ${renderToStaticMarkup(<Home />)}
 ${runtime}
 mount()
 })()</script>
-<script>${read('home.js')}</script>
+<script>${read('theme.js')}
+${read('home.js')}</script>
 </body>
 </html>
 `

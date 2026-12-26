@@ -57,7 +57,9 @@ try {
     }
   }
   await p.setViewportSize({ width: 390, height: 844 })
-  assert.ok(await p.evaluate(() => [...document.fonts].some(f => f.family === 'Inter' && f.status === 'loaded')))
+  assert.ok(
+    await p.evaluate(() => [...document.fonts].some((f) => f.family === 'Inter' && f.status === 'loaded')),
+  )
   await at('[data-ens=popover]').click()
   await at('#display-options:popover-open').waitFor()
   await p.keyboard.press('Escape')

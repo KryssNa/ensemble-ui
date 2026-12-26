@@ -18,6 +18,10 @@ The homepage uses React to render static HTML at build time. Its search and rail
 
 GitHub Pages serves `docs/` from `main`. Keep `docs/.nojekyll` and use relative links. Review the generated files before publishing. Validate both pages through the repository subpath as well as offline. Do not place other files, secrets or test artifacts in that directory.
 
+## Interactive patterns
+
+Keep examples in docs/patterns/source. Add the file, label and category to site/patterns.json and a 480 by 320 WebP capture to docs/patterns/thumbs. Use local art and sample data. Rebuild with npm run build:site. The generated pages and runtime bundles belong in docs/patterns/assets. Test the gallery with npm run test:browser after building both pages. Check its initial network requests, one heavy scene, the source helper and keyboard dismissal. Keep the gallery out of the npm files list.
+
 ## Browser tests
 
 Install the optional test dependencies in the checkout. The browser suite uses an isolated Chrome profile, reads its test clipboard and saves screenshots to the ignored `.qa/shots` directory.

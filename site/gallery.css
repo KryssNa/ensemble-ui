@@ -1,0 +1,77 @@
+.ens .pattern-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ens-section) var(--ens-pad) }
+.ens .gallery .pattern {
+  min-width:0; display:block; border-radius:var(--ens-card); text-decoration:none;
+  scroll-margin-block:var(--ens-safe);
+}
+.ens .gallery .pattern[hidden],.ens #stage [hidden] { display:none }
+.ens .poster {
+  aspect-ratio:3/2; border-radius:var(--ens-card); background:var(--ens-surface); overflow:hidden;
+}
+.ens .poster img { display:block; width:100%; height:100%; object-fit:cover }
+.ens .pattern h2 { display:flex; align-items:center; justify-content:space-between; margin:var(--ens-gap) 0 var(--ens-tight) }
+.ens .pattern:hover h2 { color:var(--ens-accent) }
+.ens .pattern :is(span,svg),.ens #info,.ens .manual { color:var(--ens-muted); font-size:var(--ens-small) }
+.ens .gallery footer { flex-wrap:wrap }
+.ens .gallery footer a { color:var(--ens-fg) }
+@media(prefers-reduced-motion:no-preference) {
+  .ens .poster img { transition:transform var(--ens-quick) var(--ens-ease) }
+  .ens .pattern:hover img { transform:scale(1.04) }
+  .ens .pattern:active img { transform:scale(.98); transition-duration:var(--ens-press) }
+}
+.ens #stage {
+  max-width:100%; max-height:100dvh; width:min(var(--ens-page),100% - var(--ens-section));
+  height:min(90dvh,calc(var(--ens-page) * .75)); padding:0; overflow:hidden;
+  background:var(--ens-surface); border:none;
+}
+.ens #stage[open] { display:flex; flex-direction:column }
+.ens #stage.wide { width:100%; height:100dvh; border-radius:0 }
+.ens #stage .viewer-head,.ens .files,.ens .switcher,.ens .stepper {
+  display:flex; align-items:center; gap:var(--ens-tight)
+}
+.ens #stage .viewer-head { padding:var(--ens-gap) var(--ens-pad); flex:none; box-shadow:inset 0 -1px 0 var(--ens-line) }
+.ens #name {
+  margin:0 var(--ens-gap); min-width:0; flex:1; white-space:nowrap; text-overflow:ellipsis;
+  overflow:hidden; font:500 var(--ens-font-size)/1.5 var(--ens-font);
+}
+.ens #stage .utility:disabled { opacity:var(--ens-disabled); cursor:default }
+.ens .switcher { padding:var(--ens-tight); background:var(--ens-bg); border-radius:var(--ens-round) }
+.ens .switcher .utility { padding-inline:var(--ens-pad) }
+.ens .switcher [aria-pressed=true] { background:var(--ens-raised); color:var(--ens-fg) }
+.ens #stage #close { background:var(--ens-raised) }
+.ens #live,.ens #code { flex:1; min-height:0 }
+.ens #live iframe { display:block; height:100%; width:100%; border:none }
+.ens #code { display:flex; flex-direction:column; padding:var(--ens-pad); gap:var(--ens-gap); overflow:auto }
+.ens #code pre {
+  margin:0; padding:var(--ens-pad); min-height:var(--ens-safe); flex:1; overflow:auto;
+  background:var(--ens-bg); border-radius:var(--ens-card); tab-size:2;
+  font:var(--ens-small)/1.6 ui-monospace,monospace;
+}
+.ens #code :focus-visible { outline:var(--ens-ring) solid var(--ens-focus); outline-offset:var(--ens-stroke) }
+.ens #info { margin:0 }
+.ens .manual:empty { display:none }
+.ens .files { flex-wrap:wrap; gap:var(--ens-gap) }
+.ens .files select { width:auto; margin-right:auto }
+@media(max-width:940px) {
+  .ens .pattern-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .ens .gallery .groups { flex-wrap:wrap }
+}
+@media(max-width:740px) {
+  .ens #stage { width:100%; height:100dvh; border-radius:0 }
+  .ens #stage .viewer-head { flex-wrap:wrap; padding:var(--ens-tight) var(--ens-gap) }
+  .ens .viewer-head .switcher { order:5; flex:1 1 100%; padding:0 }
+  .ens .switcher .utility { flex:1 }
+  .ens .viewer-head #expand { display:none }
+  .ens #code { padding:var(--ens-gap) }
+  .ens .files .ens-btn { flex:1; padding-inline:var(--ens-gap) }
+  .ens .files select { flex:1 1 100% }
+  .ens #name { margin-inline:0; font-size:var(--ens-small) }
+}
+@media(max-width:580px) {
+  .ens .pattern-grid { grid-template-columns:minmax(0,1fr); row-gap:var(--ens-pad) }
+}
+
+.ens .poster-state {
+  box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  height:100%; padding:var(--ens-pad); gap:var(--ens-pad); text-align:center;
+}
+.ens .poster-state img { width:min(100%,var(--ens-reading)); height:auto; max-height:65%; object-fit:contain }

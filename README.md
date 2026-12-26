@@ -1,10 +1,16 @@
 # Ensemble UI
 
-[Homepage](https://kryssna.github.io/ensemble-ui/) · [Interactive catalog](https://kryssna.github.io/ensemble-ui/catalog.html) · [Start with the new overlays](https://kryssna.github.io/ensemble-ui/catalog.html#Popover)
+[Homepage](https://kryssna.github.io/ensemble-ui/) · [Interactive catalog](https://kryssna.github.io/ensemble-ui/catalog.html) · [75 interactive patterns](https://kryssna.github.io/ensemble-ui/patterns.html) · [Start with the new overlays](https://kryssna.github.io/ensemble-ui/catalog.html#Popover)
 
 19 reusable controls and a Theme wrapper for React 18, React 19, Next.js and plain HTML. One scoped stylesheet powers every example. React is an optional peer. The HTML entry has no runtime dependencies.
 
 **[Open the offline catalog](docs/catalog.html)** by downloading the file and opening it in your browser. GitHub shows the HTML source. Press `/` to search, filter by category and use **Code** on any card to switch between React, HTML and API details. **Get started** includes setup and license notices. **Tokens** lists the theme variables.
+
+## Patterns
+
+Open [Patterns](https://kryssna.github.io/ensemble-ui/patterns.html) to try full scenes and compositions. Select a card to run one example. Choose **Code** for its source and dependencies. When a pattern uses the shared artwork helper, download **art.ts** beside the TSX file. The two standalone HTML examples open directly. Serve the gallery over HTTP for source viewing and clipboard support.
+
+The npm entry points and the controls catalog do not import preview code. Each scene runs in its own restricted frame. Opening a new scene or closing the viewer disposes of the previous frame. WebGL patterns require a compatible browser. Calls, commerce, messaging and account actions demonstrate local UI only. Media pickers accept files from your device.
 
 ## Install
 

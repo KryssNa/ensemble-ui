@@ -1,6 +1,6 @@
 # Ensemble UI roadmap
 
-Version 0.2.0 ships the first four controls. Forms and navigation are next. Row numbers refer to the [Cue inventory](INVENTORY.md#examples).
+Version 0.2.0 ships the first four controls. All 75 examples are available as [optional patterns](https://kryssna.github.io/ensemble-ui/patterns.html). Forms and navigation are next for the shared library. Row numbers refer to the [Cue inventory](INVENTORY.md#examples).
 
 ## Phase 1 · Overlays and feedback · Released in 0.2.0
 

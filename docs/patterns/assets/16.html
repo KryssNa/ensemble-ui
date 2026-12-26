@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Service timeline</title>
+  <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  </head><body><div id="preview"></div><script src="./runtime.js"></script><script src="./motion.js"></script><script>/* See ../LICENSES.txt */
+(()=>{var B=Object.create;var w=Object.defineProperty;var P=Object.getOwnPropertyDescriptor;var A=Object.getOwnPropertyNames;var C=Object.getPrototypeOf,R=Object.prototype.hasOwnProperty;var m=(t,s)=>()=>(s||t((s={exports:{}}).exports,s),s.exports);var T=(t,s,a,r)=>{if(s&&typeof s=="object"||typeof s=="function")for(let i of A(s))!R.call(t,i)&&i!==a&&w(t,i,{get:()=>s[i],enumerable:!(r=P(s,i))||r.enumerable});return t};var p=(t,s,a)=>(a=t!=null?B(C(t)):{},T(s||!t||!t.__esModule?w(a,"default",{value:t,enumerable:!0}):a,t));var u=m((_,h)=>{h.exports=window.illustrations});var v=m((M,b)=>{b.exports=window.React});var k=m((U,y)=>{y.exports=window.motion});var g=m((X,N)=>{N.exports=window.jsxRuntime});var c=p(u(),1),z=p(v(),1),o=p(k(),1),e=p(g(),1),I=[{num:"01",title:"Collect references",color:"#F9FFDE",top:120,tags:["Paper","Workshop"],desc:"A good reference can be a bus ticket or a leaf. Keep a folder of pieces that catch your eye, with a note about the detail you want to remember.",img:(0,c.art)(9,"landscape")},{num:"02",title:"Test the palette",color:"#D9F0FF",top:150,tags:["Ink","Workshop"],desc:"Print a small strip of each color on the same paper as the final work. Compare them in daylight and under the lights where the piece will hang.",img:(0,c.art)(10,"landscape")},{num:"03",title:"Plan the edition",color:"#D8FFAB",top:180,tags:["Proofs","Workshop"],desc:"Choose a size and paper weight before you set up the press. Keep the first clean print as the reference for the rest of the run.",img:(0,c.art)(11,"landscape")},{num:"04",title:"Hang the work",color:"#84F5E8",top:210,tags:["Space","Workshop"],desc:"Lay the prints out on the floor and try a few different orders. Move the whole sequence to the wall once the spacing feels right.",img:(0,c.art)(12,"landscape")}],S=[{role:"Collect references",date:"2024 - Present",workplace:"Archive",desc:"We started with a set of field sketches."},{role:"Test the palette",date:"2023 - 2024",workplace:"Ink room",desc:"The first proofs used two inks."},{role:"Plan the edition",date:"2022 - 2023",workplace:"Press",desc:"A small press made room for larger editions."},{role:"Hang the work",date:"2020 - 2022",workplace:"Gallery",desc:"The final collection traveled to three galleries."}],F=[.16,1,.3,1],V={hidden:{y:100,opacity:0},visible:{y:0,opacity:1,transition:{duration:.8,ease:F}}};function j({data:t,index:s}){return(0,e.jsxs)(o.motion.div,{className:"w-full max-w-[1000px] mx-auto sticky",style:{top:t.top,zIndex:s+1},variants:V,initial:"hidden",whileInView:"visible",viewport:{once:!0,margin:"-100px"},children:[(0,e.jsxs)("div",{className:"flex drop-shadow-sm",children:[(0,e.jsxs)("div",{className:"flex items-center gap-4 px-6 py-4 rounded-tl-[16px] relative z-10 w-[240px] md:w-[280px]",style:{backgroundColor:t.color},children:[(0,e.jsx)("span",{className:"text-[18px] font-medium text-[#101519]",children:t.num}),(0,e.jsx)("span",{className:"text-[20px] md:text-[24px] font-medium text-[#101519] whitespace-nowrap",children:t.title})]}),(0,e.jsx)("div",{className:"w-[80px] relative overflow-hidden -ml-4 z-0",children:(0,e.jsx)("div",{className:"absolute inset-0 rounded-tr-[16px] origin-bottom-left",style:{backgroundColor:t.color,transform:"skewX(50deg)"}})})]}),(0,e.jsxs)("div",{className:"flex flex-col md:flex-row gap-[32px] p-[32px] md:p-[48px] rounded-tr-[16px] rounded-b-[16px] drop-shadow-2xl shadow-black/5",style:{backgroundColor:t.color},children:[(0,e.jsxs)("div",{className:"w-full md:w-1/2 flex flex-col gap-6 md:gap-8 justify-center",children:[(0,e.jsx)("div",{className:"flex flex-wrap gap-2",children:t.tags.map(a=>(0,e.jsx)("span",{className:"text-[14px] md:text-[14px] font-medium text-[#414548] border border-[#929496] px-3 py-1 rounded-full uppercase tracking-wide",children:a},a))}),(0,e.jsx)("p",{className:"text-[14px] text-[#101519] leading-relaxed max-w-[90%]",children:t.desc})]}),(0,e.jsx)("div",{className:"w-full md:w-1/2",children:(0,e.jsx)("div",{className:"w-full aspect-video rounded-[8px] overflow-hidden bg-white/20",children:(0,e.jsx)(o.motion.img,{src:t.img,alt:t.title,className:"w-full h-full object-cover",whileHover:{scale:1.05,transition:{duration:.2,ease:[.22,1,.36,1]}}})})})]})]})}var D="How a sketch becomes a limited edition print";function H({items:t=I,badge:s="Print workshop",heading:a=D,accent:r}){return(0,e.jsxs)("section",{id:"services",className:"pt-[96px] w-full flex flex-col items-center gap-[64px] bg-white px-4",children:[(0,e.jsxs)("div",{className:"flex flex-col items-center text-center gap-6 z-10 relative",children:[(0,e.jsx)("div",{className:"text-[14px] font-medium text-[#E1790A] border border-[#B5B7B8] px-4 py-2 rounded-full uppercase tracking-wider bg-white",style:r?{color:r}:void 0,children:s}),(0,e.jsx)("h4",{className:"text-[20px] md:text-[24px] font-medium text-[#101519] max-w-[700px] leading-snug",children:a})]}),(0,e.jsx)("div",{className:"w-full flex flex-col relative pb-[200px]",children:t.map((i,l)=>(0,e.jsx)(j,{data:i,index:l},i.num))})]})}function E({text:t,className:s}){let a=t.split(" "),r={hidden:{opacity:0},visible:{opacity:1,transition:{staggerChildren:.04,delayChildren:.1}}},i={hidden:{opacity:0,y:10,filter:"blur(10px)",transition:{duration:.3,ease:[.22,1,.36,1]}},visible:{opacity:1,y:0,filter:"blur(0px)",transition:{duration:.3,ease:[.22,1,.36,1]}}};return(0,e.jsx)(o.motion.div,{style:{display:"flex",flexWrap:"wrap",justifyContent:"center"},className:s,variants:r,initial:"hidden",whileInView:"visible",viewport:{once:!0,margin:"-50px"},children:a.map((l,n)=>(0,e.jsx)(o.motion.span,{variants:i,style:{marginRight:"0.25em"},children:l},n))})}function L({data:t,isLast:s}){return(0,e.jsxs)("div",{className:"flex flex-row gap-6 md:gap-12 w-full relative z-10 group",children:[(0,e.jsx)("div",{className:"w-[40px] flex flex-col items-center shrink-0 mt-2 relative",children:(0,e.jsx)(o.motion.div,{initial:{opacity:.2},whileInView:{opacity:1},viewport:{once:!1,margin:"-150px"},transition:{duration:.4},className:"w-[12px] h-[12px] rounded-full border-[2px] border-[#101519] bg-white z-20"})}),(0,e.jsxs)(o.motion.div,{initial:{opacity:0,y:20},whileInView:{opacity:1,y:0},viewport:{once:!0,margin:"-50px"},transition:{duration:.6,ease:"easeOut",delay:.1},className:`flex flex-col gap-4 w-full ${s?"pb-0":"pb-16"}`,children:[(0,e.jsxs)("div",{className:"flex flex-col md:flex-row md:justify-between md:items-center gap-2",children:[(0,e.jsx)("h5",{className:"text-[20px] text-[#101519] font-semibold",children:t.role}),(0,e.jsx)("p",{className:"text-[14px] text-[#606366] whitespace-nowrap",children:t.date})]}),(0,e.jsx)("p",{className:"text-[14px] text-[#606366] uppercase tracking-widest",children:t.workplace}),(0,e.jsx)("p",{className:"text-[16px] text-[#606366] leading-relaxed max-w-[600px]",children:t.desc})]})]})}function W({paragraphs:t=["Our first workshop was a table by the window, a roller and a set of borrowed tools.","The room has grown since then. We still start each edition by hand."],experience:s=S,badge:a="The studio",accent:r}){let i=(0,z.useRef)(null),{scrollYProgress:l}=(0,o.useScroll)({target:i,offset:["start center","end center"]}),n=(0,o.useTransform)(l,[0,1],[0,1]);return(0,e.jsxs)("section",{id:"about",className:"py-[96px] w-full min-h-screen flex flex-col items-center gap-[64px] bg-white px-6",children:[(0,e.jsx)(o.motion.div,{initial:{opacity:0,y:20},whileInView:{opacity:1,y:0},viewport:{once:!0},transition:{duration:.6,ease:"easeOut"},className:"text-[14px] text-[#E1790A] border border-[#B5B7B8] rounded-full px-4 py-2 uppercase tracking-wide font-medium",style:r?{color:r}:void 0,children:a}),(0,e.jsxs)("div",{className:"max-w-[800px] flex flex-col gap-8 text-center text-balance mx-auto",children:[(0,e.jsx)(E,{text:t[0],className:"text-[24px] md:text-[32px] md:leading-[1.4] text-[#101519]"}),(0,e.jsx)(E,{text:t[1],className:"text-[20px] md:text-[28px] md:leading-[1.4] text-[#606366]"})]}),(0,e.jsxs)("div",{ref:i,className:"flex flex-col w-full max-w-[800px] mt-[64px] relative",children:[(0,e.jsx)("div",{className:"absolute left-[19px] top-[14px] bottom-[10px] w-[2px] bg-[#101519] opacity-20 z-0"}),(0,e.jsx)(o.motion.div,{style:{scaleY:n,transformOrigin:"top"},className:"absolute left-[19px] top-[14px] bottom-[10px] w-[2px] bg-[#101519] z-10"}),s.map((d,x)=>(0,e.jsx)(L,{data:d,isLast:x===s.length-1},x))]})]})}function f({services:t=I,servicesBadge:s,servicesHeading:a,aboutBadge:r,aboutParagraphs:i,experience:l=S,accent:n,className:d,style:x}={}){return(0,e.jsxs)("main",{className:`bg-white min-h-screen font-['Manrope',sans-serif]${d?` ${d}`:""}`,style:{scrollBehavior:"smooth",overflowX:"clip",...x},children:[(0,e.jsx)(H,{items:t,badge:s,heading:a,accent:n}),(0,e.jsx)(W,{paragraphs:i,experience:l,badge:r,accent:n}),(0,e.jsx)("style",{children:`
+*{box-sizing:border-box;border:0 solid transparent} h2,h3,h4,p{margin:0;font-weight:inherit}button{cursor:pointer;min-height:44px;font:inherit}main{font:16px/1.5 Inter,system-ui,sans-serif} img{display:block}
+[class~="-ml-4"]{margin-left:-16px}
+[class~="absolute"]{position:absolute}
+[class~="aspect-video"]{aspect-ratio:16/9}
+[class~="bg-[#101519]"]{background-color:#101519}
+[class~="bg-white"]{background-color:#fff}
+[class~="bg-white/20"]{background-color:#fff3}
+[class~="border"]{border-width:1px}
+[class~="border-[#101519]"]{border-color:#101519}
+[class~="border-[#929496]"]{border-color:#929496}
+[class~="border-[#B5B7B8]"]{border-color:#B5B7B8}
+[class~="border-[2px]"]{border-width:2px}
+[class~="bottom-[10px]"]{bottom:10px}
+[class~="drop-shadow-sm"]{filter:drop-shadow(0 2px 2px #0001)}
+[class~="flex"]{display:flex}
+[class~="flex-col"]{flex-direction:column}
+[class~="flex-row"]{flex-direction:row}
+[class~="flex-wrap"]{flex-wrap:wrap}
+[class~="font-medium"]{font-weight:500}
+[class~="font-semibold"]{font-weight:600}
+[class~="gap-2"]{gap:8px}
+[class~="gap-4"]{gap:16px}
+[class~="gap-6"]{gap:24px}
+[class~="gap-8"]{gap:32px}
+[class~="gap-[32px]"]{gap:32px}
+[class~="gap-[64px]"]{gap:64px}
+[class~="h-[12px]"]{height:12px}
+[class~="h-full"]{height:100%}
+[class~="inset-0"]{inset:0px}
+[class~="items-center"]{align-items:center}
+[class~="justify-center"]{justify-content:center}
+[class~="leading-relaxed"]{line-height:1.625}
+[class~="leading-snug"]{line-height:1.375}
+[class~="left-[19px]"]{left:19px}
+[class~="max-w-[1000px]"]{max-width:1000px}
+[class~="max-w-[600px]"]{max-width:600px}
+[class~="max-w-[700px]"]{max-width:700px}
+[class~="max-w-[800px]"]{max-width:800px}
+[class~="max-w-[90%]"]{max-width:90%}
+[class~="min-h-screen"]{min-height:100vh}
+[class~="mt-2"]{margin-top:8px}
+[class~="mt-[64px]"]{margin-top:64px}
+[class~="mx-auto"]{margin-inline:auto}
+[class~="object-cover"]{object-fit:cover}
+[class~="opacity-20"]{opacity:.20}
+[class~="origin-bottom-left"]{transform-origin:bottom left}
+[class~="overflow-hidden"]{overflow:hidden}
+[class~="p-[32px]"]{padding:32px}
+[class~="pb-0"]{padding-bottom:0px}
+[class~="pb-16"]{padding-bottom:64px}
+[class~="pb-[200px]"]{padding-bottom:200px}
+[class~="pt-[96px]"]{padding-top:96px}
+[class~="px-3"]{padding-inline:12px}
+[class~="px-4"]{padding-inline:16px}
+[class~="px-6"]{padding-inline:24px}
+[class~="py-1"]{padding-block:4px}
+[class~="py-2"]{padding-block:8px}
+[class~="py-4"]{padding-block:16px}
+[class~="py-[96px]"]{padding-block:96px}
+[class~="relative"]{position:relative}
+[class~="rounded-[8px]"]{border-radius:8px}
+[class~="rounded-b-[16px]"]{border-radius:0 0 16px 16px}
+[class~="rounded-full"]{border-radius:999px}
+[class~="rounded-tl-[16px]"]{border-top-left-radius:16px}
+[class~="rounded-tr-[16px]"]{border-top-right-radius:16px}
+[class~="shrink-0"]{flex-shrink:0}
+[class~="sticky"]{position:sticky}
+[class~="text-[#101519]"]{color:#101519}
+[class~="text-[#414548]"]{color:#414548}
+[class~="text-[#606366]"]{color:#606366}
+[class~="text-[#E1790A]"]{color:#E1790A}
+[class~="text-[14px]"]{font-size:14px}
+[class~="text-[14px]"]{font-size:14px}
+[class~="text-[14px]"]{font-size:14px}
+[class~="text-[16px]"]{font-size:16px}
+[class~="text-[18px]"]{font-size:18px}
+[class~="text-[20px]"]{font-size:20px}
+[class~="text-[24px]"]{font-size:24px}
+[class~="text-balance"]{text-wrap:balance}
+[class~="text-center"]{text-align:center}
+[class~="top-[14px]"]{top:14px}
+[class~="tracking-wide"]{letter-spacing:.025em}
+[class~="tracking-wider"]{letter-spacing:.05em}
+[class~="tracking-widest"]{letter-spacing:.1em}
+[class~="uppercase"]{text-transform:uppercase}
+[class~="w-[12px]"]{width:12px}
+[class~="w-[240px]"]{width:240px}
+[class~="w-[2px]"]{width:2px}
+[class~="w-[40px]"]{width:40px}
+[class~="w-[80px]"]{width:80px}
+[class~="w-full"]{width:100%}
+[class~="whitespace-nowrap"]{white-space:nowrap}
+[class~="z-0"]{z-index:0}
+[class~="z-10"]{z-index:10}
+[class~="z-20"]{z-index:20}
+@media(min-width:768px){
+[class~="md:flex-row"]{flex-direction:row}
+[class~="md:gap-12"]{gap:48px}
+[class~="md:gap-8"]{gap:32px}
+[class~="md:items-center"]{align-items:center}
+[class~="md:justify-between"]{justify-content:space-between}
+[class~="md:leading-[1.4]"]{line-height:1.4}
+[class~="md:p-[48px]"]{padding:48px}
+[class~="md:text-[14px]"]{font-size:14px}
+[class~="md:text-[24px]"]{font-size:24px}
+[class~="md:text-[28px]"]{font-size:28px}
+[class~="md:text-[32px]"]{font-size:32px}
+[class~="md:w-1/2"]{width:50%}
+[class~="md:w-[280px]"]{width:280px}
+}
+@media(min-width:1024px){
+}
+@media(max-width:767px){.sticky{top:10px!important}.sticky>div:last-child{padding:20px;gap:10px} .sticky img{max-height:25vh}}
+
+        @media (prefers-reduced-motion: reduce) {
+          main * { animation: none !important; transition: none !important; filter: none !important; }
+        }
+      `})]})}window.client.createRoot(document.getElementById("preview")).render(window.React.createElement(f));})();
+</script></body></html>

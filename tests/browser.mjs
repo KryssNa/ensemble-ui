@@ -216,7 +216,9 @@ try {
     selection.selectAllChildren(document.getElementById('CopyButton-html'))
     window.denyCopy(new Error('Denied'))
   })
-  await page.evaluate(() => { delete navigator.clipboard })
+  await page.evaluate(() => {
+    delete navigator.clipboard
+  })
   assert.equal(
     await page.evaluate(() => getSelection().toString()),
     await at('#CopyButton-html').textContent(),

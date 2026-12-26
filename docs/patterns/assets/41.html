@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Book search</title>
+  <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
+(()=>{var N=Object.create;var w=Object.defineProperty;var S=Object.getOwnPropertyDescriptor;var z=Object.getOwnPropertyNames;var C=Object.getPrototypeOf,R=Object.prototype.hasOwnProperty;var y=(o,r)=>()=>(r||o((r={exports:{}}).exports,r),r.exports);var L=(o,r,a,p)=>{if(r&&typeof r=="object"||typeof r=="function")for(let i of z(r))!R.call(o,i)&&i!==a&&w(o,i,{get:()=>r[i],enumerable:!(p=S(r,i))||p.enumerable});return o};var m=(o,r,a)=>(a=o!=null?N(C(o)):{},L(r||!o||!o.__esModule?w(a,"default",{value:o,enumerable:!0}):a,o));var k=y((H,v)=>{v.exports=window.React});var u=y((P,E)=>{E.exports=window.jsxRuntime});var n=m(k(),1),e=m(u(),1),B=["Art","Biography","Business","Children's","Christian","Classics","Comics","Cookbooks","Ebooks","Fantasy","Fiction","Graphic Novels","Historical Fiction","History","Horror","Memoir","Music","Mystery","Nonfiction","Poetry","Psychology","Romance","Science","Science Fiction","Self Help","Sports","Thriller","Travel","Young Adult","Essays"];function f({title:o="Browse books by genre",placeholder:r="Find a genre",genres:a=B,onSelect:p}){let[i,s]=(0,n.useState)(!1),[c,x]=(0,n.useState)(""),d=(0,n.useRef)(null),g=(0,n.useRef)(null),l=(0,n.useMemo)(()=>{if(!c)return a;let t=c.toLowerCase();return a.filter(b=>b.toLowerCase().includes(t))},[c,a]);(0,n.useEffect)(()=>{let t=b=>{d.current&&!d.current.contains(b.target)&&s(!1)};return document.addEventListener("click",t),()=>document.removeEventListener("click",t)},[]);function h(t){p?.(t),s(!1),x(t)}return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)("style",{children:M}),(0,e.jsxs)("div",{ref:d,className:`bsp-wrapper ${i?"expanded":""}`,children:[(0,e.jsx)("h2",{className:"bsp-title",children:o}),(0,e.jsxs)("div",{className:"bsp-search",children:[(0,e.jsx)("input",{ref:g,type:"text",placeholder:r,value:c,onKeyDown:t=>{t.key==="Escape"?(s(!1),g.current?.blur()):t.key==="Enter"&&l.length&&h(l[0])},onClick:()=>s(!0),onChange:t=>{x(t.target.value),s(!0)},onFocus:()=>s(!0)}),(0,e.jsx)("svg",{fill:"none",stroke:"currentColor",viewBox:"0 0 24 24",xmlns:"http://www.w3.org/2000/svg",children:(0,e.jsx)("path",{strokeLinecap:"round",strokeLinejoin:"round",strokeWidth:"2",d:"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"})})]}),(0,e.jsx)("div",{className:"bsp-modal-wrap",children:(0,e.jsx)("div",{className:"bsp-modal",children:(0,e.jsx)("div",{className:"bsp-content",children:l.length>0?(0,e.jsx)("div",{className:"bsp-grid",children:l.map(t=>(0,e.jsx)("button",{tabIndex:i?0:-1,style:{border:0,background:"none",textAlign:"left",fontSize:14,minHeight:44},className:"bsp-link",onClick:()=>h(t),children:t},t))}):(0,e.jsx)("div",{className:"bsp-empty",children:"No genres found matching your search."})})})})]})]})}var M=`
+body{background:#f4f4f4}.bsp-wrapper{margin:auto}.bsp-search input{min-width:0}#root{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+
+.bsp-wrapper {
+  width: 700px; max-width: 100%;
+  display: flex; flex-direction: column; gap: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #1a1a1a;
+  animation: bsp-popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes bsp-popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.bsp-title {
+  font-size: 18px; font-weight: 500;
+  margin: 0 0 4px 4px;
+  letter-spacing: -0.2px;
+}
+
+.bsp-search {
+  background: #fff; border-radius: 12px;
+  padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bsp-search:focus-within {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  border-color: #e0e0e0;
+}
+.bsp-search input {
+  border: none; outline: none;
+  font-size: 15px; font-family: inherit;
+  flex: 1; color: #1a1a1a; background: transparent;
+}
+.bsp-search input::placeholder { color: #a0a0a0; }
+.bsp-search svg { color: #a0a0a0; width: 20px; height: 20px; flex-shrink: 0; }
+
+.bsp-modal-wrap {
+  display: grid; grid-template-rows: 0fr;
+  opacity: 0; pointer-events: none;
+  transform: translateY(-10px);
+  transition: grid-template-rows 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.4s ease,
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bsp-wrapper.expanded .bsp-modal-wrap {
+  grid-template-rows: 1fr; opacity: 1; pointer-events: auto; transform: translateY(0);
+}
+.bsp-modal {
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  min-height: 0;
+}
+.bsp-content {
+  padding: 24px; max-height: 400px; overflow-y: auto;
+}
+.bsp-content::-webkit-scrollbar { width: 6px; }
+.bsp-content::-webkit-scrollbar-track { background: transparent; }
+.bsp-content::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
+
+.bsp-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px 16px;
+}
+.bsp-link {
+  font-size: 14px; color: #00635d;
+  text-decoration: none; cursor: pointer;
+  padding: 4px 0; display: block;
+  transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bsp-link:hover { color: #004d48; text-decoration: underline; }
+
+.bsp-empty {
+  text-align: center; padding: 20px;
+  color: #888888; font-size: 14px;
+}
+
+@media (max-width: 700px) {
+  .bsp-wrapper { width: calc(100% - 32px); }
+  .bsp-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 500px) {
+  .bsp-grid { grid-template-columns: repeat(2, 1fr); }
+  .bsp-title { font-size: 16px; }
+  .bsp-search { padding: 14px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bsp-wrapper { animation: none; }
+  .bsp-modal-wrap { transition: opacity 0.2s ease !important; }
+}
+`;window.client.createRoot(document.getElementById("preview")).render(window.React.createElement(f));})();
+</script></body></html>

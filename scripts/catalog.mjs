@@ -81,18 +81,23 @@ const [dark, light] = [...style.matchAll(/^\.ens(?:\[data-theme="light"\])?\s*\{
 )
 const overrides = new Map(light)
 function tokenValue(value, label) {
-  const swatch = /^(?:#|rgb)/.test(value) ? `<i aria-hidden="true" style="background:${escape(value)}"></i>` : ''
+  const swatch = /^(?:#|rgb)/.test(value)
+    ? `<i aria-hidden="true" style="background:${escape(value)}"></i>`
+    : ''
   return `<span>${swatch}${label}${escape(value)}</span>`
 }
-const tokens = dark.map(([key, value]) => {
-  const lightValue = overrides.get(key)
-  const id = 'var' + key
-  const values = tokenValue(value, lightValue ? 'Dark ' : '') + (lightValue ? tokenValue(lightValue, 'Light ') : '')
-  return `<div class="token" data-key="${key}">
+const tokens = dark
+  .map(([key, value]) => {
+    const lightValue = overrides.get(key)
+    const id = 'var' + key
+    const values =
+      tokenValue(value, lightValue ? 'Dark ' : '') + (lightValue ? tokenValue(lightValue, 'Light ') : '')
+    return `<div class="token" data-key="${key}">
     <div><code id="${id}">var(${key})</code><div class="values">${values}</div></div>
     <div class="tools">${copy('Copy', id).replace('<button ', `<button aria-label="Copy ${key}" `)}<span class="hint" role="status"></span></div>
   </div>`
-}).join('\n')
+  })
+  .join('\n')
 const section = (label, content) => `<details class="part"><summary>${label}</summary>${content}</details>`
 const html = `<!doctype html>
 <html lang="en">
@@ -126,6 +131,7 @@ ${rail('components', version)}
         <button class="utility" data-view="list" title="List view" aria-label="List view" aria-pressed="false">${icon('list')}</button>
       </div>
     </div>
+    <a class="gallery-link" href="./patterns.html"><span>Patterns</span> Explore 75 interactive examples ${icon('up')}</a>
     <div class="grid">${items}</div>
     <div id="none" class="ens-empty ens-stack" hidden><h2>No matching components</h2><p>Try another name or clear both filters.</p><button type="button" class="ens-btn" id="clear">Show all</button></div>
   </main>

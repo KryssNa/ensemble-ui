@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+- Added 75 optional interactive patterns with search, isolated previews, copyable source and local thumbnails. React, motion and WebGL preview bundles load separately from the library.
+
 - Added Popover, Dropdown, Tooltip and Toast in React and HTML with typed props and interactive examples.
 - Added anchored placement, keyboard menus, hoverable hints, focus restoration and individually dismissible notifications.
 - Added a React homepage with keyboard search, direct component links, shared navigation and a persistent theme preference.

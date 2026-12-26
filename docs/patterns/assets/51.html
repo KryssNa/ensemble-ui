@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slide to call</title>
+  <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  </head><body><div id="preview"></div><script src="./runtime.js"></script><script>/* See ../LICENSES.txt */
+(()=>{var b=Object.create;var c=Object.defineProperty;var d=Object.getOwnPropertyDescriptor;var x=Object.getOwnPropertyNames;var u=Object.getPrototypeOf,f=Object.prototype.hasOwnProperty;var m=(t,r)=>()=>(r||t((r={exports:{}}).exports,r),r.exports);var h=(t,r,i,s)=>{if(r&&typeof r=="object"||typeof r=="function")for(let o of x(r))!f.call(t,o)&&o!==i&&c(t,o,{get:()=>r[o],enumerable:!(s=d(r,o))||s.enumerable});return t};var l=(t,r,i)=>(i=t!=null?b(u(t)):{},h(r||!t||!t.__esModule?c(i,"default",{value:t,enumerable:!0}):i,t));var a=m((y,p)=>{p.exports=window.jsxRuntime});var e=l(a(),1);function n({label:t="Book a call"}){return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsx)("style",{children:`body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f3f3f1}
+        .book-btn {
+          position: relative;
+          width: min(280px,94vw);
+          height: 76px;
+          background: #101010;
+          border: 3px solid #333333;
+          border-radius: 999px;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          box-shadow:
+            inset 0 4px 8px  rgba(0, 0, 0, 0.80),
+            inset 0 1px 1px  rgba(255, 255, 255, 0.15),
+            0 15px 30px       rgba(0, 0, 0, 0.25);
+          overflow: hidden;
+          -webkit-tap-highlight-color: transparent;
+          font-family: 'Inter', sans-serif;
+        }
+
+        .book-btn .slider {
+          position: absolute;
+          left: 6px; top: 6px; bottom: 6px;
+          width: 96px;
+          background: linear-gradient(180deg, #A4FF3B, #72D80B);
+          border-radius: 999px;
+          transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+          display: flex; align-items: center; justify-content: center;
+          z-index: 2;
+          box-shadow:
+            inset 0  3px 5px rgba(255, 255, 255, 0.60),
+            inset 0 -3px 5px rgba(0, 0, 0, 0.25),
+            0     4px 12px  rgba(0, 0, 0, 0.30);
+        }
+        .book-btn:is(:hover,:focus-visible,[aria-pressed=true]) .slider { width: calc(100% - 12px); }
+
+        .book-btn .icon-arrow {
+          position: absolute;
+          width: 32px; height: 32px;
+          color: #111;
+          opacity: 1;
+          transform: translateX(0);
+          transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .book-btn:is(:hover,:focus-visible,[aria-pressed=true]) .icon-arrow {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+
+        .book-btn .icon-phone {
+          position: absolute;
+          width: 26px; height: 26px;
+          color: #111;
+          opacity: 0;
+          transform: translateX(-40px) scale(0.7);
+          transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .book-btn:is(:hover,:focus-visible,[aria-pressed=true]) .icon-phone {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+
+        .book-btn .text {
+          position: absolute;
+          left: 122px;
+          color: #ffffff;
+          font-size: 20px;
+          font-weight: 500;
+          letter-spacing: -0.3px;
+          transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: 1;
+        }
+        .book-btn:is(:hover,:focus-visible,[aria-pressed=true]) .text {
+          opacity: 0;
+          transform: translateX(-15px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .book-btn *, .book-btn .slider { transition: none !important; }
+        }
+      `}),(0,e.jsxs)("div",{className:"book-btn",role:"button",tabIndex:0,"aria-pressed":!1,onClick:r=>r.currentTarget.setAttribute("aria-pressed",String(r.currentTarget.getAttribute("aria-pressed")!=="true")),onKeyDown:r=>{(r.key==="Enter"||r.key===" ")&&(r.preventDefault(),r.currentTarget.click())},children:[(0,e.jsxs)("div",{className:"slider",children:[(0,e.jsxs)("svg",{className:"icon-arrow",viewBox:"0 0 24 24",fill:"currentColor","aria-hidden":"true",children:[(0,e.jsx)("circle",{cx:"6",cy:"12",r:"1.5"}),(0,e.jsx)("circle",{cx:"10",cy:"12",r:"1.5"}),(0,e.jsx)("circle",{cx:"14",cy:"12",r:"1.5"}),(0,e.jsx)("circle",{cx:"18",cy:"12",r:"1.5"}),(0,e.jsx)("circle",{cx:"14",cy:"8",r:"1.5"}),(0,e.jsx)("circle",{cx:"10",cy:"4",r:"1.5"}),(0,e.jsx)("circle",{cx:"14",cy:"16",r:"1.5"}),(0,e.jsx)("circle",{cx:"10",cy:"20",r:"1.5"})]}),(0,e.jsxs)("svg",{className:"icon-phone",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:2.2,strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:[(0,e.jsx)("path",{d:"M15.05 5 A 5 5 0 0 1 19 8.95"}),(0,e.jsx)("path",{d:"M15.05 1 A 9 9 0 0 1 23 8.94"}),(0,e.jsx)("path",{d:"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"})]})]}),(0,e.jsx)("div",{className:"text",children:t})]})]})}window.client.createRoot(document.getElementById("preview")).render(window.React.createElement(n));})();
+</script></body></html>

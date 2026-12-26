@@ -1,0 +1,221 @@
+/** Adapted from Cue · MIT. See THIRD_PARTY.md. */
+"use client";
+import { art } from './art'
+import React, { useEffect, useRef, useState } from "react"
+
+export type NotificationItem = { id: string; title: string; subtitle?: string; meta?: string; image?: string }
+
+export type NotificationStackProps = {
+  items?: NotificationItem[]
+
+  open?: boolean
+  defaultOpen?: boolean
+  width?: number
+  cardHeight?: number
+  gap?: number
+  radius?: number
+
+  edgeBlur?: number
+  edgeWidth?: number
+
+  peek?: number
+  labels?: { showAll?: string; showLess?: string }
+  colors?: {
+    page?: string; card?: string; border?: string; title?: string; text?: string
+    button?: string; buttonText?: string; thumb?: string
+  }
+
+  duration?: number
+  stagger?: number
+
+  simulate?: boolean
+  interval?: number
+  backdrop?: boolean
+  fontFamily?: string
+  loadFont?: boolean
+  className?: string
+  style?: React.CSSProperties
+  onOpenChange?: (open: boolean) => void
+  onSelect?: (item: NotificationItem, index: number) => void
+}
+
+const ITEMS: NotificationItem[] = [
+  { id: "n1", title: "North sent a file", subtitle: "Print proof.pdf", meta: "2m", image: art(23, "avatar") },
+  { id: "n2", title: "Field left a comment", subtitle: "Can we try the blue one?", meta: "14m", image: art(26, "avatar") },
+  { id: "n3", title: "Frame invited you", subtitle: "Design crit, Friday 4 pm", meta: "1h", image: art(29, "avatar") },
+  { id: "n4", title: "Atlas liked your shot", subtitle: "Paper study", meta: "3h", image: art(32, "avatar") },
+]
+
+const CSS = `
+:where(.nst-root) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }
+:where(.nst-root) :where(*), :where(.nst-root) :where(*)::before, :where(.nst-root) :where(*)::after { box-sizing: revert; margin: revert; padding: revert; border-width: revert; border-style: revert; border-color: revert; outline-color: revert; }
+:where(.nst-root) :where(ol, ul, menu) { list-style: revert; }
+:where(.nst-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; }
+:where(.nst-root) :where(a) { color: revert; text-decoration: revert; }
+:where(.nst-root) :where(b, strong) { font-weight: revert; }
+:where(.nst-root) :where(small, sub, sup) { font-size: revert; }
+:where(.nst-root) :where(code, kbd, samp, pre) { font-family: revert; font-size: revert; font-feature-settings: revert; font-variation-settings: revert; }
+:where(.nst-root) :where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; }
+:where(.nst-root) :where(img, video) { max-width: revert; height: revert; }
+:where(.nst-root) :where(button, input, select, optgroup, textarea) { font: revert; letter-spacing: revert; color: revert; border-radius: revert; background-color: revert; opacity: revert; }
+:where(.nst-root) :where(button, input[type="button"], input[type="reset"], input[type="submit"]) { appearance: revert; }
+:where(.nst-root) :where(textarea) { resize: revert; }
+:where(.nst-root) :where(table) { text-indent: revert; border-color: revert; border-collapse: revert; }
+:where(.nst-root) :where(summary) { display: revert; }
+:where(.nst-root) ::placeholder { color: revert; opacity: revert; }
+
+.nst-root{width:100%;display:flex;justify-content:center;font-family:var(--nst-font);-webkit-font-smoothing:antialiased;box-sizing:border-box}
+.nst-root.is-backdrop{min-height:100vh;background:var(--nst-page);padding:96px 16px;align-items:flex-start}
+.nst{width:min(var(--nst-w),100%);display:flex;flex-direction:column;align-items:center}
+.nst-stack{position:relative;width:100%;transition:height var(--nst-d) cubic-bezier(.32,.72,0,1)}
+.nst-card{position:absolute;left:0;right:0;top:0;height:var(--nst-h);box-sizing:border-box;display:flex;align-items:center;gap:16px;padding:0 20px 0 14px;
+  background:var(--nst-card);border:1px solid var(--nst-border);border-radius:var(--nst-r);cursor:pointer;text-align:left;font:inherit;color:inherit;
+  transform-origin:50% 100%;transition:transform var(--nst-d) var(--nst-ease),opacity calc(var(--nst-d) * .6) ease,filter var(--nst-d) ease;will-change:transform,filter}
+.nst-stack.is-open .nst-card{--nst-ease:cubic-bezier(.3,1.35,.5,1);animation:nst-drop var(--nst-d) ease-out both;animation-delay:inherit}
+.nst-stack.is-shut .nst-card{--nst-ease:cubic-bezier(.32,.72,0,1);animation:nst-lift calc(var(--nst-d) * .8) ease-out both;animation-delay:inherit}
+.nst-stack.is-still .nst-card{animation:none}
+@keyframes nst-drop{0%{filter:blur(var(--nst-b0))}35%{filter:blur(3px)}100%{filter:blur(0)}}
+@keyframes nst-lift{0%{filter:blur(0)}45%{filter:blur(2.5px)}100%{filter:blur(var(--nst-b0))}}
+.nst-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;backdrop-filter:blur(var(--nst-eb));-webkit-backdrop-filter:blur(var(--nst-eb));-webkit-mask:linear-gradient(90deg,#000,transparent var(--nst-ew),transparent calc(100% - var(--nst-ew)),#000),linear-gradient(#000,transparent var(--nst-ew),transparent calc(100% - var(--nst-ew)),#000);mask:linear-gradient(90deg,#000,transparent var(--nst-ew),transparent calc(100% - var(--nst-ew)),#000),linear-gradient(#000,transparent var(--nst-ew),transparent calc(100% - var(--nst-ew)),#000)}
+.nst-stack .nst-card:first-child{animation:none}
+.nst-card:focus-visible{outline:2px solid var(--nst-title);outline-offset:2px}
+.nst-card:active .nst-body{transform:scale(0.95)}
+.nst-body{display:flex;align-items:center;gap:16px;flex:1;min-width:0;transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1)}
+.nst-thumb{width:56px;height:56px;border-radius:14px;flex:none;object-fit:cover;background:var(--nst-thumb);display:block;box-sizing:border-box;border:1px solid var(--nst-border)}
+.nst-tx{flex:1;min-width:0}
+.nst-tx b{display:block;font-weight:500;font-size:16px;color:var(--nst-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nst-tx span{display:block;font-size:15px;color:var(--nst-text);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nst-meta{flex:none;align-self:flex-end;margin-bottom:22px;font-size:15px;color:var(--nst-text)}
+.nst-btn{margin-top:18px;height:44px;padding:0 18px 0 22px;border-radius:999px;border:1px solid var(--nst-border);background:var(--nst-button);color:var(--nst-buttonText);
+  font:500 15px/1 var(--nst-font);display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 200ms cubic-bezier(0.22, 1, 0.36, 1)}
+.nst-btn:active{transform:scale(0.95)}
+.nst-btn:focus-visible{outline:2px solid var(--nst-title);outline-offset:2px}
+.nst-btn svg{transition:transform var(--nst-d) cubic-bezier(.32,.72,0,1)}
+.nst-btn.is-open svg{transform:rotate(180deg)}
+.nst-lbl{display:grid}.nst-lbl>span{grid-area:1/1;transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1)}
+.nst-lbl>span[aria-hidden="true"]{opacity:0;transform:translateY(6px)}
+@media (prefers-reduced-motion:reduce){.nst-card,.nst-stack,.nst-btn svg{transition:none;animation:none!important}}
+@media (max-width:420px){.nst-meta{display:none}.nst-tx b{font-size:15px}.nst-tx span{font-size:14px}}
+`
+
+export default function NotificationStack({
+  items = ITEMS,
+  open,
+  defaultOpen = false,
+  width = 480,
+  cardHeight = 92,
+  gap = 3,
+  radius = 24,
+  peek = 2,
+  edgeBlur = 3,
+  edgeWidth = 10,
+  labels = {},
+  colors = {},
+  duration = 560,
+  stagger = 45,
+  simulate = true,
+  interval = 2600,
+  backdrop = true,
+  fontFamily = "Inter, ui-sans-serif, system-ui, sans-serif",
+  loadFont = false,
+  className,
+  style,
+  onOpenChange,
+  onSelect,
+}: NotificationStackProps) {
+  const L = { showAll: "Show all", showLess: "Show less", ...labels }
+  const C = {
+    page: "#f5f5f5", card: "#ffffff", border: "#e8e8e6", title: "#18181a", text: "#77797e",
+    button: "#ffffff", buttonText: "#3a3b3f", thumb: "#ededeb", ...colors,
+  }
+  const [inner, setInner] = useState(defaultOpen)
+  const isOpen = open ?? inner
+  const [demo, setDemo] = useState(simulate)
+  const openRef = useRef(isOpen)
+  const moved = useRef(false)
+  const firstOpen = useRef(isOpen)
+  if (isOpen !== firstOpen.current) moved.current = true
+  openRef.current = isOpen
+
+  const set = (v: boolean) => {
+    if (v === openRef.current) return
+    if (open === undefined) setInner(v)
+    onOpenChange?.(v)
+  }
+
+
+  useEffect(() => {
+    if (!demo) return
+    const t = window.setInterval(() => set(!openRef.current), interval)
+    return () => window.clearInterval(t)
+  }, [demo, interval])
+
+  const stop = () => { if (demo) setDemo(false) }
+  const n = items.length
+  const shownPeek = Math.min(peek, n - 1)
+  const stackH = isOpen ? n * cardHeight + (n - 1) * gap : cardHeight + shownPeek * 10
+
+  const vars = {
+    "--nst-font": fontFamily, "--nst-page": C.page, "--nst-card": C.card, "--nst-border": C.border,
+    "--nst-title": C.title, "--nst-text": C.text, "--nst-button": C.button, "--nst-buttonText": C.buttonText,
+    "--nst-thumb": C.thumb, "--nst-w": `${width}px`, "--nst-h": `${cardHeight}px`, "--nst-r": `${radius}px`,
+    "--nst-d": `${duration}ms`, "--nst-eb": `${edgeBlur}px`, "--nst-ew": `${edgeWidth}px`,
+  } as React.CSSProperties
+
+  return (
+    <div
+      className={`nst-root${backdrop ? " is-backdrop" : ""}${className ? " " + className : ""}`}
+      style={{ ...vars, ...style }}
+      onPointerDownCapture={stop}
+      onKeyDownCapture={(e) => { stop(); if (e.key === "Escape") set(false) }}
+    >
+      <style>{CSS}</style>
+      <div className="nst">
+        <div className={`nst-stack ${!moved.current ? "is-still" : isOpen ? "is-open" : "is-shut"}`} style={{ height: stackH }}>
+          {items.map((it, i) => {
+            const hidden = !isOpen && i > shownPeek
+            const y = isOpen ? i * (cardHeight + gap) : Math.min(i, shownPeek) * 10
+            const sc = isOpen ? 1 : 1 - Math.min(i, shownPeek + 1) * 0.05
+            const delay = isOpen ? i * stagger : (n - 1 - i) * (stagger * 0.6)
+            return (
+              <button
+                key={it.id}
+                type="button"
+                className="nst-card"
+                tabIndex={isOpen || i === 0 ? 0 : -1}
+                aria-hidden={!isOpen && i > 0 ? true : undefined}
+                onClick={() => (isOpen ? onSelect?.(it, i) : set(true))}
+                style={{
+                  zIndex: n - i,
+                  transform: `translateY(${y}px) scale(${sc})`,
+                  opacity: hidden ? 0 : 1,
+                  transitionDelay: `${delay}ms`,
+                  animationDelay: `${delay}ms`,
+                  filter: !isOpen && i > 0 ? `blur(${i * 0.7}px)` : "none",
+                  ["--nst-b0" as string]: !isOpen && i > 0 ? `${i * 0.7}px` : "0px",
+                }}
+              >
+                <span className="nst-body" style={{ opacity: isOpen || i === 0 ? 1 : 0, transitionDelay: isOpen ? `${delay + 80}ms` : "0ms" }}>
+                  {it.image ? <img className="nst-thumb" src={it.image} alt="" loading="lazy" decoding="async" draggable={false} /> : <span className="nst-thumb" />}
+                  <span className="nst-tx"><b>{it.title}</b>{it.subtitle && <span>{it.subtitle}</span>}</span>
+                  {it.meta && <span className="nst-meta">{it.meta}</span>}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+        {n > 1 && (
+          <button type="button" className={`nst-btn${isOpen ? " is-open" : ""}`} aria-expanded={isOpen} onClick={() => set(!isOpen)}>
+            <span className="nst-lbl">
+              <span aria-hidden={isOpen}>{L.showAll}</span>
+              <span aria-hidden={!isOpen}>{L.showLess}</span>
+            </span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M3 5.25 7 9.25l4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}

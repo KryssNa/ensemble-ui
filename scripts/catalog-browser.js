@@ -73,7 +73,7 @@ function route(source) {
   }
 }
 window.addEventListener('hashchange', () => route())
-document.querySelector('.quick-start').addEventListener('click', event => {
+document.querySelector('.quick-start').addEventListener('click', (event) => {
   if (event.ctrlKey || event.altKey || event.shiftKey || event.metaKey) return
   event.preventDefault()
   // Native fragment navigation would move focus away from the clicked opener.
@@ -183,5 +183,5 @@ tokenSearch.addEventListener('input', () => {
   for (const row of tokenList) {
     row.hidden = !row.dataset.key.includes(text)
   }
-  find('token-empty').hidden = tokenList.some(row => !row.hidden)
+  find('token-empty').hidden = tokenList.some((row) => !row.hidden)
 })

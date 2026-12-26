@@ -53,7 +53,7 @@
   padding:0; width:var(--ens-height); flex:none; color:var(--ens-bg); background:var(--ens-accent)
 }
 .ens .ens-matches {
-  position:absolute; z-index:4; inset:calc(100% + var(--ens-tight)) 0 auto; overflow:auto;
+  box-sizing:border-box; position:absolute; z-index:4; inset:calc(100% + var(--ens-tight)) 0 auto; overflow:auto;
   overscroll-behavior:contain; padding:var(--ens-gap); box-shadow:var(--ens-inset),var(--ens-shadow);
   background:var(--ens-panel); border-radius:var(--ens-card); max-height:min(calc(var(--available,40dvh) - var(--ens-gap)),var(--ens-dialog));
 }
@@ -70,6 +70,15 @@
 .ens .ens-titlebar,.ens .ens-titlebar a,.ens .ens-demo a {
   display:flex; align-items:center; gap:var(--ens-gap); justify-content:space-between
 }
+.ens .ens-picks { margin-bottom:var(--ens-section) }
+.ens .ens-pick { min-width:0; color:var(--ens-fg); text-decoration:none; font-weight:500 }
+.ens .ens-pick img {
+  display:block; width:100%; height:auto; aspect-ratio:3/2;
+  background:var(--ens-surface); border-radius:var(--ens-card); object-fit:cover
+}
+.ens .ens-pick span { display:flex; align-items:center; gap:var(--ens-tight); justify-content:space-between; padding:var(--ens-gap) 0 }
+.ens .ens-pick svg { width:var(--ens-icon); height:var(--ens-icon); fill:none; stroke:currentColor; stroke-width:1.7; color:var(--ens-muted) }
+.ens .ens-pick:hover span { color:var(--ens-accent) }
 .ens .ens-titlebar { margin-bottom:var(--ens-pad) }
 .ens .ens-titlebar h2 { font:600 var(--ens-title)/1.15 var(--ens-font); letter-spacing:-.025em }
 .ens .ens-home :is(.ens-titlebar,.ens-demo) a {

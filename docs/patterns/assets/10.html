@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><script>window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open],[aria-expanded="true"]'))parent.postMessage('escape-preview','*')})</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper folds</title>
+  <style>@font-face{font-family:Inter;src:url(./inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  html,body,#preview{margin:0;min-height:100%;font-family:Inter,system-ui,sans-serif}body{background:#f5f6f7}button,input,select,textarea{font:inherit}*{box-sizing:border-box}button{cursor:pointer}img{max-width:100%}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation-duration:1ms!important;animation-iteration-count:1!important}}</style>
+  </head><body><div id="preview"></div><script src="./runtime.js"></script><script src="./space.js"></script><script>/* See ../LICENSES.txt */
+(()=>{var Ae=Object.create;var de=Object.defineProperty;var Ce=Object.getOwnPropertyDescriptor;var Ie=Object.getOwnPropertyNames;var ke=Object.getPrototypeOf,De=Object.prototype.hasOwnProperty;var N=(n,l)=>()=>(l||n((l={exports:{}}).exports,l),l.exports);var Ne=(n,l,w,I)=>{if(l&&typeof l=="object"||typeof l=="function")for(let b of Ie(l))!De.call(n,b)&&b!==w&&de(n,b,{get:()=>l[b],enumerable:!(I=Ce(l,b))||I.enumerable});return n};var C=(n,l,w)=>(w=n!=null?Ae(ke(n)):{},Ne(l||!n||!n.__esModule?de(w,"default",{value:n,enumerable:!0}):w,n));var me=N((Be,fe)=>{fe.exports=window.illustrations});var ve=N((Xe,he)=>{he.exports=window.React});var xe=N((je,ge)=>{ge.exports=window.THREE});var B=N((We,we)=>{we.exports=window.jsxRuntime});var x=C(me(),1),c=C(ve(),1),s=C(xe(),1),o=C(B(),1),Le=[{img:(0,x.art)(31,"cover"),title:"Icons of Style",credit:"Print series"},{img:(0,x.art)(32,"cover"),title:"Ochre & Static",credit:"Print series"},{img:(0,x.art)(33,"cover"),title:"Long Shadow",credit:"Print series"},{img:(0,x.art)(34,"cover"),title:"Room Nº 4",credit:"Print series"},{img:(0,x.art)(35,"cover"),title:"North Wind",credit:"Print series"},{img:(0,x.art)(36,"cover"),title:"Slow Burn",credit:"Print series"},{img:(0,x.art)(37,"cover"),title:"Salt & Copper",credit:"Print series"}],Oe=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"],Ve=`varying vec2 vUv;
+uniform float uTime, uAmplitude, uFoldProgress, uPointerStrength, uPointerAmplitude, uHalftoneDotSize, uHalftoneStrength, uMorphProgress, uDistortionStrength, uPointerActive;
+uniform vec2 uFoldOrigin, uPointer, uHalftoneSize;
+mat4 rotation3d(vec3 axis, float angle) {
+  axis = normalize(axis); float s = sin(angle), c = cos(angle), oc = 1.0 - c;
+  return mat4(oc*axis.x*axis.x + c, oc*axis.x*axis.y - axis.z*s, oc*axis.z*axis.x + axis.y*s, 0.0,
+    oc*axis.x*axis.y + axis.z*s, oc*axis.y*axis.y + c, oc*axis.y*axis.z - axis.x*s, 0.0,
+    oc*axis.z*axis.x - axis.y*s, oc*axis.y*axis.z + axis.x*s, oc*axis.z*axis.z + c, 0.0, 0.0, 0.0, 0.0, 1.0);
+}
+void main() {
+  vUv = uv; vec3 p = position;
+  float cornerDist = length(uv - uFoldOrigin), cornerAnchor = smoothstep(0.0, 0.35, cornerDist);
+  float distFromFold = cornerDist - uFoldProgress * 2.2, fw = 0.85;
+  float inFold = smoothstep(-fw, 0.0, distFromFold) * (1.0 - smoothstep(0.0, fw * 0.7, distFromFold));
+  float foldAngle = 0.0;
+  if (distFromFold < 0.0) foldAngle = smoothstep(-fw * 1.2, 0.0, distFromFold) * uFoldProgress * 0.7;
+  float crease = inFold * cornerAnchor * uAmplitude * 0.7 * (1.0 + sin(distFromFold * 4.0 + uTime * 2.0) * 0.1);
+  float fr = foldAngle * uAmplitude * 0.5; mat2 R = mat2(cos(fr), -sin(fr), sin(fr), cos(fr));
+  float rotMask = smoothstep(0.0, -fw * 1.5, distFromFold);
+  vec2 rp = mix(position.xy, (R * (position.xy - vec2(0.5)) + vec2(0.5)), rotMask * cornerAnchor);
+  p.xy = mix(position.xy, rp, uFoldProgress * 0.35);
+  float r1 = smoothstep(-fw*2.5, -fw*0.9, distFromFold) * (1.0 - smoothstep(-fw*0.9, 0.0, distFromFold));
+  float r2 = smoothstep(-fw*4.0, -fw*2.2, distFromFold) * (1.0 - smoothstep(-fw*2.2, -fw*1.3, distFromFold));
+  float r3 = smoothstep(-fw*6.0, -fw*3.5, distFromFold) * (1.0 - smoothstep(-fw*3.5, -fw*2.5, distFromFold));
+  float settle = (r1 * 0.18 * sin(distFromFold * 7.5 + uTime * 2.0) + r2 * 0.12 * sin(distFromFold * 6.0 + uTime * 1.5 + 1.2) + r3 * 0.08 * sin(distFromFold * 4.5 + uTime * 1.1 + 2.3)) * uAmplitude * cornerAnchor;
+  float pdist = length(uv - uPointer);
+  float pd = pow(smoothstep(0.35, 0.0, pdist), 2.0) * (sin(pdist * 12.0 - uTime * 0.3) * 0.5 + 0.5) * uDistortionStrength * uPointerActive * 0.08;
+  float bend = pow(smoothstep(0.6, 0.0, pdist), 1.8);
+  float pr = bend * uPointerStrength * uPointerAmplitude * 0.7 + bend * uPointerStrength * uPointerAmplitude * 0.2 * sin(pdist * 12.0 + uTime * 3.0);
+  pr *= uPointerActive;
+  float w1 = sin(uv.x * 10.05 + uTime * 1.1) * sin(uv.y * 8.8 + uTime * 0.9) * uAmplitude * 0.06 * (1.0 - uFoldProgress * 0.5);
+  float w2 = sin((uv.x + uv.y) * 6.28 + uTime * 0.7) * sin((uv.x - uv.y) * 5.65 + uTime * 0.5) * uAmplitude * 0.04 * (1.0 - uFoldProgress * 0.4);
+  float drape = sin(uv.y * 4.71) * uAmplitude * 0.03 * (1.0 - uFoldProgress * 0.7);
+  float ha = 0.35; mat2 HR = mat2(cos(ha), -sin(ha), sin(ha), cos(ha));
+  vec2 hu = (HR * ((uv - 0.5) * uHalftoneSize) + 0.5 * uHalftoneSize) / uHalftoneDotSize;
+  float hdot = smoothstep(0.48, 0.2, length(fract(hu) - 0.5));
+  float hdisp = uMorphProgress * uHalftoneStrength * (hdot - 0.5) * 0.08;
+  p.z = pr + pd + hdisp + drape + settle + w1 + w2 + crease;
+  float fp2 = smoothstep(0.0 + uv.x * 0.3, 0.8 + uv.x * 0.2, uFoldProgress);
+  p = (rotation3d(vec3(0.5 * (1.0 - fp2), 1.0, 0.0), 3.14 * fp2) * vec4(p, 1.0)).xyz;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}`,Ge=`uniform sampler2D uTexture; uniform vec2 vUvScale, uPointer, uHalftoneSize; uniform float uOpacity, uHalftoneDotSize, uHalftoneStrength, uMorphProgress, uTime; uniform vec3 uHalftoneColor;
+varying vec2 vUv;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+void main() {
+  vec2 uv2 = vUv; if (!gl_FrontFacing) uv2.x = 1.0 - uv2.x;
+  vec2 uv = (uv2 - 0.5) * vUvScale + 0.5;
+  vec4 color = texture2D(uTexture, uv);
+  float luma = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
+  float ha = 0.35; mat2 HR = mat2(cos(ha), -sin(ha), sin(ha), cos(ha));
+  vec2 hu = (HR * ((uv - 0.5) * uHalftoneSize) + 0.5 * uHalftoneSize) / uHalftoneDotSize;
+  float d = length(fract(hu) - 0.5), dr = mix(0.26, 0.68, 1.0 - luma), dotMask = smoothstep(dr, dr - 0.02, d);
+  float s = uHalftoneStrength, e = s < 0.5 ? 2.0 * s * s : 1.0 - 2.0 * (1.0 - s) * (1.0 - s);
+  float noise = (hash((uv - uPointer) * 60.0) - 0.5) * 0.04;
+  float reveal = 1.0 - smoothstep(e * 1.4 - 0.4, e * 1.4, distance(uv, uPointer) + noise);
+  float blend = clamp(smoothstep(0.0, 1.0, s) * (1.0 - uMorphProgress) * 1.2, 0.0, 1.0) * reveal;
+  vec3 paper = mix(color.rgb, uHalftoneColor, 0.85), dots = mix(paper, color.rgb, dotMask);
+  vec3 c = mix(mix(color.rgb, dots, blend), color.rgb, uMorphProgress);
+  c += (hash(uv * 900.0) - 0.5) * 0.06 + (hash(uv * 240.0 + 5.7) - 0.5) * 0.035 + (hash(vec2(floor(uv.y * 600.0), 3.1)) - 0.5) * 0.02;
+  c = mix(c, c * vec3(1.02, 0.98, 0.92), blend * 0.4);
+  gl_FragColor = vec4(c, color.a * uOpacity);
+}`;function X({chapters:n=Le,brand:l="Exhibit",brandMark:w="Ink",meta:I=["Vol. 001","Paper Fold Studies","2026"],eyebrow:b="Featured Edition",labels:be,accent:j="#d97757",grain:ye=!0,onFold:L,onChapterChange:W,backdrop:k=!0,frameColor:Pe="#f3f3f1",radius:Ee=14,autoplay:Fe,autoplayIdle:_=6e3,className:K,style:Te}){let S={chapter:"Chapter",photo:"Photograph",hint:"Click the poster to fold",of:"of",...be},[H,Se]=(0,c.useState)(0),[Y,$]=(0,c.useState)(!1),O=(0,c.useRef)(null),J=(0,c.useRef)(null),Q=(0,c.useRef)(null),y=(0,c.useRef)(null),R=(0,c.useRef)(!1),z=(0,c.useRef)({chapters:n,onFold:L,onChapterChange:W});z.current={chapters:n,onFold:L,onChapterChange:W},(0,c.useEffect)(()=>{let a=Q.current,P=O.current,u=J.current;if(!a||!P||!u)return;let f;try{f=new s.WebGLRenderer({canvas:a,alpha:!0,antialias:!0})}catch{return}f.setPixelRatio(Math.min(window.devicePixelRatio||1,2));let E=new s.Scene,m=new s.PerspectiveCamera(50,1,.1,1e3);m.position.z=5;let i={uTime:{value:0},uAmplitude:{value:0},uFoldProgress:{value:0},uFoldOrigin:{value:new s.Vector2(0,0)},uPointer:{value:new s.Vector2(.5,.5)},uPointerStrength:{value:1},uPointerAmplitude:{value:.6},uHalftoneSize:{value:new s.Vector2(1,1)},uHalftoneDotSize:{value:6.5},uHalftoneStrength:{value:0},uHalftoneColor:{value:new s.Vector3(.95,.92,.88)},uMorphProgress:{value:1},uTexture:{value:null},vUvScale:{value:new s.Vector2(1,1)},uOpacity:{value:0},uDistortionStrength:{value:.6},uPointerActive:{value:0}},v=new s.Mesh(new s.PlaneGeometry(1,1,90,90),new s.ShaderMaterial({uniforms:i,vertexShader:Ve,fragmentShader:Ge,transparent:!0,side:s.DoubleSide}));E.add(v);let p=new s.TextureLoader;p.setCrossOrigin("anonymous");let h=0,g=!1,F=0,M=!0,V=e=>e,A=e=>{let t=e.image,r=u.getBoundingClientRect(),d=t.width/t.height,T=r.width/r.height;i.vUvScale.value.set(d>T?T/d:1,d>T?1:d/T)},se=e=>{let t=z.current.chapters;t.length&&p.load(V(t[e%t.length].img),r=>{if(!M)return;r.colorSpace=s.SRGBColorSpace,r.minFilter=s.LinearFilter;let d=i.uTexture.value;i.uTexture.value=r,A(r),i.uOpacity.value=1,d?.dispose()})};se(0);let He=()=>{let e=a.getBoundingClientRect(),t=u.getBoundingClientRect();if(!e.width||!e.height)return;f.setSize(e.width,e.height,!1),m.aspect=e.width/e.height,m.updateProjectionMatrix();let r=2*Math.tan(m.fov*Math.PI/360)*m.position.z,d=r*m.aspect;v.scale.set(t.width/e.width*d,t.height/e.height*r,1),v.position.set(((t.left+t.width/2-e.left)/e.width-.5)*d,-((t.top+t.height/2-e.top)/e.height-.5)*r,0),i.uHalftoneSize.value.set(t.width*.06,t.height*.06)},re=0,ne=.6,G=new s.Vector2(.5,.5),q=(e,t,r)=>{t!==void 0&&r!==void 0&&G.set(t,r),i.uPointerActive.value=e?1:0,re=e?.7:0,ne=e?.9:.6},Re=()=>{g||(g=!0,$(!0),F=performance.now(),i.uFoldOrigin.value.set(0,0),i.uMorphProgress.value=0,i.uHalftoneStrength.value=1)};y.current={fold:Re,hover:q};let ze=e=>e<.4?1-Math.pow(1-e/.4,4):e<=.6?1:Math.pow((1-e)/.4,4),Me=performance.now(),U=0,ae=e=>{let t=(e-Me)/1e3;if(i.uTime.value=t,He(),i.uPointer.value.lerp(G,.08),g){let r=Math.min(1,(e-F)/1800);i.uFoldProgress.value=-(Math.cos(Math.PI*r)-1)/2,i.uAmplitude.value=.5*ze(r);let d=Math.min(1,r/.35);if(i.uHalftoneStrength.value=1-d,i.uMorphProgress.value=d,r>=1){g=!1;let T=z.current.chapters.length||1;h=(h+1)%T,Se(h),$(!1),se(h),i.uFoldProgress.value=0,i.uMorphProgress.value=1,i.uHalftoneStrength.value=0,R.current||z.current.onChapterChange?.(h,z.current.chapters[h])}}else{i.uHalftoneStrength.value+=(re-i.uHalftoneStrength.value)*.06,i.uPointerAmplitude.value+=(ne-i.uPointerAmplitude.value)*.08;let r=Math.min(1,Math.max(0,(t-4)/2));i.uAmplitude.value+=((.08+Math.sin(t*.6)*.02)*r-i.uAmplitude.value)*.05}f.render(E,m),U=requestAnimationFrame(ae)};U=requestAnimationFrame(ae);let le=e=>{let t=u.getBoundingClientRect();return[(e.clientX-t.left)/t.width,1-(e.clientY-t.top)/t.height]},pe=e=>{if(!e.isTrusted)return;let[t,r]=le(e);q(!0,t,r)},ue=e=>{if(!e.isTrusted)return;let[t,r]=le(e);G.set(t,r)},ce=e=>{e.isTrusted&&q(!1)};return u.addEventListener("pointerenter",pe),u.addEventListener("pointermove",ue),u.addEventListener("pointerleave",ce),()=>{M=!1,cancelAnimationFrame(U),y.current=null,u.removeEventListener("pointerenter",pe),u.removeEventListener("pointermove",ue),u.removeEventListener("pointerleave",ce),i.uTexture.value?.dispose(),v.geometry.dispose(),v.material.dispose(),f.dispose()}},[]);let Z=()=>{Y||(R.current||L?.(H),y.current?.fold())},ee=Fe??k;(0,c.useEffect)(()=>{let a=O.current;if(!ee||!a||typeof window>"u"||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;let P=0,u=0,f=0,E=(p,h)=>new Promise((g,F)=>setTimeout(()=>h===P?g():F(),p)),m=async()=>{let p=++P;R.current=!0;try{for(await E(2500,p);;){let h=performance.now();y.current?.hover(!0,.3,.6),await new Promise((g,F)=>{let M=V=>{if(p!==P)return F();let A=(V-h)/1600;y.current?.hover(!0,.3+.4*A,.6-.25*Math.sin(A*3)),A<1?f=requestAnimationFrame(M):g()};f=requestAnimationFrame(M)}),y.current?.hover(!1),await E(400,p),y.current?.fold(),await E(3e3,p)}}catch{}},i=p=>{p.isTrusted&&(P++,cancelAnimationFrame(f),R.current=!1,clearTimeout(u),u=window.setTimeout(m,_))};m();let v=["pointerdown","pointermove","touchstart","wheel"];return v.forEach(p=>a.addEventListener(p,i,{passive:!0})),()=>{P++,cancelAnimationFrame(f),R.current=!1,clearTimeout(u),v.forEach(p=>a.removeEventListener(p,i))}},[ee,_]);let te=n.length,D=n[H%Math.max(1,te)],ie=a=>String(a).padStart(2,"0"),oe=(0,o.jsxs)("div",{ref:O,className:"pfs-stage"+(Y?" folding":""),children:[(0,o.jsx)("canvas",{ref:Q,className:"pfs-canvas","aria-hidden":"true"}),(0,o.jsxs)("div",{className:"pfs-top",children:[(0,o.jsxs)("div",{className:"pfs-brand",children:[w,(0,o.jsx)("span",{style:{color:j},children:"."})," ",l]}),(0,o.jsx)("div",{className:"pfs-meta",children:I.map(a=>(0,o.jsx)("span",{children:a},a))})]}),(0,o.jsxs)("div",{className:"pfs-side pfs-l",children:[(0,o.jsx)("span",{children:S.chapter}),(0,o.jsx)("b",{children:D?.title})]}),(0,o.jsxs)("div",{ref:J,className:"pfs-poster",role:"button",tabIndex:0,"aria-label":`${D?.title}. ${S.hint}`,onClick:Z,onKeyDown:a=>{(a.key==="Enter"||a.key===" ")&&(a.preventDefault(),Z())},children:[(0,o.jsx)("div",{className:"pfs-idx",children:Oe[H]??H+1}),(0,o.jsxs)("div",{className:"pfs-label",children:[b,(0,o.jsx)("span",{className:"pfs-title",children:D?.title})]})]}),(0,o.jsxs)("div",{className:"pfs-side pfs-r",children:[(0,o.jsx)("span",{children:S.photo}),(0,o.jsx)("b",{children:D?.credit})]}),(0,o.jsxs)("div",{className:"pfs-hint",children:[(0,o.jsx)("i",{style:{background:j}}),S.hint]}),(0,o.jsxs)("div",{className:"pfs-count",children:[(0,o.jsx)("b",{children:ie(H+1)}),(0,o.jsxs)("span",{children:[S.of," ",ie(te)]})]}),ye&&(0,o.jsx)("div",{className:"pfs-grain","aria-hidden":"true"})]});return(0,o.jsxs)("div",{className:"pfs"+(k?" pfs-demo":"")+(K?" "+K:""),style:{...k?{background:Pe}:null,...Te},children:[k?(0,o.jsx)("div",{className:"pfs-screen",style:{borderRadius:Ee},children:oe}):oe,(0,o.jsx)("style",{children:qe})]})}var qe=`/* kit-shield: undo Tailwind preflight inside the component (Kit) */
+:where(.pfs) { line-height: normal; -webkit-text-size-adjust: auto; }
+:where(.pfs) :where(*), :where(.pfs) :where(*)::before, :where(.pfs) :where(*)::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid; }
+:where(.pfs) :where(canvas) { display: block; max-width: none; }
+
+.pfs { box-sizing: border-box; position: relative; width: 100%; height: 100%; color: #fff; font-family: Inter, -apple-system, sans-serif; }
+.pfs.pfs-demo { height: auto; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 32px; }
+.pfs .pfs-screen { position: relative; width: 80%; max-width: 1100px; aspect-ratio: 16 / 10; max-height: calc(100dvh - 160px); overflow: hidden; background: #000; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); isolation: isolate; }
+@media (max-width: 640px) { .pfs.pfs-demo { padding: 16px; } .pfs .pfs-screen { width: 100%; aspect-ratio: 9 / 16; max-height: calc(100dvh - 32px); } }
+.pfs .pfs-stage { position: relative; width: 100%; height: 100%; min-height: 420px; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; container-type: size; }
+.pfs.pfs-demo .pfs-stage { min-height: 0; }
+.pfs .pfs-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.pfs .pfs-top { position: absolute; top: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; }
+.pfs .pfs-brand { font: 500 20px/1 'Playfair Display', Georgia, serif; letter-spacing: -.01em; }
+.pfs .pfs-meta { display: flex; gap: 22px; font-size: 14px; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+.pfs .pfs-poster { position: relative; width: min(24cqw, 300px, 46cqh); aspect-ratio: 3 / 4; cursor: pointer; outline: none; }
+.pfs .pfs-poster:focus-visible { outline: 2px solid rgba(255,255,255,.7); outline-offset: 8px; }
+.pfs .pfs-label { position: absolute; left: 14px; bottom: 12px; z-index: 20; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; text-shadow: 0 2px 8px rgba(0,0,0,.5); transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pfs .pfs-title { display: block; margin-top: 2px; font: 400 15px/1.2 'Playfair Display', Georgia, serif; letter-spacing: 0; text-transform: none; }
+.pfs .pfs-idx { position: absolute; right: 14px; top: 12px; z-index: 20; font: 400 24px/1 'Playfair Display', Georgia, serif; text-shadow: 0 2px 8px rgba(0,0,0,.5); transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pfs .folding .pfs-label, .pfs .folding .pfs-idx { opacity: 0; }
+.pfs .pfs-side { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 6px; transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pfs .pfs-side span { font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+.pfs .pfs-side b { font: 400 18px/1.2 'Playfair Display', Georgia, serif; }
+.pfs .pfs-l { left: 48px; }
+.pfs .pfs-r { right: 48px; text-align: right; }
+.pfs .pfs-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 14px; letter-spacing: .4em; text-transform: uppercase; color: rgba(255,255,255,.55); transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pfs .pfs-hint i { width: 6px; height: 6px; border-radius: 50%; animation: pfs-pulse 2s ease-in-out infinite; }
+@keyframes pfs-pulse { 0%, 100% { opacity: .3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.4); } }
+.pfs .folding .pfs-side, .pfs .folding .pfs-hint { opacity: .25; }
+.pfs .pfs-count { position: absolute; right: 32px; bottom: 26px; z-index: 20; text-align: right; }
+.pfs .pfs-count b { display: block; font: 400 36px/1 'Playfair Display', Georgia, serif; }
+.pfs .pfs-count span { font-size: 14px; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+.pfs .pfs-grain { position: absolute; inset: 0; z-index: 200; pointer-events: none; mix-blend-mode: screen; opacity: .5; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .04 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+@container (max-width: 700px) {
+  .pfs .pfs-meta span:not(:first-child) { display: none; }
+  .pfs .pfs-side { display: none; }
+  .pfs .pfs-poster { width: min(62cqw, 60cqh * .75); }
+  .pfs .pfs-top { padding: 20px; }
+  .pfs .pfs-count { right: 20px; bottom: 20px; }
+  .pfs .pfs-count b { font-size: 28px; }
+  .pfs .pfs-hint { bottom: 90px; letter-spacing: .25em; }
+}
+@media (prefers-reduced-motion: reduce) { .pfs .pfs-hint i { animation: none; } }
+`;window.client.createRoot(document.getElementById("preview")).render(window.React.createElement(X));})();
+</script></body></html>

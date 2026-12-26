@@ -3,11 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild home.jsx --bundle --platform=node --packages=external --format=esm --outfile=node_modules/.cache/home.mjs && node node_modules/.cache/home.mjs"
+    "build": "esbuild home.jsx --bundle --platform=node --packages=external --format=esm --outfile=node_modules/.cache/home.mjs && node node_modules/.cache/home.mjs && node gallery.mjs && node build-previews.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.27.0",
+    "framer-motion": "15.0.3",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "three": "0.188.0"
   }
 }

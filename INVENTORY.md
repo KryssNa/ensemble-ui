@@ -1,6 +1,6 @@
 # Cue reference inventory
 
-The [free Cue collection](https://github.com/madewithcue/cuedesign/tree/e8f5723d029c631cf0cfb867841a85a8b5b90240) lists 75 examples. This review covered 72 React source files, two standalone HTML implementations and one folder without source. Each link opens the reviewed revision. The review was static. No upstream examples were run.
+The [free Cue collection](https://github.com/madewithcue/cuedesign/tree/e8f5723d029c631cf0cfb867841a85a8b5b90240) lists 75 examples. This review covered 72 React source files, two standalone HTML implementations and one folder without source. Each link opens the reviewed revision. The original inventory was a static review. The [live gallery](https://kryssna.github.io/ensemble-ui/patterns.html) now contains 74 adaptations plus a new implementation of the missing burn reveal in row 57. The optional patterns keep the original row numbers in their filenames. The table below describes the initial library decisions.
 
 The [MIT license](https://github.com/madewithcue/cuedesign/blob/e8f5723d029c631cf0cfb867841a85a8b5b90240/LICENSE) covers the component code. Keep the [third-party notice](THIRD_PARTY.md) with adaptations and supply your own artwork and media. The [upstream terms](https://github.com/madewithcue/cuedesign/blob/e8f5723d029c631cf0cfb867841a85a8b5b90240/README.md#license) exclude the avatar, name, logo and demo photographs.
 

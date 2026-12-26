@@ -57,12 +57,12 @@ body.ens {
   .ens .ens-rail :is(a,button) { transition:opacity var(--ens-press) var(--ens-ease) }
   .ens .ens-rail :is(a,button):active { opacity:var(--ens-active) }
 }
-@media(max-width:1000px) {
+@media(max-width:1130px) {
   body.ens { --ens-gutter:var(--ens-pad) }
   .ens .ens-rail .nav-item { padding-inline:var(--ens-gap) }
   .ens .version { display:none }
 }
-@media(max-width:800px) {
+@media(max-width:930px) {
   body.ens { padding-bottom:var(--ens-safe) }
   .ens .ens-rail { min-height:calc(var(--ens-section) + var(--ens-pad) + var(--ens-gap)) }
   .ens .nav-tabs {
@@ -70,14 +70,11 @@ body.ens {
     padding:var(--ens-gap) var(--ens-tight) calc(var(--ens-gap) + env(safe-area-inset-bottom));
     background:var(--ens-surface); box-shadow:0 -1px 0 var(--ens-line);
   }
-  @supports (backdrop-filter:blur(50px)) {
-    @media (forced-colors:none) and (prefers-contrast:no-preference) and (not (prefers-reduced-transparency:reduce)) {
-      .ens .nav-tabs { background:var(--ens-glass); backdrop-filter:blur(var(--ens-blur)) }
-    }
-  }
   .ens .nav-tabs .nav-item { flex:1; max-width:var(--ens-reading); gap:var(--ens-tight); flex-direction:column; padding:var(--ens-tight) 0 }
   .ens .ens-rail .nav-item[aria-current] { background:transparent; color:var(--ens-accent); box-shadow:none }
   .ens .nav-item svg { display:block }
+  .ens .nav-tabs .nav-item { min-width:max-content; padding-inline:var(--ens-tight) }
+  .ens .nav-tabs { gap:0 }
   .ens .ens-rail .brand { font-size:var(--ens-font-size); letter-spacing:-.025em; gap:var(--ens-tight) }
   .ens .nav-actions .quick-start { padding-inline:var(--ens-gap); margin-left:var(--ens-tight); gap:var(--ens-tight) }
   .ens .ens-queue { bottom:var(--ens-safe) }
@@ -92,5 +89,7 @@ body.ens {
   body.ens { --ens-gutter:var(--ens-gap) }
   .ens .ens-rail .brand { font-size:var(--ens-font-size); gap:0 }
   .ens .ens-rail a.nav-icon { display:none }
+  .ens .nav-tabs .nav-item { padding-inline:0 }
+  .ens .nav-tabs { padding-inline:0 }
 }
 .ens[data-switching-theme] * { transition-property:opacity !important }
