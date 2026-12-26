@@ -8,7 +8,11 @@ For offline use, download the source archive and open `docs/catalog.html` in you
 
 ## Layouts
 
-[Try the four layouts](https://kryssna.github.io/ensemble-ui/layouts) at full width, tablet or phone size. Inspect a chart, move a task, reply to a thread or update selected customers. Each layout is one React TSX file with scoped styles and sample data. Preview sizes and theme changes preserve the current state. Changing layouts resets it. Choose **Code** to copy or download the file. Use **Open preview** for a separate tab.
+[Try the six layouts](https://kryssna.github.io/ensemble-ui/layouts) at full width, tablet or phone size. Slide a vinyl record out of its sleeve, read an illustrated story, inspect a chart, move a task, reply to a thread or update selected customers. Each layout is one React TSX file with scoped styles and sample data. Preview sizes and theme changes preserve the current state. Changing layouts resets it. Choose **Code** to copy or download the file. Use **Open preview** for a separate tab.
+
+- [Golden ratio](https://kryssna.github.io/ensemble-ui/layouts?guides=1#edition) outlines the two tracks in Edition, Journal, Analytics and Inbox. Choose **Compare 50/50** to test equal columns. The comparison only affects the preview and wireframe. Copied code keeps the original layout.
+- [Wireframe](https://kryssna.github.io/ensemble-ui/layouts?view=wireframe#journal) shows a simplified plan of the layout. **Download SVG** saves a standalone vector drawing at the displayed width in the current theme.
+- [3D mockup](https://kryssna.github.io/ensemble-ui/layouts?view=mockup#edition) puts the working preview in a desktop, tablet or phone. Drag the rotation slider or use the arrow keys. Choose **Reset** to restore the initial angle.
 
 ## Agent integration
 

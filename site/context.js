@@ -18,7 +18,7 @@ function referenceText(group, forAgent) {
       byId('pattern-files'), 'Licenses: ' + base + 'patterns/LICENSES.txt')
   } else {
     const link = document.querySelector('[data-layout][aria-current]')
-    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + link.hash,
+    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + (link.dataset.query || '') + link.hash,
       byId('description'), byId('layout-source'))
   }
   if (kind !== 'pattern') parts.splice(1, 0, 'Install with npm install github:KryssNa/ensemble-ui.')

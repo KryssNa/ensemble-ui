@@ -247,6 +247,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --ens-groove: rgb(0 0 0 / .22);
   --ens-switch: 46px;
   --ens-thumb: 22px;
+  --ens-phi: 1.618034;
+  --ens-golden-track: 1.618034fr;
   --ens-page: 1280px;
   --ens-reading: 650px;
   --ens-work: 850px;
@@ -851,6 +853,7 @@ body.ens {
   .ens .ens-choices a { padding-inline:0 }
   .ens .ens-config .ens-bar { flex-wrap:wrap }
 }
+
 </style></head>
 <body class="ens" data-theme="dark">
 <script>try{if(localStorage.getItem('ensemble-theme')==='light')document.body.dataset.theme='light'}catch{}</script>
@@ -888,7 +891,7 @@ body.ens {
   </div>
   <div hidden id="library-guide"># Ensemble UI v0.2.0
 
-&gt; 19 controls, 4 layouts and 75 interactive patterns for React and HTML.
+&gt; 19 controls, 6 layouts and 75 interactive patterns for React and HTML.
 
 Install with npm install github:KryssNa/ensemble-ui. Import 'ensemble-ui/style.css' once.
 React 18 or 19: import { Theme, Button } from 'ensemble-ui/react'. Wrap controls in &lt;Theme theme="dark"&gt; or &lt;Theme theme="light"&gt;. Interactive Next.js components need a 'use client' boundary.
@@ -897,7 +900,8 @@ HTML: wrap controls in &lt;div class="ens" data-theme="dark"&gt;. Import { mount
 ## Library
 
 - [Controls](https://kryssna.github.io/ensemble-ui/catalog): Popover, Dropdown, Tooltip, Toast, TrackCard, CopyButton, Tabs, Switch, LikeButton, Button, Field, FAQ, Dialog, UndoRow, Notice, EmptyState, Status, Progress, Skeleton.
-- [Layouts](https://kryssna.github.io/ensemble-ui/layouts): Analytics, Projects, Inbox, Customers.
+- [Layouts](https://kryssna.github.io/ensemble-ui/layouts): Edition, Journal, Analytics, Projects, Inbox, Customers.
+- [Golden ratio](https://kryssna.github.io/ensemble-ui/layouts?guides=1#edition): compare asymmetric and equal columns. [Wireframes](https://kryssna.github.io/ensemble-ui/layouts?view=wireframe#journal) export as SVG. [3D mockups](https://kryssna.github.io/ensemble-ui/layouts?view=mockup#edition) show live screens.
 - [Patterns](https://kryssna.github.io/ensemble-ui/patterns): load only the selected source and its listed dependencies.
 - [Theme](https://kryssna.github.io/ensemble-ui/catalog#tokens): Use the --ens-* CSS variables on the .ens wrapper. Override only the tokens you need. Keep focus visible and respect reduced motion.
 - [Catalog index](https://kryssna.github.io/ensemble-ui/agents-index.json): IDs, examples, source paths relative to https://kryssna.github.io/ensemble-ui/ and SHA-256 digests.
@@ -915,7 +919,7 @@ HTML: wrap controls in &lt;div class="ens" data-theme="dark"&gt;. Import { mount
 
 # Ensemble UI v0.2.0
 
-&gt; 19 controls, 4 layouts and 75 interactive patterns for React and HTML.
+&gt; 19 controls, 6 layouts and 75 interactive patterns for React and HTML.
 
 Install with npm install github:KryssNa/ensemble-ui. Import 'ensemble-ui/style.css' once.
 React 18 or 19: import { Theme, Button } from 'ensemble-ui/react'. Wrap controls in &lt;Theme theme="dark"&gt; or &lt;Theme theme="light"&gt;. Interactive Next.js components need a 'use client' boundary.
@@ -924,7 +928,8 @@ HTML: wrap controls in &lt;div class="ens" data-theme="dark"&gt;. Import { mount
 ## Library
 
 - [Controls](https://kryssna.github.io/ensemble-ui/catalog): Popover, Dropdown, Tooltip, Toast, TrackCard, CopyButton, Tabs, Switch, LikeButton, Button, Field, FAQ, Dialog, UndoRow, Notice, EmptyState, Status, Progress, Skeleton.
-- [Layouts](https://kryssna.github.io/ensemble-ui/layouts): Analytics, Projects, Inbox, Customers.
+- [Layouts](https://kryssna.github.io/ensemble-ui/layouts): Edition, Journal, Analytics, Projects, Inbox, Customers.
+- [Golden ratio](https://kryssna.github.io/ensemble-ui/layouts?guides=1#edition): compare asymmetric and equal columns. [Wireframes](https://kryssna.github.io/ensemble-ui/layouts?view=wireframe#journal) export as SVG. [3D mockups](https://kryssna.github.io/ensemble-ui/layouts?view=mockup#edition) show live screens.
 - [Patterns](https://kryssna.github.io/ensemble-ui/patterns): load only the selected source and its listed dependencies.
 - [Theme](https://kryssna.github.io/ensemble-ui/catalog#tokens): Use the --ens-* CSS variables on the .ens wrapper. Override only the tokens you need. Keep focus visible and respect reduced motion.
 - [Catalog index](https://kryssna.github.io/ensemble-ui/agents-index.json): IDs, examples, source paths relative to https://kryssna.github.io/ensemble-ui/ and SHA-256 digests.
@@ -1573,7 +1578,7 @@ if (location.protocol === 'file:') {
   for (const element of document.querySelectorAll('a[href^="./"],form[action^="./"]')) {
     const attr = element.tagName === 'A' ? 'href' : 'action'
     const value = element.getAttribute(attr)
-    if (/^\.\/(?:catalog|patterns|layouts|agents)?(?:[?#]|$)/.test(value)) {
+    if (/^\.\/(?:catalog|patterns|layouts|agents|studio)?(?:[?#]|$)/.test(value)) {
       element.setAttribute(attr, pageLink(value))
     }
   }
@@ -1622,7 +1627,7 @@ function referenceText(group, forAgent) {
       byId('pattern-files'), 'Licenses: ' + base + 'patterns/LICENSES.txt')
   } else {
     const link = document.querySelector('[data-layout][aria-current]')
-    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + link.hash,
+    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + (link.dataset.query || '') + link.hash,
       byId('description'), byId('layout-source'))
   }
   if (kind !== 'pattern') parts.splice(1, 0, 'Install with npm install github:KryssNa/ensemble-ui.')

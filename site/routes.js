@@ -8,7 +8,7 @@ if (location.protocol === 'file:') {
   for (const element of document.querySelectorAll('a[href^="./"],form[action^="./"]')) {
     const attr = element.tagName === 'A' ? 'href' : 'action'
     const value = element.getAttribute(attr)
-    if (/^\.\/(?:catalog|patterns|layouts|agents)?(?:[?#]|$)/.test(value)) {
+    if (/^\.\/(?:catalog|patterns|layouts|agents|studio)?(?:[?#]|$)/.test(value)) {
       element.setAttribute(attr, pageLink(value))
     }
   }

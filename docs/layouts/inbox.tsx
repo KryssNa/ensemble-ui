@@ -85,7 +85,7 @@ export default function Inbox({ theme }: { theme?: 'dark' | 'light' }) {
 
   return <Theme theme={theme} className="ens-inbox">
     <style dangerouslySetInnerHTML={{ __html: css }} />
-    <div className="ens-mail-grid" data-open={open}>
+    <div className="ens-mail-grid" data-golden="narrow" data-open={open}>
       <section aria-label="Conversations">
         <header>
           <h2 ref={list} tabIndex={-1}>Inbox <span>{unread} unread</span></h2>
@@ -171,7 +171,7 @@ export default function Inbox({ theme }: { theme?: 'dark' | 'light' }) {
 // Static CSS only. React 18 escapes selectors in style text during server rendering.
 const css = `
 .ens-inbox { background:var(--ens-bg); overflow-wrap:anywhere; container-type:inline-size }
-.ens-inbox .ens-mail-grid { display:grid; grid-template-columns:minmax(320px,34%) minmax(0,1fr); height:max(560px,100dvh) }
+.ens-inbox .ens-mail-grid { display:grid; grid-template-columns:minmax(290px,1fr) minmax(0,var(--ens-golden-track,1.618034fr)); height:max(560px,100dvh) }
 .ens-inbox :is(section,article) { display:flex; flex-direction:column; min-width:0; min-height:0 }
 .ens-inbox section { background:var(--ens-surface); border-right:var(--ens-stroke) solid var(--ens-line) }
 .ens-inbox header { padding:var(--ens-pad); border-bottom:var(--ens-stroke) solid var(--ens-line) }
@@ -204,7 +204,7 @@ const css = `
 .ens-inbox form { margin:var(--ens-pad); padding:var(--ens-gap); background:var(--ens-panel); border-radius:var(--ens-card); box-shadow:var(--ens-inset) }
 .ens-inbox form textarea { resize:none; background:transparent; border:none }
 .ens-inbox form .ens-row { justify-content:space-between; padding-left:var(--ens-gap) }
-@container (max-width:720px) {
+@container (max-width:760px) {
   .ens-inbox .ens-mail-grid { grid-template-columns:minmax(0,1fr) }
   .ens-inbox .ens-mail-grid[data-open=false] article,.ens-inbox .ens-mail-grid[data-open=true] section { display:none }
   .ens-inbox .ens-btn.ens-mail-back { display:inline-flex; padding-inline:var(--ens-gap) }

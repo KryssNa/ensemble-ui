@@ -24,7 +24,7 @@ Keep examples in docs/patterns/source. Add the file, label and category to site/
 
 ## Layouts and reference data
 
-Add each layout to `site/layouts.json` and provide its TSX source in `docs/layouts`. Export a client component with an optional light or dark theme. Use local state and synthetic records. Keep the preview independent of external services. Rebuild the site and run the catalog check to update source digests and examples. The site bundles the layout previews separately. The package includes the read-only CLI, the reference index and two text guides. Keep the CLI out of browser imports.
+Add each layout to `site/layouts.json` and provide its TSX source in `docs/layouts`. Export a client component with an optional light or dark theme. Use local state and synthetic records. Keep the preview independent of external services. Add a schematic to `site/wireframe.js`. For a golden grid, set `split` to `wide` or `narrow` for the first column, set `stack` to the last single-column width and mark the grid with `data-golden`. Check the equal-width comparison and all three device sizes. Rebuild the site and run the catalog check to update source digests and examples. The site bundles the layout previews separately. The package includes the read-only CLI, the reference index and two text guides. Keep the CLI out of browser imports.
 
 ## Browser tests
 

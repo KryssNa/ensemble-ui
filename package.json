@@ -52,7 +52,7 @@
   "scripts": {
     "build": "node scripts/catalog.mjs && node site/build-index.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/overlays.mjs && node tests/home.mjs && node tests/patterns.mjs && node tests/layouts.mjs && node tests/routes.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/overlays.mjs && node tests/home.mjs && node tests/patterns.mjs && node tests/layouts.mjs && node tests/composition.mjs && node tests/studio.mjs && node tests/routes.mjs",
     "check": "npm run build && npm test",
     "build:site": "npm --prefix site run build"
   },

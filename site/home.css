@@ -6,7 +6,7 @@
   outline:var(--ens-ring) solid var(--ens-focus); outline-offset:var(--ens-ring)
 }
 .ens .ens-hero {
-  display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:var(--ens-pad);
+  display:grid; grid-template-columns:minmax(0,var(--ens-golden-track)) minmax(0,1fr); align-items:center; gap:var(--ens-pad);
   padding-block:var(--ens-section);
 }
 .ens .ens-intro { min-width:0; padding-block:var(--ens-pad) }
@@ -15,6 +15,25 @@
 .ens .ens-intro p {
   margin-block:var(--ens-pad) var(--ens-section); max-width:35ch;
   font:400 var(--ens-heading)/1.35 var(--ens-font); color:var(--ens-muted); letter-spacing:-.015em;
+}
+.ens .ens-studies {
+  display:flex; flex-wrap:wrap; align-items:center; gap:0 var(--ens-pad); margin-top:var(--ens-gap)
+}
+.ens .ens-studies a {
+  display:inline-flex; align-items:center; min-height:var(--ens-hit); color:var(--ens-muted);
+  font:500 var(--ens-small)/1.45 var(--ens-font); text-decoration:none;
+  transition:color var(--ens-quick) var(--ens-ease),opacity var(--ens-press) var(--ens-ease)
+}
+.ens .ens-studies a svg { width:var(--ens-icon); height:var(--ens-icon); margin-left:var(--ens-tight); fill:none; stroke:currentColor; stroke-width:1.5 }
+.ens .ens-studies a:hover { color:var(--ens-accent) }
+.ens .ens-studies a:active { opacity:var(--ens-active) }
+@media(max-width:760px) {
+  .ens .ens-studies { justify-content:center; column-gap:var(--ens-gap) }
+}
+@media(max-width:480px) {
+  .ens .ens-studies { display:grid; grid-template-columns:repeat(2,1fr) }
+  .ens .ens-studies a { justify-content:center }
+  .ens .ens-studies a:last-child:nth-child(odd) { grid-column:1/-1 }
 }
 .ens .ens-sculpture {
   --art-mid:var(--ens-ok);

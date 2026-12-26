@@ -101,8 +101,8 @@ export default function Analytics({ theme = 'dark' }: { theme?: 'dark' | 'light'
         <strong>{format(total)}</strong>
         <span className="ens-an-delta" data-decline={change < 0}>{change >= 0 ? '+' : ''}{change.toFixed(1)}%</span>
       </>,
-      content: <>
-        <Trend key={range} values={values} metric={metric} />
+      content: <div className="ens-an-split" data-golden="wide">
+        <div><Trend key={range} values={values} metric={metric} /></div>
         <section className="ens-an-ranking">
           <div><h2>Top content</h2><span>{metric}</span></div>
           {ranking.map(({ title, value }, i) =>
@@ -113,7 +113,7 @@ export default function Analytics({ theme = 'dark' }: { theme?: 'dark' | 'light'
             </div>
           )}
         </section>
-      </>,
+      </div>,
     }
   })
   return (
@@ -169,6 +169,13 @@ const css = `
 .ens-analytics .ens-an-ranking strong { min-width:7ch; text-align:right }
 .ens-analytics .ens-an-bar,.ens-analytics .ens-an-bar i { display:block; height:var(--ens-tight); width:30%; background:var(--ens-raised); border-radius:var(--ens-round) }
 .ens-analytics .ens-an-bar i { background:var(--ens-ok) }
+@media (min-width:961px) {
+  .ens-analytics .ens-an-split { display:grid; grid-template-columns:minmax(0,var(--ens-golden-track,1.618034fr)) minmax(0,1fr); gap:var(--ens-section) }
+  .ens-analytics .ens-an-ranking { margin-top:0 }
+  .ens-analytics .ens-an-ranking>div { gap:var(--ens-gap); min-height:var(--ens-hit) }
+  .ens-analytics .ens-an-bar { width:15% }
+  .ens-analytics .ens-an-ranking>div:first-child { padding-top:0 }
+}
 @media (max-width:700px) {
   .ens-analytics .ens-an-main { padding:var(--ens-pad) var(--ens-gap) }
   .ens-analytics .ens-tabs { grid-template-columns:repeat(2,1fr) }

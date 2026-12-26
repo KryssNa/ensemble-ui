@@ -1,6 +1,8 @@
 [
-  { "id": "analytics", "name": "Analytics", "description": "Compare date ranges and inspect daily views, likes, shares and follows." },
+  { "id": "edition", "name": "Edition", "description": "Slide a record out of its sleeve, choose a pressing and update your bag.", "split": "wide", "stack": 760 },
+  { "id": "journal", "name": "Journal", "description": "Choose an illustrated feature and open the full story.", "split": "narrow", "stack": 760 },
+  { "id": "analytics", "name": "Analytics", "description": "Compare date ranges and inspect daily views, likes, shares and follows.", "split": "wide", "stack": 960 },
   { "id": "projects", "name": "Projects", "description": "Search the board, add tasks and move work between columns." },
-  { "id": "inbox", "name": "Inbox", "description": "Filter unread conversations, reply to a message or archive a thread." },
+  { "id": "inbox", "name": "Inbox", "description": "Filter unread conversations, reply to a message or archive a thread.", "split": "narrow", "stack": 760 },
   { "id": "customers", "name": "Customers", "description": "Sort accounts, filter by plan and update selected customers together." }
 ]

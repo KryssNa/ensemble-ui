@@ -150,6 +150,8 @@
   --ens-groove: rgb(0 0 0 / .22);
   --ens-switch: 46px;
   --ens-thumb: 22px;
+  --ens-phi: 1.618034;
+  --ens-golden-track: 1.618034fr;
   --ens-page: 1280px;
   --ens-reading: 650px;
   --ens-work: 850px;
@@ -1765,7 +1767,7 @@ if (location.protocol === 'file:') {
   for (const element of document.querySelectorAll('a[href^="./"],form[action^="./"]')) {
     const attr = element.tagName === 'A' ? 'href' : 'action'
     const value = element.getAttribute(attr)
-    if (/^\.\/(?:catalog|patterns|layouts|agents)?(?:[?#]|$)/.test(value)) {
+    if (/^\.\/(?:catalog|patterns|layouts|agents|studio)?(?:[?#]|$)/.test(value)) {
       element.setAttribute(attr, pageLink(value))
     }
   }
@@ -1814,7 +1816,7 @@ function referenceText(group, forAgent) {
       byId('pattern-files'), 'Licenses: ' + base + 'patterns/LICENSES.txt')
   } else {
     const link = document.querySelector('[data-layout][aria-current]')
-    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + link.hash,
+    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + (link.dataset.query || '') + link.hash,
       byId('description'), byId('layout-source'))
   }
   if (kind !== 'pattern') parts.splice(1, 0, 'Install with npm install github:KryssNa/ensemble-ui.')

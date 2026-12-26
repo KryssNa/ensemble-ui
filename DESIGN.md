@@ -24,6 +24,12 @@ The variables in [style.css](src/style.css) define the theme. Set `data-theme="l
 | Reduced motion | Change position immediately. If feedback needs animation, fade opacity over the original duration. |
 | Copy | Put a brief green check and Copied on the invoked control after confirmed success. Keep its width fixed across states. Offer a manual path on failure. |
 
+## Proportion
+
+Use the [golden ratio as a composition guide](https://www.nngroup.com/articles/golden-ratio-ui-design/) when the two columns have different jobs. Edition pairs a large product image with purchase options. Journal reverses the order for a story and illustration. Analytics gives the chart more room than the ranking. Inbox reserves most of the width for reading. Equal columns give each Projects stage the same weight. Customer data needs columns sized to the fields.
+
+Pair `minmax(0,var(--ens-golden-track))` with `minmax(0,1fr)` to split the available width after gaps into 61.8% and 38.2%. Respect minimum readable widths. Stack the content or switch to a single pane when it no longer fits. Compare both arrangements in [Layouts](https://kryssna.github.io/ensemble-ui/layouts?guides=1#edition).
+
 ## Token map
 
 Native scrollbars use a transparent track and a 6 px rounded thumb. The thumb uses the theme edge color and gains contrast on hover. Firefox uses its thin scrollbar setting. Forced colors keep the browser defaults. The document scrollbar opts in when the body has the `.ens` class.
@@ -32,6 +38,7 @@ The catalog reads these values from the stylesheet. Keep role names stable and o
 
 | Purpose | Variables |
 | --- | --- |
+| Proportion | `--ens-phi` (1.618034), `--ens-golden-track` (1.618034fr) |
 | Surfaces and content | `--ens-bg`, `--ens-panel`, `--ens-raised`, `--ens-fg`, `--ens-muted` |
 | Feedback and focus | `--ens-ok`, `--ens-bad`, `--ens-focus`, `--ens-ring` |
 | Dividers, input edges and elevation | `--ens-line`, `--ens-edge`, `--ens-stroke`, `--ens-shadow`, `--ens-scrim` |

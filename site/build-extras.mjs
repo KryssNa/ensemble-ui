@@ -22,7 +22,8 @@ ${style}
 ${read('site/rail.css')}
 ${read('scripts/catalog.css')}
 ${read('site/context.css')}
-${read('site/extras.css')}</style></head>
+${read('site/extras.css')}
+${id === 'layouts' ? read('site/studio.css') : ''}</style></head>
 <body class="ens" data-theme="dark">
 <script>try{if(localStorage.getItem('ensemble-theme')==='light')document.body.dataset.theme='light'}catch{}</script>
 ${rail(id, version)}
@@ -42,28 +43,54 @@ ${script}</script></body></html>`
 
 const layouts = JSON.parse(read('site/layouts.json'))
 const device = (size, label, path) => `<button class="utility" data-width="${size}" aria-label="${label}" title="${label}" aria-pressed="${size === 'auto'}"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="${path}"/></svg></button>`
-page('layouts', 'Layouts', 'Try four responsive React layouts, change the preview size and copy their TypeScript source.', `
+page('layouts', 'Layouts', 'Try six responsive React layouts, compare grids, export SVG wireframes and rotate live 3D mockups.', `
   <div class="head">
     <div class="total"><h1>Layouts</h1><span id="results">${layouts.length}</span></div>
     ${contextControls('layout')}
   </div>
   <div class="ens-bar">
     <nav class="ens-choices" aria-label="Select layout">
-      ${layouts.map(l => `<a href="#${l.id}" data-layout="${l.id}" data-description="${l.description}">${l.name}</a>`).join('')}
+      ${layouts.map(l => `<a href="#${l.id}" data-layout="${l.id}" data-description="${l.description}" data-split="${l.split || ''}" data-stack="${l.stack || 0}">${l.name}</a>`).join('')}
     </nav>
-    <a id="standalone" target="_blank" rel="noopener" aria-label="Open preview in a new tab">Open preview<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+    <div class="view-mode ens-modes" role="group" aria-label="View">
+      ${['Preview','Wireframe','3D mockup','Code'].map((name, i) => {
+        const mode = ['preview','wireframe','mockup','code'][i]
+        return `<button class="utility" aria-pressed="${i === 0}" data-mode="${mode}" id="view-${mode}">${name}</button>`
+      }).join('')}
+    </div>
+  </div>
+  <div class="ens-tools" id="layout-tools">
     <div class="view-mode ens-devices" role="group" aria-label="Preview width">
       ${device('auto', 'Full width', 'M2 4h20v13H2zM8 21h8m-4-4v4')}
       ${device('768', 'Tablet', 'M4 2h16v20H4zM11 18h2')}
       ${device('390', 'Phone', 'M6 2h12v20H6zM11 18h2')}
     </div>
-    <div class="view-mode" role="group" aria-label="View">
-      <button class="utility" aria-pressed="true" id="view-preview">Preview</button>
-      <button class="utility" aria-pressed="false" id="view-code">Code</button>
+    <button class="utility" id="golden" aria-pressed="false" aria-controls="ratios"><span aria-hidden="true">φ</span>Golden ratio</button>
+    <div id="rotation" hidden>
+      <label for="turn">Rotate</label>
+      <input id="turn" type="range" min="-40" max="40" step="1" value="-20">
+      <output for="turn" id="angle"></output>
+      <button class="utility" id="reset-turn">Reset</button>
     </div>
+    <a id="wire-download" hidden download>Download SVG</a>
+    <a id="standalone" target="_blank" rel="noopener" aria-label="Open preview in a new tab">Open preview<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </div>
+  <div id="ratios" hidden>
+    <strong id="proportions"></strong>
+    <span id="explanation"></span>
+    <button class="utility" id="compare">Compare 50/50</button>
   </div>
   <div class="ens-canvas">
-    <iframe id="frame" title="Layout preview" referrerpolicy="no-referrer"></iframe>
+    <div id="scene">
+      <div class="ens-rig">
+        <div class="ens-device">
+          <div class="ens-case" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <iframe id="frame" title="Layout preview" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="ens-stand" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div id="wire" tabindex="0" role="region" aria-label="Layout wireframe" hidden><img id="blueprint" alt=""></div>
     <section hidden id="layout-code" aria-label="React source">
       <div class="ens-bar"><strong id="filename"></strong>${copy('Copy code', 'layout-source')}<a class="ens-btn" id="download" download>Download</a></div>
       <div role="status" class="ens-hint"></div>
@@ -72,7 +99,7 @@ page('layouts', 'Layouts', 'Try four responsive React layouts, change the previe
   </div>
   <div class="ens-note"><p id="description" role="status"></p><span>Sample data resets when you switch layouts.</span></div>
   ${layouts.map(l => `<template id="source-${l.id}">${escape(read('docs/layouts/' + l.id + '.tsx'))}</template>`).join('\n')}
-`, read('site/layouts.js'))
+`, read('site/wireframe.js') + '\n' + read('site/layouts.js'))
 
 const config = JSON.stringify({ mcpServers: { 'ensemble-ui': {
   command: 'npx', args: ['--yes', '--package=github:KryssNa/ensemble-ui', '--', 'ensemble-ui-mcp'],

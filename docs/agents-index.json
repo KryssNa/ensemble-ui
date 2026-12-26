@@ -173,6 +173,32 @@
       "html": "<div class=\"ens-skeleton\" role=\"status\" aria-busy=\"true\" aria-label=\"Loading a track\"></div>"
     },
     {
+      "id": "layout/edition",
+      "kind": "layout",
+      "name": "Edition",
+      "description": "Slide a record out of its sleeve, choose a pressing and update your bag. React with local sample data.",
+      "url": "https://kryssna.github.io/ensemble-ui/layouts#edition",
+      "files": [
+        {
+          "path": "layouts/edition.tsx",
+          "sha256": "947a527cfa3fe3ab80e3609d84901a0379e383cbb92a4313cf80c05ee8882849"
+        }
+      ]
+    },
+    {
+      "id": "layout/journal",
+      "kind": "layout",
+      "name": "Journal",
+      "description": "Choose an illustrated feature and open the full story. React with local sample data.",
+      "url": "https://kryssna.github.io/ensemble-ui/layouts#journal",
+      "files": [
+        {
+          "path": "layouts/journal.tsx",
+          "sha256": "2116051c060f315b3d5c39cd03b18328d0d35e260e325eb79cb864e9eb6be80f"
+        }
+      ]
+    },
+    {
       "id": "layout/analytics",
       "kind": "layout",
       "name": "Analytics",
@@ -181,7 +207,7 @@
       "files": [
         {
           "path": "layouts/analytics.tsx",
-          "sha256": "13f58103e33b72b9c697a5fe941e2d425eaf7cbcb7c213185bb771c81c9c78ff"
+          "sha256": "ad344f96848f8a67c8e9e14c4861b57c54d87a61d29abacb215237db273c81e2"
         }
       ]
     },
@@ -207,7 +233,7 @@
       "files": [
         {
           "path": "layouts/inbox.tsx",
-          "sha256": "0f9858f3a43c6aeb06c9b25906a5077c3b4e6e153346028f44f3db8339ab3dbe"
+          "sha256": "3c0e123dc943649de191ba8d25f6cf7d4b407503d43df33696a92901808e5332"
         }
       ]
     },
@@ -1380,6 +1406,14 @@
       ]
     },
     {
+      "id": "guide/composition",
+      "kind": "guide",
+      "name": "Golden ratio, wireframes and 3D mockups",
+      "description": "Pair --ens-golden-track with 1fr for a 61.8% and 38.2% split after gaps. Stack columns when content needs the space. Edition and Analytics put the wide column first. Journal and Inbox reverse it. Export wireframes as SVG and try a live screen in the desktop, tablet or phone mockup.",
+      "url": "https://kryssna.github.io/ensemble-ui/layouts?guides=1#edition",
+      "code": ".composition { display: grid; grid-template-columns: minmax(0, var(--ens-golden-track, 1.618034fr)) minmax(0, 1fr); gap: var(--ens-pad); }\n@media (max-width: 760px) { .composition { grid-template-columns: 1fr; } }"
+    },
+    {
       "id": "guide/setup",
       "kind": "guide",
       "name": "Install and use Ensemble UI",
@@ -1391,7 +1425,7 @@
       "kind": "guide",
       "name": "Theme tokens",
       "description": "Use the --ens-* CSS variables on the .ens wrapper. Override only the tokens you need. Keep focus visible and respect reduced motion.",
-      "code": ".ens {\n  color-scheme: dark;\n  --ens-bg: #0a0c0d;\n  --ens-surface: #16191c;\n  --ens-panel: #1d2125;\n  --ens-raised: #262a2e;\n  --ens-fg: #f5f6f7;\n  --ens-muted: #bfc2c8;\n  --ens-line: rgb(255 255 255 / .1);\n  --ens-focus: #91caff;\n  --ens-ok: #5cde9c;\n  --ens-bad: #ff9797;\n  --ens-edge: #777e89;\n  --ens-scrim: rgb(0 0 0 / .3);\n  --ens-glass: rgb(29 33 37 / .6);\n  --ens-blur: 50px;\n  --ens-inset: inset 0 0 0 var(--ens-stroke) var(--ens-line);\n  --ens-shadow: 0 2px 40px 12px rgb(0 0 0 / .1);\n  --ens-stroke: 1px;\n  --ens-ring: 3px;\n  --ens-disabled: .6;\n  --ens-hover: .9;\n  --ens-active: .7;\n  --ens-tight: 5px;\n  --ens-section: 40px;\n  --ens-hero: 96px;\n  --ens-logo: 38px;\n  --ens-display: 56px;\n  --ens-title: 32px;\n  --ens-heading: 24px;\n  --ens-modal: 32px;\n  --ens-icon: 20px;\n  --ens-disc: 60px;\n  --ens-disc-low: #6b808e;\n  --ens-disc-high: #d7e6eb;\n  --ens-groove: rgb(0 0 0 / .22);\n  --ens-switch: 46px;\n  --ens-thumb: 22px;\n  --ens-page: 1280px;\n  --ens-reading: 650px;\n  --ens-work: 850px;\n  --ens-dialog: 430px;\n  --ens-glide: cubic-bezier(.32, .72, 0, 1);\n  --ens-font: Inter, ui-sans-serif, system-ui, sans-serif;\n  --ens-font-size: 16px;\n  --ens-small: 14px;\n  --ens-gap: 10px;\n  --ens-pad: 20px;\n  --ens-radius: 10px;\n  --ens-card: 20px;\n  --ens-round: 9999px;\n  --ens-hit: 44px;\n  --ens-height: 50px;\n  --ens-press: 100ms;\n  --ens-quick: 200ms;\n  --ens-move: 300ms;\n  --ens-stage: 500ms;\n  --ens-ease: cubic-bezier(.22, 1, .36, 1);\n  color: var(--ens-fg);\n  font: 400 var(--ens-font-size)/1.5 var(--ens-font);\n  letter-spacing: -.005em;\n}\n.ens[data-theme=\"light\"] {\n  color-scheme: light;\n  --ens-bg: #f7f7f5;\n  --ens-surface: #f1f2f4;\n  --ens-glass: rgb(255 255 255 / .8);\n  --ens-panel: #fff;\n  --ens-raised: #eaebee;\n  --ens-fg: #14171b;\n  --ens-muted: #505662;\n  --ens-line: rgb(0 0 0 / .15);\n  --ens-edge: #727782;\n  --ens-focus: #005aad;\n  --ens-ok: #067241;\n  --ens-bad: #b52d37;\n}",
+      "code": ".ens {\n  color-scheme: dark;\n  --ens-bg: #0a0c0d;\n  --ens-surface: #16191c;\n  --ens-panel: #1d2125;\n  --ens-raised: #262a2e;\n  --ens-fg: #f5f6f7;\n  --ens-muted: #bfc2c8;\n  --ens-line: rgb(255 255 255 / .1);\n  --ens-focus: #91caff;\n  --ens-ok: #5cde9c;\n  --ens-bad: #ff9797;\n  --ens-edge: #777e89;\n  --ens-scrim: rgb(0 0 0 / .3);\n  --ens-glass: rgb(29 33 37 / .6);\n  --ens-blur: 50px;\n  --ens-inset: inset 0 0 0 var(--ens-stroke) var(--ens-line);\n  --ens-shadow: 0 2px 40px 12px rgb(0 0 0 / .1);\n  --ens-stroke: 1px;\n  --ens-ring: 3px;\n  --ens-disabled: .6;\n  --ens-hover: .9;\n  --ens-active: .7;\n  --ens-tight: 5px;\n  --ens-section: 40px;\n  --ens-hero: 96px;\n  --ens-logo: 38px;\n  --ens-display: 56px;\n  --ens-title: 32px;\n  --ens-heading: 24px;\n  --ens-modal: 32px;\n  --ens-icon: 20px;\n  --ens-disc: 60px;\n  --ens-disc-low: #6b808e;\n  --ens-disc-high: #d7e6eb;\n  --ens-groove: rgb(0 0 0 / .22);\n  --ens-switch: 46px;\n  --ens-thumb: 22px;\n  --ens-phi: 1.618034;\n  --ens-golden-track: 1.618034fr;\n  --ens-page: 1280px;\n  --ens-reading: 650px;\n  --ens-work: 850px;\n  --ens-dialog: 430px;\n  --ens-glide: cubic-bezier(.32, .72, 0, 1);\n  --ens-font: Inter, ui-sans-serif, system-ui, sans-serif;\n  --ens-font-size: 16px;\n  --ens-small: 14px;\n  --ens-gap: 10px;\n  --ens-pad: 20px;\n  --ens-radius: 10px;\n  --ens-card: 20px;\n  --ens-round: 9999px;\n  --ens-hit: 44px;\n  --ens-height: 50px;\n  --ens-press: 100ms;\n  --ens-quick: 200ms;\n  --ens-move: 300ms;\n  --ens-stage: 500ms;\n  --ens-ease: cubic-bezier(.22, 1, .36, 1);\n  color: var(--ens-fg);\n  font: 400 var(--ens-font-size)/1.5 var(--ens-font);\n  letter-spacing: -.005em;\n}\n.ens[data-theme=\"light\"] {\n  color-scheme: light;\n  --ens-bg: #f7f7f5;\n  --ens-surface: #f1f2f4;\n  --ens-glass: rgb(255 255 255 / .8);\n  --ens-panel: #fff;\n  --ens-raised: #eaebee;\n  --ens-fg: #14171b;\n  --ens-muted: #505662;\n  --ens-line: rgb(0 0 0 / .15);\n  --ens-edge: #727782;\n  --ens-focus: #005aad;\n  --ens-ok: #067241;\n  --ens-bad: #b52d37;\n}",
       "url": "https://kryssna.github.io/ensemble-ui/catalog#tokens"
     }
   ]

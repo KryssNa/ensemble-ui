@@ -138,7 +138,7 @@ console.log('Built', rows.length, 'standalone previews, largest entry', sizes.so
 // Share the same React runtime across the gallery and the responsive layout workbench.
 const layouts = join(site, '../docs/layouts')
 const { style } = pageAssets(read)
-for (const { id, name } of JSON.parse(read('site/layouts.json'))) {
+for (const { id, name, stack } of JSON.parse(read('site/layouts.json'))) {
   const result = await build({
     ...options,
     stdin: {
@@ -150,7 +150,10 @@ for (const { id, name } of JSON.parse(read('site/layouts.json'))) {
       }
       render(location.search === '?light' ? 'light' : 'dark')
       addEventListener('message', ({source, data}) => {
-        if (source === parent && ['light', 'dark'].includes(data?.theme)) render(data.theme)
+        if (source !== parent || !['light', 'dark'].includes(data?.theme)) return
+        document.body.toggleAttribute('data-guides', !!data.guides)
+        document.body.toggleAttribute('data-equal', !!data.equal)
+        if (document.body.dataset.theme !== data.theme) render(data.theme)
       })`,
       resolveDir: layouts,
       loader: 'tsx',
@@ -171,6 +174,18 @@ for (const { id, name } of JSON.parse(read('site/layouts.json'))) {
 <style>@font-face{font-family:Inter;src:url(../patterns/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 ${style}
 body.ens{margin:0;background:var(--ens-bg)}
+${stack ? `@media(min-width:${stack + 1}px) {
+  body[data-equal] #preview>.ens { --ens-golden-track:1fr }
+  body[data-guides] [data-golden] { position:relative }
+  body[data-guides] [data-golden]::before,body[data-guides] [data-golden]::after {
+    content:""; position:absolute; inset:0; grid-column:1/2; grid-row:1/2; z-index:2; pointer-events:none;
+    background:color-mix(in srgb,var(--ens-ok) 6%,transparent);
+    outline:var(--ens-stroke) dashed var(--ens-ok); outline-offset:calc(-1 * var(--ens-stroke))
+  }
+  body[data-guides] [data-golden]::after {
+    grid-column:2/3; background:color-mix(in srgb,var(--ens-focus) 6%,transparent); outline-color:var(--ens-focus)
+  }
+}` : ''}
 </style></head><body class="ens"><div id="preview"></div>
 <script src="../patterns/assets/runtime.js"></script><script>${read('site/routes.js')}
 ${code}</script></body></html>`

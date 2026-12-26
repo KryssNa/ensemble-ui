@@ -39,6 +39,8 @@
   --ens-groove: rgb(0 0 0 / .22);
   --ens-switch: 46px;
   --ens-thumb: 22px;
+  --ens-phi: 1.618034;
+  --ens-golden-track: 1.618034fr;
   --ens-page: 1280px;
   --ens-reading: 650px;
   --ens-work: 850px;

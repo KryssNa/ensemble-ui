@@ -28,6 +28,10 @@ function Search() {
     ...examples,
     { name: 'Theme', group: 'Tokens' },
     ...layouts.map(({ id, name }) => ({ name, group: 'Layouts', href: './layouts#' + id })),
+    { name: 'Golden ratio', group: 'Layouts', href: './layouts?guides=1#edition' },
+    { name: 'Wireframes', group: 'Layouts', href: './layouts?view=wireframe#journal' },
+    { name: '3D mockups', group: 'Layouts', href: './layouts?view=mockup#edition' },
+    { name: 'Architecture studio · Preview and inquiry', group: 'Services', href: './studio' },
     { name: 'Agents', group: 'MCP · LLMs', href: './agents' },
     ...patterns.map(([file, name, group]) => ({ name, group: 'Patterns · ' + group, file })),
   ]
@@ -61,7 +65,7 @@ function Search() {
                   ? './patterns#' + file.split('.')[0]
                   : './catalog#' + (name === 'Theme' ? 'tokens' : name)
               )}
-              id={'option-' + (file || href?.split('#').pop() || name)}
+              id={'option-' + (file || (href && name.replaceAll(' ', '-')) || name)}
               role="option"
               tabIndex={-1}
               aria-selected="false"
@@ -156,6 +160,12 @@ function Home() {
             {examples.length} components, {layouts.length} layouts and {patterns.length} interactive patterns for React and HTML.
           </p>
           <Search />
+          <nav className="ens-studies" aria-label="Layout tools">
+            <a href="./layouts?guides=1#edition">Golden ratio</a>
+            <a href="./layouts?view=wireframe#journal">Wireframes</a>
+            <a href="./layouts?view=mockup#edition">3D mockups</a>
+            <a href="./studio">Architecture studio <Icon name="arrow" /></a>
+          </nav>
         </div>
         <Sculpture />
       </section>

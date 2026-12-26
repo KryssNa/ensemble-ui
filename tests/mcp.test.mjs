@@ -74,6 +74,13 @@ test('catalog search, React, HTML, guides and invalid tool inputs', () => {
   for (const id of [5, 6, 7, 8]) assert.equal(reply(id).result.isError, true)
 })
 
+test('composition guide and both illustrated layouts have usable source', () => {
+  const reply = run([get(1, 'guide/composition'), get(2, 'layout/edition'), get(3, 'layout/journal')])
+  assert.match(text(reply(1)), /var\(--ens-golden-track/)
+  assert.match(text(reply(2)), /data-golden="wide"/)
+  assert.match(text(reply(3)), /data-golden="narrow"/)
+})
+
 test('complete local sources and verified remote fallback, with no arbitrary paths or redirects', t => {
   const scratch = '.qa/agents/server'
   mkdirSync(scratch, { recursive: true })

@@ -153,6 +153,8 @@
   --ens-groove: rgb(0 0 0 / .22);
   --ens-switch: 46px;
   --ens-thumb: 22px;
+  --ens-phi: 1.618034;
+  --ens-golden-track: 1.618034fr;
   --ens-page: 1280px;
   --ens-reading: 650px;
   --ens-work: 850px;
@@ -1714,6 +1716,8 @@ export default function EmptyStateExample() {
   --ens-groove: rgb(0 0 0 / .22);
   --ens-switch: 46px;
   --ens-thumb: 22px;
+  --ens-phi: 1.618034;
+  --ens-golden-track: 1.618034fr;
   --ens-page: 1280px;
   --ens-reading: 650px;
   --ens-work: 850px;
@@ -2810,6 +2814,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div><code id="var--ens-thumb">var(--ens-thumb)</code><div class="values"><span>22px</span></div></div>
     <div class="tools"><button aria-label="Copy --ens-thumb" type="button" class="ens-btn ens-copy" data-ens="copy" data-source="var--ens-thumb" aria-live="polite"><span>Copy</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
   </div>
+<div class="token" data-key="--ens-phi">
+    <div><code id="var--ens-phi">var(--ens-phi)</code><div class="values"><span>1.618034</span></div></div>
+    <div class="tools"><button aria-label="Copy --ens-phi" type="button" class="ens-btn ens-copy" data-ens="copy" data-source="var--ens-phi" aria-live="polite"><span>Copy</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  </div>
+<div class="token" data-key="--ens-golden-track">
+    <div><code id="var--ens-golden-track">var(--ens-golden-track)</code><div class="values"><span>1.618034fr</span></div></div>
+    <div class="tools"><button aria-label="Copy --ens-golden-track" type="button" class="ens-btn ens-copy" data-ens="copy" data-source="var--ens-golden-track" aria-live="polite"><span>Copy</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
+  </div>
 <div class="token" data-key="--ens-page">
     <div><code id="var--ens-page">var(--ens-page)</code><div class="values"><span>1280px</span></div></div>
     <div class="tools"><button aria-label="Copy --ens-page" type="button" class="ens-btn ens-copy" data-ens="copy" data-source="var--ens-page" aria-live="polite"><span>Copy</span><span>Copied</span><span>Copy failed</span></button><span class="hint" role="status"></span></div>
@@ -3489,7 +3501,7 @@ if (location.protocol === 'file:') {
   for (const element of document.querySelectorAll('a[href^="./"],form[action^="./"]')) {
     const attr = element.tagName === 'A' ? 'href' : 'action'
     const value = element.getAttribute(attr)
-    if (/^\.\/(?:catalog|patterns|layouts|agents)?(?:[?#]|$)/.test(value)) {
+    if (/^\.\/(?:catalog|patterns|layouts|agents|studio)?(?:[?#]|$)/.test(value)) {
       element.setAttribute(attr, pageLink(value))
     }
   }
@@ -3707,7 +3719,7 @@ function referenceText(group, forAgent) {
       byId('pattern-files'), 'Licenses: ' + base + 'patterns/LICENSES.txt')
   } else {
     const link = document.querySelector('[data-layout][aria-current]')
-    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + link.hash,
+    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + (link.dataset.query || '') + link.hash,
       byId('description'), byId('layout-source'))
   }
   if (kind !== 'pattern') parts.splice(1, 0, 'Install with npm install github:KryssNa/ensemble-ui.')

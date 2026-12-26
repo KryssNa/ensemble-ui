@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2210%22%20fill%3D%22%230a0c0d%22%2F%3E%3Cpath%20d%3D%22M8%2026l4-12m4%2018%208-24m4%2018%204-12%22%20stroke%3D%22%235cde9c%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try four responsive React layouts, change the preview size and copy their TypeScript source.">
+<meta name="description" content="Try six responsive React layouts, compare grids, export SVG wireframes and rotate live 3D mockups.">
 <title>Ensemble UI · Layouts</title>
 <!-- Inter
 
@@ -247,6 +247,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --ens-groove: rgb(0 0 0 / .22);
   --ens-switch: 46px;
   --ens-thumb: 22px;
+  --ens-phi: 1.618034;
+  --ens-golden-track: 1.618034fr;
   --ens-page: 1280px;
   --ens-reading: 650px;
   --ens-work: 850px;
@@ -851,6 +853,124 @@ body.ens {
   .ens .ens-choices a { padding-inline:0 }
   .ens .ens-config .ens-bar { flex-wrap:wrap }
 }
+
+.ens .ens-layouts [hidden] { display:none !important }
+.ens .ens-layouts .ens-bar { margin-bottom:var(--ens-gap) }
+.ens .ens-layouts .ens-choices a { padding-inline:var(--ens-gap) }
+.ens .ens-tools,.ens :is(#rotation,#ratios):not([hidden]) {
+  display:flex; align-items:center; gap:var(--ens-gap); flex-wrap:wrap;
+  color:var(--ens-muted); font:500 var(--ens-small)/1.45 var(--ens-font)
+}
+.ens .ens-tools {
+  border-top:var(--ens-stroke) solid var(--ens-line); padding:var(--ens-gap) 0;
+}
+.ens .ens-tools a { margin-left:auto }
+.ens .ens-layouts #wire-download { color:var(--ens-accent); padding-inline:var(--ens-gap) }
+.ens #golden span { font:var(--ens-heading)/1 Georgia,serif }
+.ens #golden[aria-pressed=true] { color:var(--ens-accent); background:var(--ens-tint) }
+.ens #ratios { padding:0 var(--ens-gap) var(--ens-gap) }
+.ens #ratios strong { color:var(--ens-fg); font-variant-numeric:tabular-nums }
+.ens #compare { margin-left:auto; color:var(--ens-accent); box-shadow:var(--ens-inset) }
+.ens #turn { width:clamp(100px,12vw,200px); min-height:var(--ens-hit); margin:0; cursor:pointer; accent-color:var(--ens-accent) }
+.ens #angle { min-width:4ch; font-variant-numeric:tabular-nums; color:var(--ens-fg) }
+.ens #turn:focus-visible { outline:var(--ens-ring) solid var(--ens-focus) }
+.ens #wire { overflow:auto; height:100% }
+.ens #wire:focus-visible { outline:var(--ens-ring) solid var(--ens-focus); outline-offset:calc(-1 * var(--ens-ring)) }
+.ens #blueprint { margin:auto; display:block; max-width:100% }
+.ens #scene,.ens .ens-rig,.ens .ens-device { height:100% }
+.ens .ens-rig { width:var(--ens-screen-w); margin:auto }
+.ens .ens-case,.ens .ens-stand { display:none }
+
+/* Each physical layer lives in the same perspective scene as the interactive screen. */
+.ens #scene[data-view=mockup] {
+  --ens-metal:linear-gradient(125deg,var(--ens-disc-low),var(--ens-disc-high) 22%,var(--ens-disc-low) 58%,var(--ens-disc-high) 85%,var(--ens-disc-low));
+  --ens-bezel:color-mix(in srgb,var(--ens-disc-low) 15%,black);
+  --ens-bevel:var(--ens-pad);
+  --ens-curve:var(--ens-modal);
+  --ens-base:0px;
+  position:relative; isolation:isolate; perspective:1800px;
+  background:
+    radial-gradient(ellipse at 32% 24%,color-mix(in srgb,var(--ens-ok) 19%,transparent),transparent 62%),
+    radial-gradient(ellipse at 80% 84%,color-mix(in srgb,var(--ens-focus) 15%,transparent),transparent 70%),
+    linear-gradient(140deg,var(--ens-raised),var(--ens-surface) 65%);
+}
+.ens #scene[data-device=auto] { --ens-base:148px; --ens-curve:var(--ens-card) }
+.ens #scene[data-device="390"] { --ens-bevel:14px; --ens-curve:60px }
+.ens #scene[data-view=mockup] .ens-rig {
+  position:absolute; top:50%; left:50%; margin:0;
+  width:calc(var(--ens-screen-w) + var(--ens-bevel) * 2);
+  height:calc(var(--ens-screen-h) + var(--ens-bevel) * 2 + var(--ens-base));
+  transform-style:preserve-3d;
+  transform:translate(-50%,-50%) scale3d(var(--ens-scale),var(--ens-scale),var(--ens-scale)) rotateX(6deg) rotateY(var(--ens-yaw))
+}
+.ens #scene[data-view=mockup] .ens-rig::before {
+  content:""; position:absolute; left:-10%; bottom:-4%; width:120%; height:10%;
+  background:radial-gradient(ellipse,var(--ens-scrim),transparent 68%); filter:blur(var(--ens-gap));
+  transform:translateZ(-70px) rotateX(50deg)
+}
+.ens #scene[data-view=mockup] .ens-device {
+  height:calc(var(--ens-screen-h) + var(--ens-bevel) * 2); position:relative;
+  transform-style:preserve-3d; padding:var(--ens-bevel); box-sizing:border-box;
+  border-radius:var(--ens-curve); background:var(--ens-bezel);
+  box-shadow:inset 0 0 0 2px var(--ens-disc-high),inset 0 0 0 5px var(--ens-disc-low)
+}
+.ens #scene[data-view=mockup] iframe {
+  border-radius:calc(var(--ens-curve) - var(--ens-bevel) + var(--ens-tight));
+  box-shadow:0 0 0 var(--ens-stroke) var(--ens-groove); transform:translateZ(1px); background:var(--ens-bg)
+}
+.ens #scene[data-view=mockup] .ens-case {
+  display:block; position:absolute; inset:0; border-radius:inherit; transform-style:preserve-3d; pointer-events:none
+}
+.ens .ens-case i {
+  position:absolute; inset:0; border-radius:inherit; background:var(--ens-metal);
+  box-shadow:inset 0 0 var(--ens-tight) var(--ens-groove)
+}
+.ens .ens-case i:nth-child(1) { transform:translateZ(-3px) }
+.ens .ens-case i:nth-child(2) { transform:translateZ(-6px) }
+.ens .ens-case i:nth-child(3) { transform:translateZ(-9px) }
+.ens .ens-case i:nth-child(4) { transform:translateZ(-12px) }
+.ens .ens-case i:nth-child(5) { transform:translateZ(-15px) }
+.ens .ens-case i:nth-child(6) { transform:translateZ(-18px); box-shadow:0 36px 80px var(--ens-scrim) }
+.ens .ens-case::before {
+  content:""; position:absolute; top:calc(var(--ens-bevel) / 2); left:50%;
+  width:6px; aspect-ratio:1; border-radius:50%; background:var(--ens-disc-low);
+  box-shadow:inset 0 0 0 2px var(--ens-groove); transform:translate(-50%,-50%) translateZ(2px)
+}
+.ens #scene[data-device="390"] .ens-case::after {
+  content:""; position:absolute; right:-4px; top:26%; width:5px; height:72px;
+  background:var(--ens-metal); border-radius:var(--ens-tight); transform:translateZ(-10px)
+}
+.ens #scene[data-view=mockup][data-device=auto] .ens-stand {
+  position:absolute; display:block; bottom:0; left:40%; width:20%; height:calc(var(--ens-base) + 80px);
+  transform-style:preserve-3d; transform:translateZ(-54px) rotateX(-12deg);
+  background:linear-gradient(to bottom,var(--ens-bezel) 32%,var(--ens-disc-low) 65%,var(--ens-disc-high));
+  box-shadow:inset 2px 0 var(--ens-disc-high),inset -3px 0 var(--ens-disc-low)
+}
+.ens .ens-stand::after {
+  content:""; position:absolute; bottom:-50px; left:-28%; width:156%; height:100px; border-radius:var(--ens-card);
+  background:var(--ens-metal); transform:rotateX(74deg);
+  box-shadow:0 8px var(--ens-disc-low),0 30px 42px var(--ens-scrim)
+}
+@media(max-width:1020px) {
+  .ens .ens-layouts .ens-choices { width:100%; justify-content:space-between; flex-wrap:wrap }
+  .ens .ens-layouts .ens-choices a { flex:auto }
+  .ens .ens-layouts .ens-modes { width:100%; justify-content:space-between }
+  .ens .ens-modes button { flex:auto; padding-inline:var(--ens-tight) }
+  .ens #rotation { order:4; width:100% }
+  .ens #turn { flex:1 }
+}
+@media(max-width:640px) {
+  .ens .ens-layouts .ens-choices { display:grid; grid-template-columns:repeat(3,1fr); gap:0 }
+  .ens .ens-layouts .ens-choices a { padding-inline:0 }
+  .ens .ens-layouts .ens-devices { display:flex; margin-right:auto }
+  .ens .ens-layouts .ens-tools { gap:0 }
+  .ens .ens-layouts #standalone,.ens .ens-layouts #wire-download { padding:0 }
+  .ens #ratios { padding-inline:0 }
+  .ens #compare { margin-left:0 }
+}
+@media(max-width:380px) {
+  .ens .ens-layouts .ens-modes button { padding-inline:0; letter-spacing:-.025em }
+}
 </style></head>
 <body class="ens" data-theme="dark">
 <script>try{if(localStorage.getItem('ensemble-theme')==='light')document.body.dataset.theme='light'}catch{}</script>
@@ -875,7 +995,7 @@ body.ens {
 <main class="library ens-layouts">
 
   <div class="head">
-    <div class="total"><h1>Layouts</h1><span id="results">4</span></div>
+    <div class="total"><h1>Layouts</h1><span id="results">6</span></div>
     <div class="ens-context" data-kind="layout">
     <div class="ens-pair" role="group" aria-label="Copy context">
       <button type="button" class="ens-btn ens-copy" data-ens="copy" title="Copy reference material" data-context="llm" aria-live="polite"><span>Copy for LLMs</span><span>Copied</span><span>Copy failed</span></button>
@@ -888,21 +1008,44 @@ body.ens {
   </div>
   <div class="ens-bar">
     <nav class="ens-choices" aria-label="Select layout">
-      <a href="#analytics" data-layout="analytics" data-description="Compare date ranges and inspect daily views, likes, shares and follows.">Analytics</a><a href="#projects" data-layout="projects" data-description="Search the board, add tasks and move work between columns.">Projects</a><a href="#inbox" data-layout="inbox" data-description="Filter unread conversations, reply to a message or archive a thread.">Inbox</a><a href="#customers" data-layout="customers" data-description="Sort accounts, filter by plan and update selected customers together.">Customers</a>
+      <a href="#edition" data-layout="edition" data-description="Slide a record out of its sleeve, choose a pressing and update your bag." data-split="wide" data-stack="760">Edition</a><a href="#journal" data-layout="journal" data-description="Choose an illustrated feature and open the full story." data-split="narrow" data-stack="760">Journal</a><a href="#analytics" data-layout="analytics" data-description="Compare date ranges and inspect daily views, likes, shares and follows." data-split="wide" data-stack="960">Analytics</a><a href="#projects" data-layout="projects" data-description="Search the board, add tasks and move work between columns." data-split="" data-stack="0">Projects</a><a href="#inbox" data-layout="inbox" data-description="Filter unread conversations, reply to a message or archive a thread." data-split="narrow" data-stack="760">Inbox</a><a href="#customers" data-layout="customers" data-description="Sort accounts, filter by plan and update selected customers together." data-split="" data-stack="0">Customers</a>
     </nav>
-    <a id="standalone" target="_blank" rel="noopener" aria-label="Open preview in a new tab">Open preview<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+    <div class="view-mode ens-modes" role="group" aria-label="View">
+      <button class="utility" aria-pressed="true" data-mode="preview" id="view-preview">Preview</button><button class="utility" aria-pressed="false" data-mode="wireframe" id="view-wireframe">Wireframe</button><button class="utility" aria-pressed="false" data-mode="mockup" id="view-mockup">3D mockup</button><button class="utility" aria-pressed="false" data-mode="code" id="view-code">Code</button>
+    </div>
+  </div>
+  <div class="ens-tools" id="layout-tools">
     <div class="view-mode ens-devices" role="group" aria-label="Preview width">
       <button class="utility" data-width="auto" aria-label="Full width" title="Full width" aria-pressed="true"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM8 21h8m-4-4v4"/></svg></button>
       <button class="utility" data-width="768" aria-label="Tablet" title="Tablet" aria-pressed="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 2h16v20H4zM11 18h2"/></svg></button>
       <button class="utility" data-width="390" aria-label="Phone" title="Phone" aria-pressed="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 2h12v20H6zM11 18h2"/></svg></button>
     </div>
-    <div class="view-mode" role="group" aria-label="View">
-      <button class="utility" aria-pressed="true" id="view-preview">Preview</button>
-      <button class="utility" aria-pressed="false" id="view-code">Code</button>
+    <button class="utility" id="golden" aria-pressed="false" aria-controls="ratios"><span aria-hidden="true">φ</span>Golden ratio</button>
+    <div id="rotation" hidden>
+      <label for="turn">Rotate</label>
+      <input id="turn" type="range" min="-40" max="40" step="1" value="-20">
+      <output for="turn" id="angle"></output>
+      <button class="utility" id="reset-turn">Reset</button>
     </div>
+    <a id="wire-download" hidden download>Download SVG</a>
+    <a id="standalone" target="_blank" rel="noopener" aria-label="Open preview in a new tab">Open preview<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></svg></a>
+  </div>
+  <div id="ratios" hidden>
+    <strong id="proportions"></strong>
+    <span id="explanation"></span>
+    <button class="utility" id="compare">Compare 50/50</button>
   </div>
   <div class="ens-canvas">
-    <iframe id="frame" title="Layout preview" referrerpolicy="no-referrer"></iframe>
+    <div id="scene">
+      <div class="ens-rig">
+        <div class="ens-device">
+          <div class="ens-case" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <iframe id="frame" title="Layout preview" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="ens-stand" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div id="wire" tabindex="0" role="region" aria-label="Layout wireframe" hidden><img id="blueprint" alt=""></div>
     <section hidden id="layout-code" aria-label="React source">
       <div class="ens-bar"><strong id="filename"></strong><button type="button" class="ens-btn ens-copy" data-ens="copy" data-source="layout-source" aria-live="polite"><span>Copy code</span><span>Copied</span><span>Copy failed</span></button><a class="ens-btn" id="download" download>Download</a></div>
       <div role="status" class="ens-hint"></div>
@@ -910,7 +1053,367 @@ body.ens {
     </section>
   </div>
   <div class="ens-note"><p id="description" role="status"></p><span>Sample data resets when you switch layouts.</span></div>
-  <template id="source-analytics">'use client'
+  <template id="source-edition">'use client'
+
+import * as React from 'react'
+import { Button, Theme } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+const tracks = [
+  ['A1', 'Night ferry', '5:42'],
+  ['A2', 'Half a horizon', '6:18'],
+  ['B1', 'Signal Drift', '8:04'],
+  ['B2', 'Salt air', '4:56'],
+]
+
+function Sleeve() {
+  return (
+    &lt;svg className="ens-ed-sleeve" viewBox="0 0 500 500" fill="currentColor"&gt;
+      &lt;rect width="500" height="500" fill="var(--ens-ed-paper)" /&gt;
+      &lt;text x="22" y="92" fontSize="94" fontWeight="650" letterSpacing="-6" textLength="450" lengthAdjust="spacingAndGlyphs"&gt;Signal Drift&lt;/text&gt;
+      &lt;g fontSize="21" fontWeight="600"&gt;
+        &lt;text x="27" y="126"&gt;Tidal Array&lt;/text&gt;
+        &lt;text x="472" y="126" textAnchor="end"&gt;Edition 01&lt;/text&gt;
+      &lt;/g&gt;
+      &lt;circle cx="350" cy="250" r="93" /&gt;
+      {Array.from({ length: 44 }, (_, i) =&gt; (
+        &lt;path key={i} stroke="currentColor" strokeWidth={2 + i * .075} fill="var(--ens-ed-paper)"
+          d={`M-10 ${265 + i * 3} C105 ${292 + i * 3} ${112 + i * 4} ${80 + i * 9} 251 ${245 + i * 4}
+            S410 ${307 + i * 2} 510 ${213 + i * 4} V510 H-10 Z`} /&gt;
+      ))}
+      &lt;path d="M26 441H474" stroke="currentColor" strokeWidth="2" /&gt;
+      &lt;g fontSize="16" fontWeight="550"&gt;
+        &lt;text x="26" y="474"&gt;Coast Records&lt;/text&gt;
+        &lt;text x="250" y="474" textAnchor="middle"&gt;Stereo&lt;/text&gt;
+        &lt;text x="474" y="474" textAnchor="end"&gt;33 ⅓ rpm&lt;/text&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+  )
+}
+
+export default function Edition({ theme = 'dark' }: { theme?: 'dark' | 'light' } = {}) {
+  const [vinyl, setVinyl] = React.useState('Black')
+  const [out, setOut] = React.useState(false)
+  const [bag, setBag] = React.useState&lt;string[]&gt;([])
+  const added = bag.includes(vinyl)
+
+  return (
+    &lt;Theme className="ens-edition" theme={theme}&gt;
+      &lt;style dangerouslySetInnerHTML={{ __html: css }} /&gt;
+      &lt;main className="ens-ed-grid" data-golden="wide" data-vinyl={vinyl} data-out={out}&gt;
+        &lt;div className="ens-ed-studio"&gt;
+          &lt;div className="ens-ed-scene" role="img"
+            aria-label={vinyl + ' vinyl ' + (out ? 'beside' : 'peeking out of') + ' a mint sleeve with a black sun over waves'}&gt;
+            &lt;div className="ens-ed-object" aria-hidden="true"&gt;
+              &lt;div className="ens-ed-record"&gt;
+                &lt;svg viewBox="0 0 100 100" fill="currentColor"&gt;
+                  &lt;circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth=".6" /&gt;
+                  &lt;text x="50" y="34" textAnchor="middle" fontSize="18" fontWeight="700"&gt;01&lt;/text&gt;
+                  &lt;circle cx="50" cy="50" r="3" fill="var(--ens-ed-ink)" stroke="var(--ens-ed-paper)" /&gt;
+                  &lt;path d="M9 60Q18 49 30 60T51 60T72 60T91 60V64Q82 52 72 64T51 64T30 64T9 64Z" /&gt;
+                  &lt;text x="50" y="81" textAnchor="middle" fontSize="10" fontWeight="600"&gt;Side A&lt;/text&gt;
+                &lt;/svg&gt;
+              &lt;/div&gt;
+              &lt;Sleeve /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;Button kind="secondary" onClick={() =&gt; setOut(!out)}&gt;
+            &lt;svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"&gt;
+              &lt;path d={out ? 'M18 10H2m6-6-6 6 6 6' : 'M2 10h16m-6-6 6 6-6 6'} strokeLinecap="round" strokeLinejoin="round" /&gt;
+            &lt;/svg&gt;
+            {out ? 'Slide back' : 'Slide out'}
+          &lt;/Button&gt;
+        &lt;/div&gt;
+        &lt;article className="ens-stack"&gt;
+          &lt;header&gt;
+            &lt;div className="ens-ed-meta"&gt;Edition 01 · 500 copies&lt;/div&gt;
+            &lt;h1&gt;Signal Drift&lt;/h1&gt;
+            &lt;div className="ens-row"&gt;&lt;span&gt;Tidal Array&lt;/span&gt;&lt;strong&gt;$32&lt;/strong&gt;&lt;/div&gt;
+          &lt;/header&gt;
+          &lt;div className="ens-stack" role="group" aria-label="Vinyl color"&gt;
+            &lt;span className="ens-muted"&gt;12-inch vinyl · 180 g&lt;/span&gt;
+            &lt;div className="ens-row"&gt;
+              {['Black', 'Mint'].map(color =&gt;
+                &lt;Button key={color} kind="secondary" aria-pressed={vinyl === color} onClick={() =&gt; setVinyl(color)}&gt;
+                  &lt;i aria-hidden="true" /&gt;{color}
+                &lt;/Button&gt;
+              )}
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div className="ens-stack"&gt;
+            &lt;Button onClick={() =&gt; setBag(added ? bag.filter(item =&gt; item !== vinyl) : [...bag, vinyl])}&gt;
+              {added ? 'Remove from bag' : 'Add to bag'}
+            &lt;/Button&gt;
+            &lt;div className="ens-muted" role="status"&gt;
+              {bag.length ? 'In bag · ' + bag.join(' + ') + ' · $' + bag.length * 32 : 'Bag empty'}
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;section className="ens-stack"&gt;
+            &lt;h2&gt;Track list&lt;/h2&gt;
+            {tracks.map(([side, name, time]) =&gt;
+              &lt;div className="ens-row" key={side}&gt;
+                &lt;span className="ens-muted"&gt;{side}&lt;/span&gt;{name}&lt;span className="ens-muted"&gt;{time}&lt;/span&gt;
+              &lt;/div&gt;
+            )}
+          &lt;/section&gt;
+        &lt;/article&gt;
+      &lt;/main&gt;
+    &lt;/Theme&gt;
+  )
+}
+
+const css = `
+.ens-edition {
+  --ens-ed-paper:#a9f3ce; --ens-ed-ink:#0c1516;
+  --ens-ed-dark:rgb(0 8 10 / .46); --ens-ed-glint:rgb(240 255 255 / .34);
+  background:var(--ens-bg); min-height:100vh
+}
+.ens-edition .ens-ed-grid {
+  display:grid; grid-template-columns:minmax(0,var(--ens-golden-track,1.618034fr)) minmax(0,1fr);
+  margin:auto; max-width:var(--ens-page); padding:var(--ens-section); gap:var(--ens-section)
+}
+.ens-edition .ens-ed-studio {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding-block:var(--ens-pad); border-radius:var(--ens-card); box-shadow:var(--ens-inset);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--ens-ed-paper) 22%,var(--ens-raised)),var(--ens-surface) 75%)
+}
+.ens-edition .ens-ed-studio .ens-btn { min-width:10em }
+.ens-edition .ens-ed-scene { width:100%; aspect-ratio:1.5; perspective:1300px; display:grid; place-items:center }
+.ens-edition .ens-ed-object {
+  width:45%; aspect-ratio:1; position:relative; transform-style:preserve-3d;
+  transform:rotateX(13deg) rotateY(9deg) rotateZ(-6deg) translateX(-28%);
+  transition:transform var(--ens-stage) var(--ens-glide)
+}
+.ens-edition [data-out=true] .ens-ed-object { transform:rotateX(13deg) rotateY(9deg) rotateZ(-6deg) translateX(-45%) }
+.ens-edition .ens-ed-sleeve {
+  position:absolute; inset:0; width:100%; color:var(--ens-ed-ink); transform:translateZ(4px);
+  box-shadow:1px 2px 0 #588372,2px 4px 0 #2b5548,6px 8px 10px var(--ens-ed-dark),10px 18px 25px var(--ens-ed-dark)
+}
+.ens-edition .ens-ed-object::after {
+  content:""; position:absolute; inset:0; transform:translateZ(5px);
+  background:linear-gradient(95deg,var(--ens-ed-glint),transparent 1%,var(--ens-groove) 1.4%,transparent 2.5%),
+    linear-gradient(130deg,var(--ens-ed-glint),transparent 24% 68%,var(--ens-line))
+}
+.ens-edition .ens-ed-record {
+  --ens-ed-wax:var(--ens-ed-ink); --ens-ed-label:var(--ens-ed-paper);
+  position:absolute; inset:2%; display:grid; place-items:center; border-radius:50%;
+  transform:translateX(58%); transition:transform var(--ens-stage) var(--ens-glide);
+  background:
+    radial-gradient(circle closest-side,transparent 39%,var(--ens-ed-dark) 40%,transparent 41% 55%,var(--ens-ed-dark) 56%,transparent 57% 72%,var(--ens-ed-dark) 73%,transparent 74% 86%,var(--ens-ed-dark) 87%,transparent 88% 97%,var(--ens-ed-wax) 98%),
+    repeating-radial-gradient(circle,transparent 0 1px,var(--ens-ed-dark) 1.3px 2px),
+    repeating-conic-gradient(from 4deg,transparent 0deg 25deg,var(--ens-ed-glint) 42deg,transparent 54deg 90deg),
+    repeating-conic-gradient(from 70deg,transparent 0deg 32deg,var(--ens-ed-glint) 54deg,transparent 82deg 180deg),
+    var(--ens-ed-wax);
+  box-shadow:inset 0 0 0 1px var(--ens-ed-glint),0 2px 0 var(--ens-ed-ink),5px 14px 20px var(--ens-ed-dark)
+}
+.ens-edition [data-vinyl=Mint] .ens-ed-record { --ens-ed-wax:var(--ens-ed-paper); --ens-ed-label:var(--ens-ed-ink) }
+.ens-edition [data-out=true] .ens-ed-record { transform:translateX(102%) }
+.ens-edition .ens-ed-record svg {
+  width:34%; color:var(--ens-ed-wax); background:var(--ens-ed-label); border-radius:50%;
+  box-shadow:0 0 0 2px var(--ens-ed-dark),0 0 0 3px var(--ens-ed-glint)
+}
+.ens-edition article { align-self:center; gap:var(--ens-pad) }
+.ens-edition .ens-ed-meta { color:var(--ens-ok); font-size:var(--ens-small); font-weight:600 }
+.ens-edition :is(h1,h2) { margin:0; font-weight:600 }
+.ens-edition h1 { font-size:var(--ens-display); letter-spacing:-.045em; line-height:1.1; margin-block:var(--ens-gap) }
+.ens-edition header .ens-row { font-size:var(--ens-heading); letter-spacing:-.025em; justify-content:space-between }
+.ens-edition [aria-pressed] { padding-inline:var(--ens-gap); flex:auto }
+.ens-edition [aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--ens-ok) }
+.ens-edition i { width:var(--ens-icon); height:var(--ens-icon); border-radius:50%; background:var(--ens-ed-ink); box-shadow:var(--ens-inset) }
+.ens-edition .ens-btn:last-child i { background:var(--ens-ed-paper) }
+.ens-edition [role=status] { text-align:center }
+.ens-edition section { font-size:var(--ens-small); border-top:var(--ens-stroke) solid var(--ens-line); padding-top:var(--ens-pad) }
+.ens-edition h2 { font-size:var(--ens-font-size) }
+.ens-edition section span { font-variant-numeric:tabular-nums; min-width:2em }
+.ens-edition section span:last-child { margin-left:auto }
+@media(max-width:960px) {
+  .ens-edition .ens-ed-grid { gap:var(--ens-pad); padding:var(--ens-pad) }
+  .ens-edition h1 { font-size:var(--ens-title) }
+}
+@media(max-width:760px) {
+  .ens-edition .ens-ed-grid { grid-template-columns:minmax(0,1fr) }
+  .ens-edition .ens-ed-scene { max-width:var(--ens-dialog) }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ens-edition :is(.ens-ed-object,.ens-ed-record) { transition-property:opacity }
+}
+`
+</template>
+<template id="source-journal">'use client'
+
+import * as React from 'react'
+import { Button, Dialog, Theme } from 'ensemble-ui/react'
+import 'ensemble-ui/style.css'
+
+const stories = [
+  {
+    title: 'First light', time: '05:42',
+    lead: 'From the far side of the lake, we watch the sun climb over the ridge.',
+    first: 'The boatman lets us off on a strip of gravel just wide enough for the three of us. He takes the oars out of their locks and lays them across his knees.',
+    last: 'The first thing the light touches is the tip of an oar. Then a boot, a sleeve, the silver band on his finger. By the time I remember to look up, the whole ridge is shining.',
+  },
+  {
+    title: 'Still water', time: '16:18',
+    lead: 'A painter returns to the same stretch of shore every afternoon.',
+    first: 'There are two mountains on Leela’s page. The one above the waterline has been finished for weeks. She is still working on the one below.',
+    last: 'Today the wind drops early. She puts down a single stroke of green before a string of ducks swims across the peak. She closes her paint box and we walk home together.',
+  },
+  {
+    title: 'Night ferry', time: '20:36',
+    lead: 'After the last crossing, a little light stays on at the end of the pier.',
+    first: 'We count the lights in the village on the way back. Each bend of the shore takes a few away until there is only the lamp at the landing.',
+    last: 'My father used to leave it on for the fishermen. These days the fish come in by road. When I take the keys out of my pocket I can still hear him telling me which switch to leave alone.',
+  },
+]
+
+function Lake({ scene }: { scene: number }) {
+  const id = React.useId()
+  const night = scene === 2
+  const x = scene === 1 ? 309 : 500
+  const y = scene === 0 ? 191 : 115
+  const paint = (name: string) =&gt; 'url(#' + id + name + ')'
+  const ink = 'var(--ens-j-ink)'
+  const paper = 'var(--ens-j-paper)'
+  const mint = 'var(--ens-ok)'
+  const glow = 'color-mix(in srgb,' + mint + ' 38%,' + paper + ')'
+
+  return (
+    &lt;svg viewBox="0 0 809 500" className="ens-j-art" role="img"
+      aria-label={night ? 'Moonlight on a mountain lake' : 'Sunlight on a mountain lake'}&gt;
+      &lt;defs&gt;
+        &lt;radialGradient id={id + 'sky'} cx={x} cy={y} r="540" gradientUnits="userSpaceOnUse"&gt;
+          &lt;stop stopColor={night ? mint : paper} /&gt;
+          &lt;stop offset=".42" stopColor={night ? ink : scene === 1 ? paper : mint} /&gt;
+          &lt;stop offset="1" stopColor={scene === 1 ? mint : ink} /&gt;
+        &lt;/radialGradient&gt;
+        &lt;linearGradient id={id + 'mist'} x2="0" y2="1"&gt;
+          &lt;stop stopColor={ink} /&gt;
+          &lt;stop offset="1" stopColor={glow} /&gt;
+        &lt;/linearGradient&gt;
+        &lt;linearGradient id={id + 'lake'} x2="0" y2="1"&gt;
+          &lt;stop stopColor={night ? mint : glow} /&gt;
+          &lt;stop offset="1" stopColor={ink} /&gt;
+        &lt;/linearGradient&gt;
+        &lt;path id={id + 'pine'} d="M0 0l-4-37-18 2 13-13-21 5 20-20-14 5 17-23-10 6 12-22-7 3 12-38 9 34-5-2 13 26-11-5 17 21-14-4 18 18-18-4 14 14-20-4z" /&gt;
+      &lt;/defs&gt;
+      &lt;path fill={paint('sky')} d="M0 0H809V500H0z" /&gt;
+      {night &amp;&amp; Array.from({ length: 60 }, (_, i) =&gt;
+        &lt;circle key={i} cx={i * 167 % 809} cy={i * i % 232} r={i % 3 ? 1 : 2} fill={paper} /&gt;)}
+      &lt;g fill={paper}&gt;
+        &lt;circle cx={x} cy={y} r="112" opacity=".1" /&gt;
+        &lt;circle cx={x} cy={y} r="89" opacity=".22" /&gt;
+        &lt;circle cx={x} cy={y} r="72" /&gt;
+        &lt;path opacity=".5" d="M57 88l119-4 16-5 44 2 31-11 43 5 16 6 97 7zm326 79 186-9 39-10 19 3 46-8 33 12 103 5v7z" /&gt;
+      &lt;/g&gt;
+      &lt;g transform={scene === 1 ? 'translate(809 0) scale(-1 1)' : undefined}&gt;
+        &lt;path fill={paint('mist')} opacity=".62" d="M0 270L224 152l58 34 22-9 55 38 21-8 64 46 31-14 24 10 72-32 15 4 68-55 27 7 79-68 49 34v218H0z" /&gt;
+        &lt;path fill={paint('mist')} d="M0 113l52 23 28-6 21 14 18-5 35 16 46-32 15 4 45-50 19 26 14 2 29 43 19 9 13 24 39 15 61 58 73 42 72 48H0z" /&gt;
+        &lt;path fill={glow} opacity={night ? .33 : .85} d="M260 77l19 26 14 2 29 43 19 9 13 24 39 15 61 58-69-43-19-3-36-27 14 24-57-59 12 27-31-38 8 45-26-69-27 31 8-20-58 48 27-47 15 4z" /&gt;
+        &lt;path fill={ink} opacity=".4" d="M260 77l-24 53-72 102 23-50-79 59 23-30-97 35 120-91 46-32 15 4zM265 148l39 64-20-19 29 51-44-44-23 11z" /&gt;
+        &lt;path fill={paint('mist')} d="M809 123l-61 26-10 21-21 9-18 23-40 8-15 25-26 5-30 33-81 28-105 49h407z" /&gt;
+        &lt;path fill={ink} opacity=".48" d="M0 164l85 47 59 6 23 17 64 12 88 43 64 14 86 46H0zM809 218l-65 26-44 5-71 43-51 14-78 44h309z" /&gt;
+        &lt;path fill={glow} opacity=".46" d="M0 308l263-10 165 23 328-23 53 51H0z" /&gt;
+        &lt;path fill={ink} opacity=".72" d="M0 256l161 22 106 38 95 10 72 23H0zM809 261l-77 30-31 3-31 20-83 13-40 22h262z" /&gt;
+      &lt;/g&gt;
+      &lt;path fill={paint('lake')} d="M0 348H809V500H0z" /&gt;
+      &lt;g fill={paper} opacity=".8"&gt;
+        {Array.from({ length: 32 }, (_, i) =&gt;
+          &lt;ellipse key={i} cx={x + (i * 37 % 51) - 25} cy={350 + i * 4} rx={10 + i * 19 % 66} ry={i % 3 ? 1 : 2} /&gt;)}
+      &lt;/g&gt;
+      &lt;g fill={ink}&gt;
+        &lt;path d="M0 274Q92 312 154 348L319 368 0 378zM809 311L707 353 597 365 809 368zM0 399L128 413 205 444 319 460 416 500H0zM809 408L740 430 697 462 600 475 560 500H809z" /&gt;
+        {Array.from({ length: 54 }, (_, i) =&gt; {
+          const right = i &gt; 30
+          const distance = right ? (i - 31) * 8 : i * 10
+          const scale = (330 - distance) * (10 + (i * 73 % 29)) / 5000
+          return &lt;use key={i} href={'#' + id + 'pine'}
+            transform={'translate(' + (right ? 809 - distance : distance) + ' ' + (445 + distance / 5) + ') scale(' + scale + ')'} /&gt;
+        })}
+        &lt;path d="M434 391h68l-12 6h-46zm35-1v-23l15 20h-14zM376 141q10-3 16 4 5-10 18-10-11 4-17 16-8-8-17-10zm46-22q7-1 12 3 5-7 13-7-9 5-12 12z" /&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+  )
+}
+
+export default function Journal({ theme = 'dark' }: { theme?: 'dark' | 'light' } = {}) {
+  const [index, setIndex] = React.useState(0)
+  const story = stories[index]!
+  return (
+    &lt;Theme className="ens-journal" theme={theme}&gt;
+      &lt;style dangerouslySetInnerHTML={{ __html: css }} /&gt;
+      &lt;main className="ens-j-page"&gt;
+        &lt;header className="ens-row"&gt;
+          &lt;svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"&gt;
+            &lt;path d="M1 31 14 8l5 9 4-6 14 20H1Zm7-4h13L14 16Zm18 0h4l-7-10-2 4Z" fill="var(--ens-ok)" fillRule="evenodd" /&gt;
+          &lt;/svg&gt;
+          &lt;strong&gt;Field journal&lt;/strong&gt;
+          &lt;span className="ens-muted"&gt;Issue 01&lt;/span&gt;
+        &lt;/header&gt;
+        &lt;article data-golden="narrow" key={index}&gt;
+          &lt;div className="ens-j-copy"&gt;
+            &lt;span&gt;Lake Phewa · {story.time}&lt;/span&gt;
+            &lt;h1 aria-live="polite"&gt;{story.title}&lt;/h1&gt;
+            &lt;p&gt;{story.lead}&lt;/p&gt;
+            &lt;Dialog title={story.title} trigger={&lt;&gt;Read story &lt;span aria-hidden="true"&gt;→&lt;/span&gt;&lt;/&gt;}&gt;
+              &lt;p&gt;{story.first}&lt;/p&gt;
+              &lt;p&gt;{story.last}&lt;/p&gt;
+            &lt;/Dialog&gt;
+          &lt;/div&gt;
+          &lt;Lake scene={index} /&gt;
+        &lt;/article&gt;
+        &lt;div role="group" aria-label="Choose a story" className="ens-j-choices"&gt;
+          {stories.map((item, i) =&gt;
+            &lt;Button key={item.time} kind="quiet" aria-pressed={index === i} onClick={() =&gt; setIndex(i)}&gt;
+              &lt;span&gt;0{i + 1}&lt;/span&gt;{item.title}
+            &lt;/Button&gt;)}
+        &lt;/div&gt;
+      &lt;/main&gt;
+    &lt;/Theme&gt;
+  )
+}
+
+const css = `
+.ens-journal { --ens-j-ink:var(--ens-bg); --ens-j-paper:var(--ens-fg); background:var(--ens-bg); min-height:100vh }
+.ens-journal[data-theme="light"] { --ens-j-ink:var(--ens-fg); --ens-j-paper:var(--ens-bg) }
+.ens-j-page { max-width:var(--ens-page); margin:auto; padding:var(--ens-pad) var(--ens-section); overflow-wrap:anywhere }
+.ens-j-page header strong { letter-spacing:-.03em; font-size:var(--ens-heading) }
+.ens-j-page header span { margin-left:auto }
+.ens-j-page article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,var(--ens-golden-track,1.618034fr)); align-items:center; margin-block:var(--ens-section); gap:var(--ens-section); animation:ens-fade var(--ens-move) var(--ens-ease) }
+.ens-j-art { width:100%; border-radius:var(--ens-card); aspect-ratio:809/500 }
+.ens-j-copy { display:grid; gap:var(--ens-pad) }
+.ens-j-copy&gt;span { color:var(--ens-ok); font-size:var(--ens-small); font-weight:600; font-variant-numeric:tabular-nums }
+.ens-j-copy h1 { font-size:var(--ens-display); font-weight:600; line-height:1.05; letter-spacing:-.055em; margin:0 }
+.ens-j-copy p { margin:0; color:var(--ens-muted); max-width:34ch; line-height:1.65 }
+.ens-j-copy .ens-btn[aria-haspopup] { background:var(--ens-ok); color:var(--ens-bg); font-weight:600; font-size:var(--ens-font-size) }
+.ens-j-copy .ens-btn[aria-haspopup]:hover { opacity:var(--ens-hover) }
+.ens-j-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--ens-pad) }
+.ens-j-choices .ens-btn[aria-pressed] { justify-content:start; text-align:left; padding:var(--ens-gap) 0; border-top:var(--ens-stroke) solid var(--ens-edge); border-radius:0; color:var(--ens-muted); font-size:var(--ens-font-size) }
+.ens-j-choices .ens-btn span { font-size:var(--ens-small); font-variant-numeric:tabular-nums }
+.ens-j-choices .ens-btn[aria-pressed=true] { color:var(--ens-fg); border-color:var(--ens-ok); font-weight:600 }
+.ens-j-choices .ens-btn[aria-pressed=true] span,.ens-j-choices .ens-btn[aria-pressed]:hover { color:var(--ens-ok) }
+@media(max-width:960px) {
+  .ens-j-page { padding:var(--ens-pad) }
+  .ens-j-page article { gap:var(--ens-pad) }
+}
+@media(max-width:760px) {
+  .ens-j-page article { grid-template-columns:minmax(0,1fr); margin-block:var(--ens-pad) }
+  .ens-j-art { grid-row:1 }
+  .ens-j-copy { gap:var(--ens-gap) }
+  .ens-j-copy h1 { font-size:var(--ens-title) }
+}
+@media(max-width:500px) {
+  .ens-j-choices { grid-template-columns:1fr; gap:0 }
+  .ens-j-page header strong { font-size:var(--ens-font-size) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .ens-j-choices .ens-btn[aria-pressed]:active { transform:scale(.98) }
+}
+@media(forced-colors:active) {
+  .ens-j-choices .ens-btn[aria-pressed=true] { text-decoration:underline }
+}
+`
+</template>
+<template id="source-analytics">'use client'
 
 import * as React from 'react'
 import { Tabs, Theme } from 'ensemble-ui/react'
@@ -1013,8 +1516,8 @@ export default function Analytics({ theme = 'dark' }: { theme?: 'dark' | 'light'
         &lt;strong&gt;{format(total)}&lt;/strong&gt;
         &lt;span className="ens-an-delta" data-decline={change &lt; 0}&gt;{change &gt;= 0 ? '+' : ''}{change.toFixed(1)}%&lt;/span&gt;
       &lt;/&gt;,
-      content: &lt;&gt;
-        &lt;Trend key={range} values={values} metric={metric} /&gt;
+      content: &lt;div className="ens-an-split" data-golden="wide"&gt;
+        &lt;div&gt;&lt;Trend key={range} values={values} metric={metric} /&gt;&lt;/div&gt;
         &lt;section className="ens-an-ranking"&gt;
           &lt;div&gt;&lt;h2&gt;Top content&lt;/h2&gt;&lt;span&gt;{metric}&lt;/span&gt;&lt;/div&gt;
           {ranking.map(({ title, value }, i) =&gt;
@@ -1025,7 +1528,7 @@ export default function Analytics({ theme = 'dark' }: { theme?: 'dark' | 'light'
             &lt;/div&gt;
           )}
         &lt;/section&gt;
-      &lt;/&gt;,
+      &lt;/div&gt;,
     }
   })
   return (
@@ -1081,6 +1584,13 @@ const css = `
 .ens-analytics .ens-an-ranking strong { min-width:7ch; text-align:right }
 .ens-analytics .ens-an-bar,.ens-analytics .ens-an-bar i { display:block; height:var(--ens-tight); width:30%; background:var(--ens-raised); border-radius:var(--ens-round) }
 .ens-analytics .ens-an-bar i { background:var(--ens-ok) }
+@media (min-width:961px) {
+  .ens-analytics .ens-an-split { display:grid; grid-template-columns:minmax(0,var(--ens-golden-track,1.618034fr)) minmax(0,1fr); gap:var(--ens-section) }
+  .ens-analytics .ens-an-ranking { margin-top:0 }
+  .ens-analytics .ens-an-ranking&gt;div { gap:var(--ens-gap); min-height:var(--ens-hit) }
+  .ens-analytics .ens-an-bar { width:15% }
+  .ens-analytics .ens-an-ranking&gt;div:first-child { padding-top:0 }
+}
 @media (max-width:700px) {
   .ens-analytics .ens-an-main { padding:var(--ens-pad) var(--ens-gap) }
   .ens-analytics .ens-tabs { grid-template-columns:repeat(2,1fr) }
@@ -1386,7 +1896,7 @@ export default function Inbox({ theme }: { theme?: 'dark' | 'light' }) {
 
   return &lt;Theme theme={theme} className="ens-inbox"&gt;
     &lt;style dangerouslySetInnerHTML={{ __html: css }} /&gt;
-    &lt;div className="ens-mail-grid" data-open={open}&gt;
+    &lt;div className="ens-mail-grid" data-golden="narrow" data-open={open}&gt;
       &lt;section aria-label="Conversations"&gt;
         &lt;header&gt;
           &lt;h2 ref={list} tabIndex={-1}&gt;Inbox &lt;span&gt;{unread} unread&lt;/span&gt;&lt;/h2&gt;
@@ -1472,7 +1982,7 @@ export default function Inbox({ theme }: { theme?: 'dark' | 'light' }) {
 // Static CSS only. React 18 escapes selectors in style text during server rendering.
 const css = `
 .ens-inbox { background:var(--ens-bg); overflow-wrap:anywhere; container-type:inline-size }
-.ens-inbox .ens-mail-grid { display:grid; grid-template-columns:minmax(320px,34%) minmax(0,1fr); height:max(560px,100dvh) }
+.ens-inbox .ens-mail-grid { display:grid; grid-template-columns:minmax(290px,1fr) minmax(0,var(--ens-golden-track,1.618034fr)); height:max(560px,100dvh) }
 .ens-inbox :is(section,article) { display:flex; flex-direction:column; min-width:0; min-height:0 }
 .ens-inbox section { background:var(--ens-surface); border-right:var(--ens-stroke) solid var(--ens-line) }
 .ens-inbox header { padding:var(--ens-pad); border-bottom:var(--ens-stroke) solid var(--ens-line) }
@@ -1505,7 +2015,7 @@ const css = `
 .ens-inbox form { margin:var(--ens-pad); padding:var(--ens-gap); background:var(--ens-panel); border-radius:var(--ens-card); box-shadow:var(--ens-inset) }
 .ens-inbox form textarea { resize:none; background:transparent; border:none }
 .ens-inbox form .ens-row { justify-content:space-between; padding-left:var(--ens-gap) }
-@container (max-width:720px) {
+@container (max-width:760px) {
   .ens-inbox .ens-mail-grid { grid-template-columns:minmax(0,1fr) }
   .ens-inbox .ens-mail-grid[data-open=false] article,.ens-inbox .ens-mail-grid[data-open=true] section { display:none }
   .ens-inbox .ens-btn.ens-mail-back { display:inline-flex; padding-inline:var(--ens-gap) }
@@ -2327,7 +2837,7 @@ if (location.protocol === 'file:') {
   for (const element of document.querySelectorAll('a[href^="./"],form[action^="./"]')) {
     const attr = element.tagName === 'A' ? 'href' : 'action'
     const value = element.getAttribute(attr)
-    if (/^\.\/(?:catalog|patterns|layouts|agents)?(?:[?#]|$)/.test(value)) {
+    if (/^\.\/(?:catalog|patterns|layouts|agents|studio)?(?:[?#]|$)/.test(value)) {
       element.setAttribute(attr, pageLink(value))
     }
   }
@@ -2376,7 +2886,7 @@ function referenceText(group, forAgent) {
       byId('pattern-files'), 'Licenses: ' + base + 'patterns/LICENSES.txt')
   } else {
     const link = document.querySelector('[data-layout][aria-current]')
-    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + link.hash,
+    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + (link.dataset.query || '') + link.hash,
       byId('description'), byId('layout-source'))
   }
   if (kind !== 'pattern') parts.splice(1, 0, 'Install with npm install github:KryssNa/ensemble-ui.')
@@ -2408,26 +2918,288 @@ document.addEventListener('ens:copyerror', (event) => {
   if (hint) hint.textContent = event.detail.selected ? 'Text selected. Use Copy on your device.' : 'Select and copy the text manually.'
 })
 
+// Draw independent vector primitives so the export needs no scripts, fonts or linked assets.
+function drawWireframe(id, name, width, stacked, split, guides, equal) {
+  const css = getComputedStyle(document.body)
+  const color = token => css.getPropertyValue('--ens-' + token).trim()
+  const bg = color('bg'), panel = color('surface'), ink = color('fg'), muted = color('muted')
+  const edge = color('edge'), mint = color('ok'), blue = color('focus')
+  const phi = Number(color('phi'))
+  const pad = width < 600 ? 16 : 36
+  const gap = width < 960 ? 16 : 32
+  const full = width - pad * 2
+  const fraction = equal ? .5 : split === 'wide' ? 1 / phi : 1 - 1 / phi
+  const left = stacked ? full : Math.round((full - gap) * fraction)
+  const right = stacked ? full : full - gap - left
+  const x2 = stacked ? pad : pad + left + gap
+  const out = []
+  const box = (x, y, w, h, r = 10, fill = panel, stroke = edge) =>
+    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}"/>`)
+  const line = (x, y, w, h = 8, fill = edge) => box(x, y, w, h, h / 2, fill, 'none')
+  const path = (d, stroke = edge, weight = 1) =>
+    out.push(`<path d="${d}" stroke="${stroke}" stroke-width="${weight}" fill="none" stroke-linejoin="round"/>`)
+  const text = (x, y, value, fill = muted, anchor = 'start') =>
+    out.push(`<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}">${value}</text>`)
+  const pill = (x, y, w, label) => {
+    box(x, y, w, 40, 20, bg)
+    text(x + w / 2, y + 25, label, ink, 'middle')
+  }
+  const photo = (x, y, w, h) => {
+    box(x, y, w, h, 4, bg)
+    path(`M${x} ${y}l${w} ${h}m0 -${h}l-${w} ${h}`)
+  }
+  const list = (x, y, w, count, step) => {
+    for (let i = 0; i < count; i++) {
+      const top = y + step * i
+      box(x, top, 32, 32, 16, bg)
+      line(x + 46, top + 4, (w - 50) * (.65 - (i % 3) * .1), 8, muted)
+      line(x + 46, top + 21, (w - 50) * .85, 6)
+    }
+  }
+  text(pad, 34, name, ink)
+  text(width - pad, 34, width + ' px', muted, 'end')
+  line(pad, 54, full, 1)
+  let top = 80
+  if (id === 'analytics') {
+    const cols = width > 700 ? 4 : 2
+    const cell = (full + 10) / cols - 10
+    ;['Views','Likes','Shares','Follows'].forEach((metric, i) => {
+      const x = pad + i % cols * (cell + 10), y = top + Math.floor(i / cols) * 96
+      box(x, y, cell, 84)
+      text(x + 16, y + 29, metric)
+      line(x + 16, y + 47, cell * .55, 16, muted)
+    })
+    top += 4 / cols * 96 + 16
+  }
+  if (guides && !stacked) {
+    for (const [x, w, percent, color] of [[pad, left, fraction, mint], [x2, right, 1 - fraction, blue]]) {
+      path(`M${x} ${top}v12m0 -6h${w}m0 -6v12`, color)
+      text(x + w / 2, top + 29, (100 * percent).toFixed(1) + '%', color, 'middle')
+    }
+    top += 48
+  }
+  let end
+  if (id === 'edition' || id === 'journal') {
+    const album = id === 'edition'
+    const art = album ? left : right, copy = album ? right : left
+    const x = album ? pad : x2, tx = album ? x2 : pad
+    const h = stacked ? Math.round(art / 1.38) : album ? 460 : Math.round(art / phi)
+    if (album) {
+      box(x, top, art, h)
+      const s = Math.min(art * .56, (h - 70) * .88)
+      const cx = x + art / 2, cy = top + (h - 56) / 2
+      for (const r of [.49,.45,.41,.37,.33,.19]) {
+        out.push(`<circle cx="${cx + s * .27}" cy="${cy}" r="${s * r}" stroke="${edge}" fill="none"/>`)
+      }
+      photo(cx - s * .76, cy - s / 2, s, s)
+      pill(cx - 60, top + h - 56, 120, 'Slide out')
+    } else photo(x, top, art, h)
+    const y = stacked ? top + h + gap : top + Math.max(0, (h - (album ? 444 : 228)) / 2)
+    text(tx, y + 17, album ? 'Edition' : 'Place · Time')
+    line(tx, y + 40, copy * .82, 30, muted)
+    line(tx, y + 94, copy * .95)
+    line(tx, y + 114, copy * .64)
+    if (album) {
+      pill(tx, y + 150, (copy - 10) / 2, 'Black')
+      pill(tx + (copy + 10) / 2, y + 150, (copy - 10) / 2, 'Mint')
+      pill(tx, y + 208, copy, 'Add to bag')
+      text(tx, y + 293, 'Track list')
+      list(tx, y + 312, copy, 3, 48)
+      end = Math.max(y + 450, top + h)
+    } else {
+      pill(tx, y + 156, 140, 'Read story')
+      const row = width <= 500
+      const w = row ? full : (full - gap * 2) / 3
+      const start = Math.max(top + h, y + 196) + 32
+      for (let i = 0; i < 3; i++) {
+        const sx = row ? pad : pad + i * (w + gap), sy = start + (row ? i * 56 : 0)
+        line(sx, sy, w, 1)
+        text(sx, sy + 30, '0' + (i + 1))
+        line(sx + 36, sy + 22, w * .54)
+      }
+      end = start + (row ? 160 : 44)
+    }
+  } else if (id === 'analytics') {
+    box(pad, top, left, 310)
+    text(pad + 20, top + 34, 'Trend')
+    for (let i = 1; i < 5; i++) line(pad + 20, top + 64 + i * 48, left - 40, 1)
+    path([220,175,205,140,150,104,145,112,70].map((y, i) => (i ? 'L' : 'M') + (pad + 20 + i * (left - 40) / 8) + ' ' + (top + y)).join(' '), mint, 3)
+    const y = stacked ? top + 340 : top
+    text(x2, y + 24, 'Top content')
+    list(x2, y + 50, right, 5, 52)
+    end = y + 310
+  } else if (id === 'inbox') {
+    pill(pad, top, left, 'Search conversations')
+    list(pad, top + 70, left, 7, 68)
+    if (!stacked) {
+      box(x2, top, right, 530)
+      list(x2 + 20, top + 20, right - 40, 1, 0)
+      for (let i = 0; i < 4; i++) {
+        const x = x2 + (i % 2 ? right * .4 - 20 : 20), y = top + 98 + i * 84
+        box(x, y, right * .6, 64, 16, bg)
+        line(x + 16, y + 21, right * .38)
+        line(x + 16, y + 38, right * .29)
+      }
+      pill(x2 + 20, top + 464, right - 40, 'Reply')
+    }
+    end = top + 530
+  } else if (id === 'projects') {
+    const one = width <= 760, w = one ? full : (full - 2 * gap) / 3
+    pill(pad, top, full - 120, 'Search')
+    pill(width - pad - 110, top, 110, 'Add task')
+    top += 80
+    ;['To do','In progress','Done'].forEach((name, i) => {
+      const x = one ? pad : pad + i * (w + gap)
+      text(x, top, name, ink)
+      const count = [3,2,3][i]
+      for (let j = 0; j < count; j++) {
+        const y = top + 20 + j * 136
+        box(x, y, w, 120)
+        line(x + 16, y + 24, w * .65, 12, muted)
+        line(x + 16, y + 52, w * .46)
+        line(x + 16, y + 84, 60, 16)
+        box(x + w - 48, y + 72, 32, 32, 16, bg)
+      }
+      if (one) top += count * 136 + 40
+    })
+    end = top + (one ? 0 : 428)
+  } else {
+    pill(pad, top, full * .5, 'Search')
+    pill(pad + full * .5 + 10, top, full * .5 - 10, 'Filters')
+    const cards = width <= 880
+    top += 80
+    if (!cards) {
+      ;['Customer','Company','Plan','Seats','Status','Monthly'].forEach((name, i) => text(pad + full * i / 6, top, name))
+      top += 24
+    }
+    for (let i = 0; i < 7; i++) {
+      const y = top + i * (cards ? 80 : 60)
+      line(pad, y, full, 1)
+      if (cards) list(pad, y + 20, full, 1, 0)
+      else for (let c = 0; c < 6; c++) line(pad + full * c / 6, y + 23, full * (c < 2 ? .13 : .08), 12)
+    }
+    end = top + 7 * (cards ? 80 : 60)
+  }
+  const height = Math.ceil(end + pad)
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="system-ui,sans-serif" font-size="14" font-weight="500">
+  <title>${name} wireframe</title>
+  <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="${edge}" opacity=".22"/></pattern></defs>
+  <rect width="100%" height="100%" fill="${bg}"/><rect width="100%" height="100%" fill="url(#dots)"/>
+  ${out.join('\n')}</svg>`
+}
+
 const byId = (id) => document.getElementById(id)
 const choices = [...document.querySelectorAll('[data-layout]')]
 const widths = [...document.querySelectorAll('[data-width]')]
+const modes = [...document.querySelectorAll('button[data-mode]')]
+const canvas = document.querySelector('.ens-canvas')
+const scene = byId('scene')
 const frame = byId('frame')
 const code = byId('layout-code')
-const controls = document.querySelector('.ens-devices')
+const turn = byId('turn')
+const params = new URLSearchParams(location.search)
+let mode = modes.find(b => b.dataset.mode === params.get('view'))?.dataset.mode || 'preview'
+let device = widths.find(b => b.dataset.width === params.get('width'))?.dataset.width
+let guides = params.get('guides') === '1'
+let equal = params.get('compare') === 'equal'
+let active
+let svgUrl
 
 function previewLink(id) {
   return pageLink('./layouts/' + id) + '?' + document.body.dataset.theme
 }
 
-function updateTheme() {
-  byId('standalone').href = previewLink(frame.dataset.id)
-  frame.contentWindow.postMessage({ theme: document.body.dataset.theme }, '*')
+function settings() {
+  // Only link to shareable view settings, never include unrelated parameters in copied prompts.
+  const query = new URLSearchParams()
+  if (mode !== 'preview') query.set('view', mode)
+  if (device) query.set('width', device)
+  if (guides) query.set('guides', '1')
+  if (guides && equal) query.set('compare', 'equal')
+  return query
 }
-frame.addEventListener('load', updateTheme)
-new MutationObserver(updateTheme).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] })
+
+function syncFrame() {
+  const theme = document.body.dataset.theme
+  byId('standalone').href = previewLink(active.dataset.layout)
+  frame.contentWindow.postMessage({ theme, guides: guides && !!active.dataset.split, equal: guides && equal }, '*')
+}
+
+function rotate() {
+  const angle = turn.value + '°'
+  scene.style.setProperty('--ens-yaw', turn.value + 'deg')
+  byId('angle').textContent = angle
+  turn.setAttribute('aria-valuetext', angle)
+}
+
+function refresh() {
+  const { layout, split, stack } = active.dataset
+  const mock = mode === 'mockup'
+  const wire = mode === 'wireframe'
+  const size = device || (mock && canvas.clientWidth < 600 ? '390' : 'auto')
+  const width = mock ? (Number(size) || 1180) : Math.min(Number(size) || Infinity, canvas.clientWidth)
+  const stacked = width <= Number(stack)
+  const show = guides && !!split
+  const compare = show && !stacked && equal
+  const ratio = compare ? '50% / 50%' : split === 'wide' ? '61.8% / 38.2%' : '38.2% / 61.8%'
+  const query = settings()
+  active.dataset.query = query.size ? '?' + query : ''
+  for (const button of modes) button.setAttribute('aria-pressed', button.dataset.mode === mode)
+  for (const button of widths) button.setAttribute('aria-pressed', button.dataset.width === size)
+  code.hidden = mode !== 'code'
+  scene.hidden = wire || !code.hidden
+  byId('layout-tools').hidden = !code.hidden
+  byId('wire').hidden = !wire
+  byId('wire-download').hidden = !wire
+  byId('standalone').hidden = wire
+  byId('rotation').hidden = !mock
+  byId('golden').hidden = !split
+  byId('golden').setAttribute('aria-pressed', show)
+  byId('ratios').hidden = !show || !code.hidden
+  byId('compare').hidden = stacked
+  byId('compare').textContent = compare ? 'Restore golden ratio' : 'Compare 50/50'
+  byId('proportions').textContent = stacked ? 'Single column' : ratio
+  byId('explanation').textContent = stacked
+    ? 'The split returns above ' + stack + ' px. Try a desktop mockup.'
+    : compare ? 'Both columns now have the same width.' : 'The wider column is 1.618 times the narrower one, excluding the gap.'
+  scene.dataset.view = mode
+  scene.dataset.device = size
+  scene.style.setProperty('--ens-screen-w', width + 'px')
+  if (mock) {
+    const desktop = size === 'auto'
+    const height = desktop ? 740 : size === '768' ? 1024 : 812
+    const scale = Math.min(canvas.clientWidth / (width + 60), canvas.clientHeight / (height + (desktop ? 208 : 60))) * .87
+    scene.style.setProperty('--ens-screen-h', height + 'px')
+    scene.style.setProperty('--ens-scale', scale)
+  }
+  if (svgUrl) URL.revokeObjectURL(svgUrl)
+  svgUrl = null
+  if (wire) {
+    const name = active.textContent.trim()
+    const svg = drawWireframe(layout, name, width, stacked, split, show, compare)
+    svgUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
+    byId('blueprint').alt = name + ' wireframe, ' + width + ' pixels wide' + (show && !stacked ? ', ' + ratio : '')
+    byId('blueprint').src = svgUrl
+    byId('wire-download').href = svgUrl
+    byId('wire-download').download = 'ensemble-' + layout + '-' + width + '.svg'
+  }
+  syncFrame()
+}
+
+function update() {
+  refresh()
+  if (location.protocol === 'file:') return
+  const url = new URL(location.href)
+  const query = settings()
+  for (const key of ['view','width','guides','compare']) {
+    if (query.has(key)) url.searchParams.set(key, query.get(key))
+    else url.searchParams.delete(key)
+  }
+  history.replaceState(history.state, '', url)
+}
 
 function choose() {
-  const active = choices.find(link => link.hash === location.hash) || choices[0]
+  active = choices.find(link => link.hash === location.hash) || choices[0]
   for (const link of choices) link.removeAttribute('aria-current')
   active.setAttribute('aria-current', 'page')
   const id = active.dataset.layout
@@ -2436,30 +3208,27 @@ function choose() {
   byId('download').href = './layouts/' + id + '.tsx'
   byId('layout-source').textContent = byId('source-' + id).content.textContent
   code.querySelector('pre').scrollTop = 0
+  byId('wire').scrollTop = 0
   code.querySelector('.ens-hint').textContent = ''
   document.querySelector('.ens-context label').hidden = true
-  if (frame.dataset.id === id) return
-  frame.dataset.id = id
-  frame.title = active.textContent + ' preview'
-  frame.src = previewLink(id)
-  byId('standalone').href = frame.src
-}
-function setCode(show) {
-  code.hidden = !show
-  frame.hidden = show
-  controls.hidden = show
-  byId('standalone').hidden = show
-  byId('view-code').setAttribute('aria-pressed', String(show))
-  byId('view-preview').setAttribute('aria-pressed', String(!show))
-}
-byId('view-code').onclick = () => setCode(true)
-byId('view-preview').onclick = () => setCode(false)
-for (const button of widths) {
-  button.onclick = () => {
-    frame.style.width = button.dataset.width === 'auto' ? '100%' : button.dataset.width + 'px'
-    for (const item of widths) item.setAttribute('aria-pressed', String(item === button))
+  if (frame.dataset.id !== id) {
+    frame.dataset.id = id
+    frame.title = active.textContent + ' preview'
+    frame.src = previewLink(id)
   }
+  refresh()
 }
+
+for (const button of modes) button.onclick = () => { mode = button.dataset.mode; update() }
+for (const button of widths) button.onclick = () => { device = button.dataset.width; update() }
+byId('golden').onclick = () => { guides = !guides; equal = false; update() }
+byId('compare').onclick = () => { equal = !equal; update() }
+turn.oninput = rotate
+byId('reset-turn').onclick = () => { turn.value = turn.defaultValue; rotate() }
 window.addEventListener('hashchange', choose)
+frame.addEventListener('load', syncFrame)
+new MutationObserver(refresh).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] })
+new ResizeObserver(refresh).observe(canvas)
+rotate()
 choose()
 </script></body></html>

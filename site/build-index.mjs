@@ -41,6 +41,12 @@ const entries = [
       url: homepage + 'patterns#' + id, files,
     }
   }),
+  {
+    id: 'guide/composition', kind: 'guide', name: 'Golden ratio, wireframes and 3D mockups',
+    description: 'Pair --ens-golden-track with 1fr for a 61.8% and 38.2% split after gaps. Stack columns when content needs the space. Edition and Analytics put the wide column first. Journal and Inbox reverse it. Export wireframes as SVG and try a live screen in the desktop, tablet or phone mockup.',
+    url: homepage + 'layouts?guides=1#edition',
+    code: '.composition { display: grid; grid-template-columns: minmax(0, var(--ens-golden-track, 1.618034fr)) minmax(0, 1fr); gap: var(--ens-pad); }\n@media (max-width: 760px) { .composition { grid-template-columns: 1fr; } }',
+  },
   { id: 'guide/setup', kind: 'guide', name: 'Install and use Ensemble UI', description: starter, url: homepage + 'catalog#guide' },
   { id: 'guide/tokens', kind: 'guide', name: 'Theme tokens', description: tokens, code: themeRules, url: homepage + 'catalog#tokens' },
 ]
@@ -57,6 +63,7 @@ ${starter}
 
 - [Controls](${homepage}catalog): ${examples.map(e => e.name).join(', ')}.
 - [Layouts](${homepage}layouts): ${layouts.map(l => l.name).join(', ')}.
+- [Golden ratio](${homepage}layouts?guides=1#edition): compare asymmetric and equal columns. [Wireframes](${homepage}layouts?view=wireframe#journal) export as SVG. [3D mockups](${homepage}layouts?view=mockup#edition) show live screens.
 - [Patterns](${homepage}patterns): load only the selected source and its listed dependencies.
 - [Theme](${homepage}catalog#tokens): ${tokens}
 - [Catalog index](${homepage}agents-index.json): IDs, examples, source paths relative to ${homepage} and SHA-256 digests.
