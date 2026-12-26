@@ -4,7 +4,10 @@ import { resolve, sep } from 'node:path'
 
 const root = resolve('docs')
 export const server = createServer(async (req, res) => {
-  const path = resolve(root, '.' + new URL(req.url, 'http://localhost').pathname)
+  const pathname = new URL(req.url, 'http://localhost').pathname
+  // Mirror the file resolution used by GitHub Pages, including /patterns and /layouts.
+  const file = pathname === '/' ? '/index.html' : /\.[^/]+$/.test(pathname) ? pathname : pathname + '.html'
+  const path = resolve(root, '.' + file)
   if (!path.startsWith(root + sep)) return res.writeHead(404).end()
   try {
     const data = await readFile(path)

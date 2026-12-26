@@ -10,15 +10,15 @@ function referenceText(group, forAgent) {
     const name = doc.querySelector('h2').textContent
     const selected = doc.querySelector('[role=tab][aria-selected=true]').textContent
     const api = [...doc.querySelectorAll('[role=tabpanel]:last-of-type p')].map(p => p.textContent)
-    parts.push(name + ' · ' + base + 'catalog.html#' + name, doc.querySelector('p').textContent, ...api)
+    parts.push(name + ' · ' + base + 'catalog#' + name, doc.querySelector('p').textContent, ...api)
     if (selected !== 'HTML') parts.push(byId(name + '-react'))
     if (selected !== 'React') parts.push('Wrap in .ens, import ensemble-ui/style.css and call mount(root) from ensemble-ui.', byId(name + '-html'))
   } else if (kind === 'pattern') {
-    parts.push(byId('name') + ' · ' + base + 'patterns.html' + location.hash, byId('info'),
+    parts.push(byId('name') + ' · ' + base + 'patterns' + location.hash, byId('info'),
       byId('pattern-files'), 'Licenses: ' + base + 'patterns/LICENSES.txt')
   } else {
     const link = document.querySelector('[data-layout][aria-current]')
-    parts.push(link.textContent.trim() + ' · ' + base + 'layouts.html' + link.hash,
+    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + link.hash,
       byId('description'), byId('layout-source'))
   }
   if (kind !== 'pattern') parts.splice(1, 0, 'Install with npm install github:KryssNa/ensemble-ui.')

@@ -21,11 +21,11 @@ const entries = [
   ...examples.map((item) => ({
     id: 'component/' + item.name.toLowerCase(), kind: 'component', name: item.name,
     description: item.group + '. ' + item.note + ' ' + api[item.name].join('. '),
-    url: homepage + 'catalog.html#' + item.name, code: reactExample(item), html: item.markup,
+    url: homepage + 'catalog#' + item.name, code: reactExample(item), html: item.markup,
   })),
   ...layouts.map(({ id, name, description }) => ({
     id: 'layout/' + id, kind: 'layout', name, description: description + ' React with local sample data.',
-    url: homepage + 'layouts.html#' + id, files: [file('layouts/' + id + '.tsx')],
+    url: homepage + 'layouts#' + id, files: [file('layouts/' + id + '.tsx')],
   })),
   ...patterns.map(([filename, name, group]) => {
     const id = filename.split('.')[0]
@@ -38,11 +38,11 @@ const entries = [
     return {
       id: 'pattern/' + id, kind: 'pattern', name,
       description: group + ' · ' + type + (needs.length ? ' with ' + needs.join(' and ') : '') + '.',
-      url: homepage + 'patterns.html#' + id, files,
+      url: homepage + 'patterns#' + id, files,
     }
   }),
-  { id: 'guide/setup', kind: 'guide', name: 'Install and use Ensemble UI', description: starter, url: homepage + 'catalog.html#guide' },
-  { id: 'guide/tokens', kind: 'guide', name: 'Theme tokens', description: tokens, code: themeRules, url: homepage + 'catalog.html#tokens' },
+  { id: 'guide/setup', kind: 'guide', name: 'Install and use Ensemble UI', description: starter, url: homepage + 'catalog#guide' },
+  { id: 'guide/tokens', kind: 'guide', name: 'Theme tokens', description: tokens, code: themeRules, url: homepage + 'catalog#tokens' },
 ]
 if (new Set(entries.map(e => e.id)).size !== entries.length) throw Error('Duplicate catalog ID')
 write('agents-index.json', JSON.stringify({ version, entries }, null, 2) + '\n')
@@ -55,12 +55,12 @@ ${starter}
 
 ## Library
 
-- [Controls](${homepage}catalog.html): ${examples.map(e => e.name).join(', ')}.
-- [Layouts](${homepage}layouts.html): ${layouts.map(l => l.name).join(', ')}.
-- [Patterns](${homepage}patterns.html): load only the selected source and its listed dependencies.
-- [Theme](${homepage}catalog.html#tokens): ${tokens}
+- [Controls](${homepage}catalog): ${examples.map(e => e.name).join(', ')}.
+- [Layouts](${homepage}layouts): ${layouts.map(l => l.name).join(', ')}.
+- [Patterns](${homepage}patterns): load only the selected source and its listed dependencies.
+- [Theme](${homepage}catalog#tokens): ${tokens}
 - [Catalog index](${homepage}agents-index.json): IDs, examples, source paths relative to ${homepage} and SHA-256 digests.
-- [MCP setup](${homepage}agents.html): search_ensemble and get_ensemble.
+- [MCP setup](${homepage}agents): search_ensemble and get_ensemble.
 - [Licenses](${homepage}patterns/LICENSES.txt): retain applicable notices.
 `
 write('llms.txt', reference)

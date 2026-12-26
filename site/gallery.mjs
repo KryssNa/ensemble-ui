@@ -84,7 +84,8 @@ ${rail('patterns', version)}
 <script>(()=>{${runtime}
 mount()
 })()</script>
-<script>${read('site/theme.js')}
+<script>${read('site/routes.js')}
+${read('site/theme.js')}
 ${read('site/context.js')}
 ${read('site/gallery.js')}</script></body></html>`
 writeFileSync(new URL('../docs/patterns.html', import.meta.url), html)

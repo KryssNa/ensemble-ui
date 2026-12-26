@@ -1,18 +1,18 @@
 # Ensemble UI
 
-[Homepage](https://kryssna.github.io/ensemble-ui/) · [Interactive catalog](https://kryssna.github.io/ensemble-ui/catalog.html) · [75 interactive patterns](https://kryssna.github.io/ensemble-ui/patterns.html) · [Layouts](https://kryssna.github.io/ensemble-ui/layouts.html) · [Agents and MCP](https://kryssna.github.io/ensemble-ui/agents.html) · [Start with the new overlays](https://kryssna.github.io/ensemble-ui/catalog.html#Popover)
+[Homepage](https://kryssna.github.io/ensemble-ui/) · [Interactive catalog](https://kryssna.github.io/ensemble-ui/catalog) · [75 interactive patterns](https://kryssna.github.io/ensemble-ui/patterns) · [Layouts](https://kryssna.github.io/ensemble-ui/layouts) · [Agents and MCP](https://kryssna.github.io/ensemble-ui/agents) · [Start with the new overlays](https://kryssna.github.io/ensemble-ui/catalog#Popover)
 
 19 reusable controls and a Theme wrapper for React 18, React 19, Next.js and plain HTML. One scoped stylesheet powers every example. React is an optional peer. The HTML entry has no runtime dependencies.
 
-**[Open the offline catalog](docs/catalog.html)** by downloading the file and opening it in your browser. GitHub shows the HTML source. Press `/` to search, filter by category and use **Code** on any card to switch between React, HTML and API details. **Get started** includes setup and license notices. **Tokens** lists the theme variables.
+For offline use, download the source archive and open `docs/catalog.html` in your browser. Press `/` to search, filter by category and use **Code** on any card to switch between React, HTML and API details. **Get started** includes setup and license notices. **Tokens** lists the theme variables.
 
 ## Layouts
 
-[Try the four layouts](https://kryssna.github.io/ensemble-ui/layouts.html) at full width, tablet or phone size. Inspect a chart, move a task, reply to a thread or update selected customers. Each layout is one React TSX file with scoped styles and sample data. Preview sizes and theme changes preserve the current state. Changing layouts resets it. Choose **Code** to copy or download the file. Use **Open preview** for a separate tab.
+[Try the four layouts](https://kryssna.github.io/ensemble-ui/layouts) at full width, tablet or phone size. Inspect a chart, move a task, reply to a thread or update selected customers. Each layout is one React TSX file with scoped styles and sample data. Preview sizes and theme changes preserve the current state. Changing layouts resets it. Choose **Code** to copy or download the file. Use **Open preview** for a separate tab.
 
 ## Agent integration
 
-Use **Copy for LLMs** to get a reference with source and API notes. **Copy for agents** adds integration steps and checks. In the component catalog, select React or HTML to limit the snippet to that format. The API tab includes both. On the [Agents page](https://kryssna.github.io/ensemble-ui/agents.html), the buttons copy the library-wide [reference](https://kryssna.github.io/ensemble-ui/llms.txt) and [project guide](https://kryssna.github.io/ensemble-ui/AGENTS.md).
+Use **Copy for LLMs** to get a reference with source and API notes. **Copy for agents** adds integration steps and checks. In the component catalog, select React or HTML to limit the snippet to that format. The API tab includes both. On the [Agents page](https://kryssna.github.io/ensemble-ui/agents), the buttons copy the library-wide [reference](https://kryssna.github.io/ensemble-ui/llms.txt) and [project guide](https://kryssna.github.io/ensemble-ui/AGENTS.md).
 
 The optional read-only MCP server runs locally over stdio with Node 22.14+ or 24. Copy the configuration on the Agents page or use this command from a source checkout.
 
@@ -26,7 +26,7 @@ node bin/ensemble-ui-mcp.mjs
 
 ## Patterns
 
-Open [Patterns](https://kryssna.github.io/ensemble-ui/patterns.html) to try full scenes and compositions. Select a card to run one example. Choose **Code** for its source and dependencies. When a pattern uses the shared artwork helper, download **art.ts** beside the TSX file. The two standalone HTML examples open directly. Serve the gallery over HTTP for source viewing and clipboard support.
+Open [Patterns](https://kryssna.github.io/ensemble-ui/patterns) to try full scenes and compositions. Select a card to run one example. Choose **Code** for its source and dependencies. When a pattern uses the shared artwork helper, download **art.ts** beside the TSX file. The two standalone HTML examples open directly. Serve the gallery over HTTP for source viewing and clipboard support.
 
 The npm entry points and the controls catalog do not import preview code. Each scene runs in its own restricted frame. Opening a new scene or closing the viewer disposes of the previous frame. WebGL patterns require a compatible browser. Calls, commerce, messaging and account actions demonstrate local UI only. Media pickers accept files from your device.
 
@@ -87,7 +87,7 @@ This example keeps the preference in memory. Connect storage or an API in the ho
 
 ## Plain HTML
 
-Try [examples/index.html](examples/index.html) for a working page. Keep [style.css](src/style.css), [overlays.css](src/overlays.css), [scrollbars.css](src/scrollbars.css), [kit.js](src/kit.js) and [overlays.js](src/overlays.js) together with the [upstream notice](THIRD_PARTY.md) and [license](LICENSE). Serve the page on localhost or HTTPS for ES modules. This setup loads the controls once.
+Open `index.html` in [examples](examples/) for a working page. Keep [style.css](src/style.css), [overlays.css](src/overlays.css), [scrollbars.css](src/scrollbars.css), [kit.js](src/kit.js) and [overlays.js](src/overlays.js) together with the [upstream notice](THIRD_PARTY.md) and [license](LICENSE). Serve the page on localhost or HTTPS for ES modules. This setup loads the controls once.
 
 ```html
 <link rel="stylesheet" href="./src/style.css">
@@ -109,10 +109,10 @@ The new controls use the native Popover API in current browsers. The same positi
 
 | Component | Behavior |
 | --- | --- |
-| [Popover](https://kryssna.github.io/ensemble-ui/catalog.html#Popover) | Keep settings near their trigger. Escape restores focus. A click outside dismisses the panel without redirecting focus. |
-| [Dropdown](https://kryssna.github.io/ensemble-ui/catalog.html#Dropdown) | Use arrows, Home, End or type to find an enabled item. In React pass `onSelect`. HTML emits `ens:select` with `detail.value`. Add `data-ens-label` to the text span to update a native trigger label. |
-| [Tooltip](https://kryssna.github.io/ensemble-ui/catalog.html#Tooltip) | Name the button and supply a separate hint. Hover or focus shows the hint. Escape hides it. A tap activates the button. |
-| [Toast](https://kryssna.github.io/ensemble-ui/catalog.html#Toast) | Queue a confirmation with a five-second default duration. Hover or focus pauses the timer. Attach an action with `action` and `onAction` or listen for `ens:action` on the HTML trigger. Toasts with actions persist. |
+| [Popover](https://kryssna.github.io/ensemble-ui/catalog#Popover) | Keep settings near their trigger. Escape restores focus. A click outside dismisses the panel without redirecting focus. |
+| [Dropdown](https://kryssna.github.io/ensemble-ui/catalog#Dropdown) | Use arrows, Home, End or type to find an enabled item. In React pass `onSelect`. HTML emits `ens:select` with `detail.value`. Add `data-ens-label` to the text span to update a native trigger label. |
+| [Tooltip](https://kryssna.github.io/ensemble-ui/catalog#Tooltip) | Name the button and supply a separate hint. Hover or focus shows the hint. Escape hides it. A tap activates the button. |
+| [Toast](https://kryssna.github.io/ensemble-ui/catalog#Toast) | Queue a confirmation with a five-second default duration. Hover or focus pauses the timer. Attach an action with `action` and `onAction` or listen for `ens:action` on the HTML trigger. Toasts with actions persist. |
 
 ## Customize a theme
 

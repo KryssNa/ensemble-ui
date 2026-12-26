@@ -27,12 +27,12 @@ function Search() {
   const entries = [
     ...examples,
     { name: 'Theme', group: 'Tokens' },
-    ...layouts.map(({ id, name }) => ({ name, group: 'Layouts', href: './layouts.html#' + id })),
-    { name: 'Agents', group: 'MCP · LLMs', href: './agents.html' },
+    ...layouts.map(({ id, name }) => ({ name, group: 'Layouts', href: './layouts#' + id })),
+    { name: 'Agents', group: 'MCP · LLMs', href: './agents' },
     ...patterns.map(([file, name, group]) => ({ name, group: 'Patterns · ' + group, file })),
   ]
   return (
-    <form className="ens-finder" action="./catalog.html#components" role="search">
+    <form className="ens-finder" action="./catalog#components" role="search">
       <Icon name="search" />
       <input
         type="text"
@@ -58,8 +58,8 @@ function Search() {
               key={file || href || name}
               href={href || (
                 file
-                  ? './patterns.html#' + file.split('.')[0]
-                  : './catalog.html#' + (name === 'Theme' ? 'tokens' : name)
+                  ? './patterns#' + file.split('.')[0]
+                  : './catalog#' + (name === 'Theme' ? 'tokens' : name)
               )}
               id={'option-' + (file || href?.split('#').pop() || name)}
               role="option"
@@ -162,7 +162,7 @@ function Home() {
       <section className="ens-feature ens-picks" aria-labelledby="patterns">
         <div className="ens-titlebar">
           <h2 id="patterns">Featured patterns</h2>
-          <a href="./patterns.html">
+          <a href="./patterns">
             All {patterns.length} <Icon name="arrow" />
           </a>
         </div>
@@ -170,7 +170,7 @@ function Home() {
           {[3, 7, 67, 57].map((id) => {
             const [file, name] = patterns[id - 1]
             return (
-              <a className="ens-pick" key={file} href={'./patterns.html#' + file.split('.')[0]}>
+              <a className="ens-pick" key={file} href={'./patterns#' + file.split('.')[0]}>
                 <img
                   src={
                     'data:image/webp;base64,' +
@@ -192,7 +192,7 @@ function Home() {
       <section className="ens-feature" aria-labelledby="overlays">
         <div className="ens-titlebar">
           <h2 id="overlays">Overlays</h2>
-          <a href="./catalog.html#components">
+          <a href="./catalog#components">
             All components <Icon name="arrow" />
           </a>
         </div>
@@ -200,7 +200,7 @@ function Home() {
           {featured.map(({ name, markup }) => (
             <article key={name} className="ens-demo">
               <div className="ens-face" dangerouslySetInnerHTML={{ __html: markup }} />
-              <a href={'./catalog.html#' + name}>
+              <a href={'./catalog#' + name}>
                 {name}
                 <Icon name="link" />
               </a>
@@ -236,7 +236,8 @@ ${renderToStaticMarkup(<Home />)}
 ${runtime}
 mount()
 })()</script>
-<script>${read('theme.js')}
+<script>${read('routes.js')}
+${read('theme.js')}
 ${read('home.js')}</script>
 </body>
 </html>

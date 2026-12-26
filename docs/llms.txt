@@ -8,10 +8,10 @@ HTML: wrap controls in <div class="ens" data-theme="dark">. Import { mount } fro
 
 ## Library
 
-- [Controls](https://kryssna.github.io/ensemble-ui/catalog.html): Popover, Dropdown, Tooltip, Toast, TrackCard, CopyButton, Tabs, Switch, LikeButton, Button, Field, FAQ, Dialog, UndoRow, Notice, EmptyState, Status, Progress, Skeleton.
-- [Layouts](https://kryssna.github.io/ensemble-ui/layouts.html): Analytics, Projects, Inbox, Customers.
-- [Patterns](https://kryssna.github.io/ensemble-ui/patterns.html): load only the selected source and its listed dependencies.
-- [Theme](https://kryssna.github.io/ensemble-ui/catalog.html#tokens): Use the --ens-* CSS variables on the .ens wrapper. Override only the tokens you need. Keep focus visible and respect reduced motion.
+- [Controls](https://kryssna.github.io/ensemble-ui/catalog): Popover, Dropdown, Tooltip, Toast, TrackCard, CopyButton, Tabs, Switch, LikeButton, Button, Field, FAQ, Dialog, UndoRow, Notice, EmptyState, Status, Progress, Skeleton.
+- [Layouts](https://kryssna.github.io/ensemble-ui/layouts): Analytics, Projects, Inbox, Customers.
+- [Patterns](https://kryssna.github.io/ensemble-ui/patterns): load only the selected source and its listed dependencies.
+- [Theme](https://kryssna.github.io/ensemble-ui/catalog#tokens): Use the --ens-* CSS variables on the .ens wrapper. Override only the tokens you need. Keep focus visible and respect reduced motion.
 - [Catalog index](https://kryssna.github.io/ensemble-ui/agents-index.json): IDs, examples, source paths relative to https://kryssna.github.io/ensemble-ui/ and SHA-256 digests.
-- [MCP setup](https://kryssna.github.io/ensemble-ui/agents.html): search_ensemble and get_ensemble.
+- [MCP setup](https://kryssna.github.io/ensemble-ui/agents): search_ensemble and get_ensemble.
 - [Licenses](https://kryssna.github.io/ensemble-ui/patterns/LICENSES.txt): retain applicable notices.

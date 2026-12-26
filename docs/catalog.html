@@ -669,13 +669,13 @@ body.ens {
 <div id="components"></div>
 <header class="ens-top">
     <nav class="ens-rail ens-shortcuts" aria-label="Main">
-      <a class="brand" href="./index.html"><span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>Ensemble UI<span class="version">v0.2.0</span></a>
+      <a class="brand" href="./"><span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>Ensemble UI<span class="version">v0.2.0</span></a>
       <div class="nav-tabs">
-        <a href="./index.html" class="nav-item nav-home" aria-label="Overview"><svg class="ens-rail-home" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2Z"/></svg><span>Overview</span></a>
-        <a href="./catalog.html#components" class="nav-item nav-components" aria-label="Components" aria-current="page"><svg class="ens-rail-components" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Components</span></a>
-        <a href="./patterns.html" class="nav-item nav-patterns" aria-label="Patterns"><svg class="ens-rail-patterns" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Patterns</span></a>
-        <a href="./layouts.html" class="nav-item nav-layouts" aria-label="Layouts"><svg class="ens-rail-layouts" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M10 9v11"/></svg><span>Layouts</span></a>
-        <a href="./agents.html" class="nav-item nav-agents" aria-label="Agents"><svg class="ens-rail-agents" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4ZM12 7V3M8 12v3m8-3v3"/></svg><span>Agents</span></a>
+        <a href="./" class="nav-item nav-home" aria-label="Overview"><svg class="ens-rail-home" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v9q0 2-2 2h-4v-7H9v7H5q-2 0-2-2Z"/></svg><span>Overview</span></a>
+        <a href="./catalog#components" class="nav-item nav-components" aria-label="Components" aria-current="page"><svg class="ens-rail-components" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Components</span></a>
+        <a href="./patterns" class="nav-item nav-patterns" aria-label="Patterns"><svg class="ens-rail-patterns" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Patterns</span></a>
+        <a href="./layouts" class="nav-item nav-layouts" aria-label="Layouts"><svg class="ens-rail-layouts" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 9h18M10 9v11"/></svg><span>Layouts</span></a>
+        <a href="./agents" class="nav-item nav-agents" aria-label="Agents"><svg class="ens-rail-agents" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4ZM12 7V3M8 12v3m8-3v3"/></svg><span>Agents</span></a>
         <button type="button" data-ens="open" aria-controls="tokens" class="nav-item nav-tokens" aria-label="Tokens"><svg class="ens-rail-tokens" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10"/></svg><span>Tokens</span></button>
       </div>
       <div class="nav-actions">
@@ -698,7 +698,7 @@ body.ens {
         <button class="utility" data-view="list" title="List view" aria-label="List view" aria-pressed="false"><svg class="icon icon-list" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11"/></svg></button>
       </div>
     </div>
-    <a class="gallery-link" href="./patterns.html"><span>Patterns</span> Explore 75 interactive examples <svg class="icon icon-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    <a class="gallery-link" href="./patterns"><span>Patterns</span> Explore 75 interactive examples <svg class="icon icon-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
     <div class="grid"><article class="entry" data-group="Overlays" id="Popover" aria-labelledby="Popover-title">
     <div class="preview"><div class="sample"><span class="ens-anchor">
   <button type="button" class="ens-btn" data-ens="popover" aria-expanded="false" aria-controls="display-options">
@@ -3479,6 +3479,26 @@ function mount(root = document) {
   return unmount
 }
 
+// Pages serves extensionless URLs. A downloaded site still needs the actual files.
+function pageLink(path) {
+  if (location.protocol !== 'file:') return path
+  return path.replace(/^\.\/([^?#]*)/, (_, name) => './' + (name || 'index') + '.html')
+}
+
+if (location.protocol === 'file:') {
+  for (const element of document.querySelectorAll('a[href^="./"],form[action^="./"]')) {
+    const attr = element.tagName === 'A' ? 'href' : 'action'
+    const value = element.getAttribute(attr)
+    if (/^\.\/(?:catalog|patterns|layouts|agents)?(?:[?#]|$)/.test(value)) {
+      element.setAttribute(attr, pageLink(value))
+    }
+  }
+} else if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('.html')) {
+  const url = new URL(location.href)
+  url.pathname = url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '')
+  history.replaceState(history.state, '', url)
+}
+
 mount()
 const find = (id) => document.getElementById(id)
 const filters = [...document.querySelectorAll('[data-filter]')]
@@ -3679,15 +3699,15 @@ function referenceText(group, forAgent) {
     const name = doc.querySelector('h2').textContent
     const selected = doc.querySelector('[role=tab][aria-selected=true]').textContent
     const api = [...doc.querySelectorAll('[role=tabpanel]:last-of-type p')].map(p => p.textContent)
-    parts.push(name + ' · ' + base + 'catalog.html#' + name, doc.querySelector('p').textContent, ...api)
+    parts.push(name + ' · ' + base + 'catalog#' + name, doc.querySelector('p').textContent, ...api)
     if (selected !== 'HTML') parts.push(byId(name + '-react'))
     if (selected !== 'React') parts.push('Wrap in .ens, import ensemble-ui/style.css and call mount(root) from ensemble-ui.', byId(name + '-html'))
   } else if (kind === 'pattern') {
-    parts.push(byId('name') + ' · ' + base + 'patterns.html' + location.hash, byId('info'),
+    parts.push(byId('name') + ' · ' + base + 'patterns' + location.hash, byId('info'),
       byId('pattern-files'), 'Licenses: ' + base + 'patterns/LICENSES.txt')
   } else {
     const link = document.querySelector('[data-layout][aria-current]')
-    parts.push(link.textContent.trim() + ' · ' + base + 'layouts.html' + link.hash,
+    parts.push(link.textContent.trim() + ' · ' + base + 'layouts' + link.hash,
       byId('description'), byId('layout-source'))
   }
   if (kind !== 'pattern') parts.splice(1, 0, 'Install with npm install github:KryssNa/ensemble-ui.')

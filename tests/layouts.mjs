@@ -35,10 +35,10 @@ try {
     if (issues.length) errors.push([label, issues])
   }
   const axe = { path: require.resolve('axe-core/axe.min.js') }
-  await p.goto(base + 'index.html')
+  await p.goto(base)
   await at('[name=q]').fill('analytics')
   await p.keyboard.press('Enter')
-  await p.waitForURL(/layouts\.html#analytics/)
+  await p.waitForURL(/layouts#analytics/)
   await p.addScriptTag(axe)
   for (const id of ['analytics','projects','inbox','customers']) {
     await changeWidth(1440)
@@ -58,7 +58,7 @@ try {
       }
     }
     await changeWidth(1440)
-    assert.ok((await at('#standalone').getAttribute('href')).endsWith('/' + id + '.html?light'))
+    assert.ok((await at('#standalone').getAttribute('href')).endsWith('/' + id + '?light'))
     const source = await readFile('docs/layouts/' + id + '.tsx', 'utf8')
     const text = await copy(at('[data-context=llm]'), /ensemble-ui\/react/)
     assert.ok(text.includes(source))
@@ -108,7 +108,7 @@ try {
       await frame.locator('tbody').getByText('Active').waitFor()
     }
   }
-  await p.goto(base + 'agents.html')
+  await p.goto(base + 'agents')
   await p.addScriptTag(axe)
   for (const width of [1440,390,320]) {
     await changeWidth(width)
@@ -120,14 +120,14 @@ try {
   }
   assert.equal(JSON.parse(await copy(at('[data-source=config]'), /mcpServers/)).mcpServers['ensemble-ui'].command, 'npx')
   await changeWidth(1440)
-  await p.goto(base + 'catalog.html#Popover')
+  await p.goto(base + 'catalog#Popover')
   await at('#Popover .inspect').click()
   await copy(at('#Popover [data-context=llm]'), /<Popover/)
   await at('#Popover-choice-1').click()
   const html = await copy(at('#Popover [data-context=agent]'), /data-ens="popover"/)
   assert.doesNotMatch(html, /<Popover/)
   assert.match(html, /nonmodal/)
-  await p.goto(base + 'patterns.html#01-cloth-card')
+  await p.goto(base + 'patterns#01-cloth-card')
   await at('#source').click()
   const files = await copy(at('#code [data-context=agent]'), /01-cloth-card\.tsx/)
   assert.ok(files.includes(await readFile('docs/patterns/source/art.ts', 'utf8')))

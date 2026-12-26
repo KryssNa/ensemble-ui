@@ -172,6 +172,7 @@ for (const { id, name } of JSON.parse(read('site/layouts.json'))) {
 ${style}
 body.ens{margin:0;background:var(--ens-bg)}
 </style></head><body class="ens"><div id="preview"></div>
-<script src="../patterns/assets/runtime.js"></script><script>${code}</script></body></html>`
+<script src="../patterns/assets/runtime.js"></script><script>${read('site/routes.js')}
+${code}</script></body></html>`
   writeFileSync(join(layouts, id + '.html'), html)
 }

@@ -96,7 +96,7 @@ function setMode(code, play = false) {
   frame.title = el('name').textContent
   frame.setAttribute('sandbox', 'allow-scripts')
   frame.referrerPolicy = 'no-referrer'
-  frame.src = './patterns/assets/' + current.dataset.file.slice(0, 2) + '.html'
+  frame.src = pageLink('./patterns/assets/' + current.dataset.file.slice(0, 2))
   live.append(frame)
 }
 async function readSource() {
@@ -104,20 +104,24 @@ async function readSource() {
   const request = (activeRequest = new AbortController())
   const button = el('code').querySelector('.ens-copy')
   const message = el('code').querySelector('.manual')
-  const url = './patterns/source/' + file.value
+  const sourceUrl = name => {
+    const path = './patterns/source/' + name
+    return name.endsWith('.html') ? pageLink(path.slice(0, -5)) : path
+  }
   const context = [...el('code').querySelectorAll('[data-context]')]
   const sourceFiles = [...file.options].map(option => option.value)
   el('pattern-files').textContent = ''
   for (const item of context) item.disabled = true
   el('code').querySelector('.ens-context label').hidden = true
-  el('download').href = url
+  el('download').href = sourceUrl(file.value)
+  el('download').download = file.value
   message.textContent = ''
   el('snippet').textContent = ''
   button.disabled = true
   delete button.dataset.result
   try {
     const files = await Promise.allSettled(sourceFiles.map(async name => {
-      const response = await fetch('./patterns/source/' + name, { signal: request.signal })
+      const response = await fetch(sourceUrl(name), { signal: request.signal })
       if (!response.ok) throw Error('Unavailable')
       return response.text()
     }))

@@ -43,17 +43,17 @@ export function rail(active, version) {
     return `<a href="${href}" ${attrs}${active === name ? ' aria-current="page"' : ''}>${content}</a>`
   }
   const guide =
-    active === 'components' ? 'href="#guide" aria-controls="guide"' : 'href="./catalog.html#guide"'
+    active === 'components' ? 'href="#guide" aria-controls="guide"' : 'href="./catalog#guide"'
   return `<header class="ens-top">
     <nav class="ens-rail ens-shortcuts" aria-label="Main">
-      <a class="brand" href="./index.html"><span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>Ensemble UI<span class="version">v${version}</span></a>
+      <a class="brand" href="./"><span class="ens-mark" aria-hidden="true"><b></b><b></b><b></b></span>Ensemble UI<span class="version">v${version}</span></a>
       <div class="nav-tabs">
-        ${item('home', 'Overview', './index.html')}
-        ${item('components', 'Components', './catalog.html#components')}
-        ${item('patterns', 'Patterns', './patterns.html')}
-        ${item('layouts', 'Layouts', './layouts.html')}
-        ${item('agents', 'Agents', './agents.html')}
-        ${item('tokens', 'Tokens', './catalog.html#tokens')}
+        ${item('home', 'Overview', './')}
+        ${item('components', 'Components', './catalog#components')}
+        ${item('patterns', 'Patterns', './patterns')}
+        ${item('layouts', 'Layouts', './layouts')}
+        ${item('agents', 'Agents', './agents')}
+        ${item('tokens', 'Tokens', './catalog#tokens')}
       </div>
       <div class="nav-actions">
         <a class="nav-icon" href="https://github.com/KryssNa/ensemble-ui" aria-label="GitHub" title="GitHub">${icon('github')}</a>

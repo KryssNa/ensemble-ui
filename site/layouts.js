@@ -5,8 +5,12 @@ const frame = byId('frame')
 const code = byId('layout-code')
 const controls = document.querySelector('.ens-devices')
 
+function previewLink(id) {
+  return pageLink('./layouts/' + id) + '?' + document.body.dataset.theme
+}
+
 function updateTheme() {
-  byId('standalone').href = './layouts/' + frame.dataset.id + '.html?' + document.body.dataset.theme
+  byId('standalone').href = previewLink(frame.dataset.id)
   frame.contentWindow.postMessage({ theme: document.body.dataset.theme }, '*')
 }
 frame.addEventListener('load', updateTheme)
@@ -27,7 +31,7 @@ function choose() {
   if (frame.dataset.id === id) return
   frame.dataset.id = id
   frame.title = active.textContent + ' preview'
-  frame.src = './layouts/' + id + '.html?' + document.body.dataset.theme
+  frame.src = previewLink(id)
   byId('standalone').href = frame.src
 }
 function setCode(show) {

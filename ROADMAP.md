@@ -1,10 +1,10 @@
 # Ensemble UI roadmap
 
-Version 0.2.0 ships the first four controls. All 75 examples are available as [optional patterns](https://kryssna.github.io/ensemble-ui/patterns.html). Forms and navigation are next for the shared library. Row numbers refer to the [Cue inventory](INVENTORY.md#examples).
+Version 0.2.0 ships the first four controls. All 75 examples are available as [optional patterns](https://kryssna.github.io/ensemble-ui/patterns). Forms and navigation are next for the shared library. Row numbers refer to the [Cue inventory](INVENTORY.md#examples).
 
 ## Phase 1 · Overlays and feedback · Released in 0.2.0
 
-Try [the live catalog](https://kryssna.github.io/ensemble-ui/catalog.html#Popover). The dropdown example changes the sort order label. A host application supplies its own menu actions.
+Try [the live catalog](https://kryssna.github.io/ensemble-ui/catalog#Popover). The dropdown example changes the sort order label. A host application supplies its own menu actions.
 
 | Build in order | First use | Acceptance check |
 | --- | --- | --- |

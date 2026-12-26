@@ -4,7 +4,7 @@ Version 0.2.0 · A personal convention for compact, accessible web interfaces.
 
 ## How to choose
 
-1. Search the [catalog](docs/catalog.html) for the user action. Look for a control that already handles its interaction and focus behavior.
+1. Search the [catalog](https://kryssna.github.io/ensemble-ui/catalog) for the user action. Look for a control that already handles its interaction and focus behavior.
 2. Compose existing controls first. An empty library needs an EmptyState and possibly a Button. A track with an action needs TrackCard and LikeButton.
 3. Add a shared component when the interaction can be specified independently of one project’s API. Keep persistence, payment, permissions and navigation decisions in that project.
 4. When drawing from an external example, read its license, retain credit, replace demonstration assets and remove simulated activity.

@@ -6,7 +6,7 @@
       "kind": "component",
       "name": "Popover",
       "description": "Overlays. Keep view settings beside the button that opens them. Changes stay in this preview. trigger: ReactNode · children · disabled = false. Use a nonmodal panel for nearby settings. Escape returns focus. Clicking elsewhere dismisses it without stealing focus. Use data-ens=\"dismiss\" on a button inside the panel.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Popover",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Popover",
       "code": "'use client'\nimport { useState } from 'react'\nimport { Theme, Popover, Button, Switch } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function PopoverExample() {\n  const [artwork, setArtwork] = useState(true)\n  const [compact, setCompact] = useState(false)\n  return (\n    <Theme theme=\"dark\">\n      <Popover trigger={<>\n        <svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.8\" strokeLinecap=\"round\">\n          <path d=\"M3 7h4m6 0h8M3 17h8m6 0h4\"/><circle cx=\"10\" cy=\"7\" r=\"3\"/><circle cx=\"14\" cy=\"17\" r=\"3\"/>\n        </svg>\n        View options\n      </>}>\n        <div className=\"ens-stack\">\n          <strong>Library view</strong>\n          <Switch label=\"Show artwork\" checked={artwork} onChange={setArtwork} />\n          <Switch label=\"Compact rows\" checked={compact} onChange={setCompact} />\n          <Button kind=\"secondary\" data-ens=\"dismiss\">Done</Button>\n        </div>\n      </Popover>\n    </Theme>\n  )\n}",
       "html": "<span class=\"ens-anchor\">\n  <button type=\"button\" class=\"ens-btn\" data-ens=\"popover\" aria-expanded=\"false\" aria-controls=\"display-options\">\n    <svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\">\n      <path d=\"M3 7h4m6 0h8M3 17h8m6 0h4\"/><circle cx=\"10\" cy=\"7\" r=\"3\"/><circle cx=\"14\" cy=\"17\" r=\"3\"/>\n    </svg>\n    View options\n  </button>\n  <div class=\"ens-popover\" id=\"display-options\" popover=\"manual\" role=\"group\" aria-label=\"View options\">\n    <div class=\"ens-stack\">\n      <strong>Library view</strong>\n      <label class=\"ens-toggle\"><input type=\"checkbox\" role=\"switch\" checked>Show artwork</label>\n      <label class=\"ens-toggle\"><input type=\"checkbox\" role=\"switch\">Compact rows</label>\n      <button type=\"button\" class=\"ens-btn\" data-ens=\"dismiss\">Done</button>\n    </div>\n  </div>\n</span>"
     },
@@ -15,7 +15,7 @@
       "kind": "component",
       "name": "Dropdown",
       "description": "Overlays. Choose a sort order. Try the arrow keys or type the first letters of a menu item. label: string · items: { value, label, disabled? }[] · onSelect(value) · disabled = false. Use string labels and unique string values. Arrows, Home, End and typing move focus. Enter or Space selects. HTML emits ens:select with detail.value. For a named form field use a native select.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Dropdown",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Dropdown",
       "code": "'use client'\nimport { useState } from 'react'\nimport { Theme, Dropdown } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function DropdownExample() {\n  const [sort, setSort] = useState('Newest first')\n  return (\n    <Theme theme=\"dark\">\n      <Dropdown label={sort} items={[\n        { value: 'Newest first', label: 'Newest first' },\n        { value: 'Oldest first', label: 'Oldest first' },\n        { value: 'Most played', label: 'Most played', disabled: true },\n        { value: 'Title', label: 'Title' },\n      ]} onSelect={setSort} />\n    </Theme>\n  )\n}",
       "html": "<span class=\"ens-anchor\">\n  <button type=\"button\" class=\"ens-btn\" data-ens=\"dropdown\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"sort-menu\">\n    <span data-ens-label>Newest first</span>\n  </button>\n  <div class=\"ens-popover ens-dropdown\" popover=\"manual\" id=\"sort-menu\" role=\"menu\" aria-label=\"Sort by\">\n    <button type=\"button\" class=\"ens-menuitem\" role=\"menuitem\" tabindex=\"-1\" data-value=\"new\">Newest first</button>\n    <button type=\"button\" class=\"ens-menuitem\" role=\"menuitem\" tabindex=\"-1\" data-value=\"old\">Oldest first</button>\n    <button type=\"button\" class=\"ens-menuitem\" role=\"menuitem\" tabindex=\"-1\" data-value=\"popular\" disabled>Most played</button>\n    <button type=\"button\" class=\"ens-menuitem\" role=\"menuitem\" tabindex=\"-1\" data-value=\"title\">Title</button>\n  </div>\n</span>"
     },
@@ -24,7 +24,7 @@
       "kind": "component",
       "name": "Tooltip",
       "description": "Overlays. Hover or focus the bookmark for a hint. Press the button to change its state. label: string · tip: string · children · pressed?: boolean · onClick? · disabled = false. Name the icon independently of the hint. Hover or focus reveals the text and Escape hides it. Keep actions on the button so touch users can use it directly.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Tooltip",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Tooltip",
       "code": "'use client'\nimport { useState } from 'react'\nimport { Theme, Tooltip } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function TooltipExample() {\n  const [saved, setSaved] = useState(false)\n  return (\n    <Theme theme=\"dark\">\n      <Tooltip label=\"Bookmark\" tip=\"Keep this track in your library\"\n        pressed={saved} onClick={() => setSaved(!saved)}>\n        <svg width=\"20\" height=\"20\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.8\" strokeLinejoin=\"round\">\n          <path d=\"M6 3h12v18l-6-4-6 4z\"/>\n        </svg>\n      </Tooltip>\n    </Theme>\n  )\n}",
       "html": "<span class=\"ens-anchor\">\n  <button type=\"button\" class=\"ens-btn\" aria-label=\"Bookmark\" aria-pressed=\"false\" aria-describedby=\"bookmark-hint\" data-ens=\"tooltip\" data-kind=\"quiet\"\n    onclick=\"this.setAttribute('aria-pressed', String(this.getAttribute('aria-pressed') !== 'true'))\">\n    <svg width=\"20\" height=\"20\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M6 3h12v18l-6-4-6 4z\"/></svg>\n  </button>\n  <span class=\"ens-tooltip\" popover=\"manual\" role=\"tooltip\" id=\"bookmark-hint\">Keep this track in your library</span>\n</span>"
     },
@@ -33,7 +33,7 @@
       "kind": "component",
       "name": "Toast",
       "description": "Overlays. Show a short confirmation. Trigger several, then hover or focus one to pause its timer. trigger: ReactNode · message: string · tone = info | good | bad · duration = 5000 ms · action?: string · onAction?(). Use short nonblocking confirmations. Actions persist until activation or dismissal. HTML emits ens:action from the trigger. Hover and focus pause the timer. Use Notice for errors requiring recovery.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Toast",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Toast",
       "code": "'use client'\nimport { Theme, Toast } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function ToastExample() {\n  return (\n    <Theme theme=\"dark\">\n      <Toast trigger=\"Show toast\" message=\"Added to queue\" tone=\"good\" duration={5000} />\n    </Theme>\n  )\n}",
       "html": "<div class=\"ens-toaster\">\n  <button type=\"button\" class=\"ens-btn\" data-ens=\"toast\" data-message=\"Added to queue\" data-tone=\"good\" data-duration=\"5000\">Show toast</button>\n  <div class=\"ens-queue\"></div>\n</div>"
     },
@@ -42,7 +42,7 @@
       "kind": "component",
       "name": "TrackCard",
       "description": "Media. A disc, title and artist. Supply your own audio URL to reveal native controls. The heart is independent of playback. title: string · artist: string · src?: string · action?: ReactNode. Use a recording you can share. Supplying src adds native controls with no autoplay. Omit it if another player owns playback. Label the separate action.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#TrackCard",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#TrackCard",
       "code": "'use client'\nimport { useState } from 'react'\nimport { Theme, TrackCard, LikeButton } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function TrackCardExample() {\n  const [liked, setLiked] = useState(false)\n  return (\n    <Theme theme=\"dark\">\n      <TrackCard title=\"North window\" artist=\"Field recordings\"\n        action={<LikeButton pressed={liked} onChange={setLiked} />} />\n    </Theme>\n  )\n}",
       "html": "<article class=\"ens-track\">\n  <div class=\"ens-disc\" aria-hidden=\"true\"></div>\n  <div><strong>North window</strong><div class=\"ens-muted\">Field recordings</div></div>\n  <button type=\"button\" class=\"ens-like\" data-ens=\"like\" aria-pressed=\"false\" aria-label=\"Like\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21 3.8 13C-2 7 6 0 12 6c6-6 14 1 8.2 7Z\"/></svg></button>\n</article>"
     },
@@ -51,7 +51,7 @@
       "kind": "component",
       "name": "CopyButton",
       "description": "Actions. Copy the title. Success and failure appear on the pressed button. On a blocked write, select the visible text manually. text: string · label = Copy · disabled = false · onError(text). The clipboard must confirm a write. Keep the source selectable and offer a manual path on failure. Repeated presses during a write are ignored.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#CopyButton",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#CopyButton",
       "code": "'use client'\nimport { Theme, CopyButton } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function CopyButtonExample() {\n  return (\n    <Theme theme=\"dark\">\n      <div className=\"ens-row\">\n        <span>North window</span>\n        <CopyButton text=\"North window\" label=\"Copy title\" />\n      </div>\n    </Theme>\n  )\n}",
       "html": "<div class=\"ens-row\">\n  <span id=\"track-title\">North window</span>\n  <button type=\"button\" class=\"ens-btn ens-copy\" data-ens=\"copy\" data-source=\"track-title\" aria-live=\"polite\"><span>Copy title</span><span>Copied</span><span>Copy failed</span></button>\n</div>"
     },
@@ -60,7 +60,7 @@
       "kind": "component",
       "name": "Tabs",
       "description": "Navigation. Use Left, Right, Home or End. Each tab controls one panel. Give every group its own IDs in HTML. label: string · items: { id, label, content, disabled? }[] · initial = 0. Use unique string IDs. Selection follows the item across reordering. Left, Right, Home and End skip disabled tabs. Tab moves into the panel. Use links for routes.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Tabs",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Tabs",
       "code": "'use client'\nimport { Theme, Tabs } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function TabsExample() {\n  return (\n    <Theme theme=\"dark\">\n      <Tabs label=\"Library\" items={[\n        { id: 'tracks', label: 'Tracks', content: 'North window · 3:12' },\n        { id: 'albums', label: 'Albums', content: 'Field recordings · 8 tracks' }\n      ]} />\n    </Theme>\n  )\n}",
       "html": "<div role=\"tablist\" class=\"ens-tabs\" aria-label=\"Library\">\n  <button type=\"button\" role=\"tab\" class=\"ens-tab\" data-ens=\"tab\" id=\"track-tab\" aria-selected=\"true\" aria-controls=\"track-list\">Tracks</button>\n  <button type=\"button\" role=\"tab\" class=\"ens-tab\" data-ens=\"tab\" id=\"album-tab\" aria-selected=\"false\" aria-controls=\"album-list\" tabindex=\"-1\">Albums</button>\n</div>\n<div id=\"track-list\" class=\"ens-panel\" role=\"tabpanel\" aria-labelledby=\"track-tab\" tabindex=\"0\">North window · 3:12</div>\n<div id=\"album-list\" class=\"ens-panel\" role=\"tabpanel\" aria-labelledby=\"album-tab\" tabindex=\"0\" hidden>Field recordings · 8 tracks</div>"
     },
@@ -69,7 +69,7 @@
       "kind": "component",
       "name": "Switch",
       "description": "Inputs. Change one setting with a click or Space. The input remains a form control. label: ReactNode · checked: boolean · onChange(next) · disabled = false · name?: string. Use Space to change one independent setting. A named switch participates in form submission. Keep label text visible in both states.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Switch",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Switch",
       "code": "'use client'\nimport { useState } from 'react'\nimport { Theme, Switch } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function SwitchExample() {\n  const [enabled, setEnabled] = useState(true)\n  return (\n    <Theme theme=\"dark\">\n      <Switch label=\"Show artwork\" checked={enabled} onChange={setEnabled} />\n    </Theme>\n  )\n}",
       "html": "<label class=\"ens-toggle\"><input type=\"checkbox\" role=\"switch\" checked>Show artwork</label>"
     },
@@ -78,7 +78,7 @@
       "kind": "component",
       "name": "LikeButton",
       "description": "Actions. Toggle a local preference. Bind the React version to saved state and restore it if the request fails. pressed: boolean · onChange(next) · label = Like · disabled = false. Keep the accessible label stable. The pressed state announces the change. Use Space or Enter and restore the old value if saving fails.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#LikeButton",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#LikeButton",
       "code": "'use client'\nimport { useState } from 'react'\nimport { Theme, LikeButton } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function LikeButtonExample() {\n  const [liked, setLiked] = useState(false)\n  return (\n    <Theme theme=\"dark\">\n      <LikeButton pressed={liked} onChange={setLiked} />\n    </Theme>\n  )\n}",
       "html": "<button type=\"button\" class=\"ens-like\" data-ens=\"like\" aria-pressed=\"false\" aria-label=\"Like\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21 3.8 13C-2 7 6 0 12 6c6-6 14 1 8.2 7Z\"/></svg></button>"
     },
@@ -87,7 +87,7 @@
       "kind": "component",
       "name": "Button",
       "description": "Actions. This example changes local state only. Connect your own save handler before using it in a project. kind = primary | secondary | danger | quiet · busy = false · native button props. Use one primary action. The default type is button. Set type=\"submit\" for forms. Busy disables activation. Keep the action label visible.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Button",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Button",
       "code": "'use client'\nimport { useState } from 'react'\nimport { Theme, Button } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function ButtonExample() {\n  const [saved, setSaved] = useState(false)\n  return (\n    <Theme theme=\"dark\">\n      <div className=\"ens-row\">\n        <Button disabled={saved} onClick={() => setSaved(true)}>{saved ? 'Saved' : 'Save draft'}</Button>\n        <Button disabled kind=\"secondary\">Publish</Button>\n      </div>\n    </Theme>\n  )\n}",
       "html": "<div class=\"ens-row\">\n  <button type=\"button\" class=\"ens-btn\" data-kind=\"primary\" onclick=\"this.textContent='Saved'; this.disabled=true\">Save draft</button>\n  <button type=\"button\" class=\"ens-btn\" disabled>Publish</button>\n</div>"
     },
@@ -96,7 +96,7 @@
       "kind": "component",
       "name": "Field",
       "description": "Inputs. A persistent label and a native text input. Use the error prop to connect invalid input to a reason. label: ReactNode · error?: string · id?: string · native input props. Use for a single text-like input. Provide a visible label. Error text joins any existing description. Use disabled or readOnly as appropriate.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Field",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Field",
       "code": "'use client'\nimport { Theme, Field } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function FieldExample() {\n  return (\n    <Theme theme=\"dark\">\n      <Field label=\"Collection name\" name=\"collection\" placeholder=\"Field recordings\" />\n    </Theme>\n  )\n}",
       "html": "<label class=\"ens-stack\">Collection name\n  <input class=\"ens-field\" name=\"collection\" placeholder=\"Field recordings\">\n</label>"
     },
@@ -105,7 +105,7 @@
       "kind": "component",
       "name": "FAQ",
       "description": "Navigation. Expand individual answers. Up and Down move between questions. Keep support links in the answer when useful. items: { id, question, answer }[]. Use a unique string ID per item. Enter and Space toggle each question independently. Up, Down, Home and End move focus. Put links inside answers.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#FAQ",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#FAQ",
       "code": "'use client'\nimport { Theme, FAQ } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function FAQExample() {\n  return (\n    <Theme theme=\"dark\">\n      <FAQ items={[\n        { id: 'theme', question: 'Can I change the theme?', answer: 'Use the Theme wrapper.' },\n        { id: 'offline', question: 'Does it work offline?', answer: 'The catalog is self-contained.' }\n      ]} />\n    </Theme>\n  )\n}",
       "html": "<div data-faq>\n  <details class=\"ens-faq\"><summary>Can I change the theme?</summary><p>Set data-theme on the wrapper.</p></details>\n  <details class=\"ens-faq\"><summary>Does it work offline?</summary><p>Yes. Save this catalog as one HTML file.</p></details>\n</div>"
     },
@@ -114,7 +114,7 @@
       "kind": "component",
       "name": "Dialog",
       "description": "Navigation. Open a native modal. Escape closes it and the browser returns focus to the trigger. trigger: ReactNode · title: ReactNode · children · closeLabel = Close. Supply trigger text or an icon with a name. A native modal contains focus. Escape or Close returns to the opener. Keep the title specific.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Dialog",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Dialog",
       "code": "'use client'\nimport { Theme, Dialog } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function DialogExample() {\n  return (\n    <Theme theme=\"dark\">\n      <Dialog trigger=\"View details\" title=\"Collection details\">\n        <span>8 tracks · Private</span>\n      </Dialog>\n    </Theme>\n  )\n}",
       "html": "<button type=\"button\" class=\"ens-btn\" data-ens=\"open\" aria-haspopup=\"dialog\" aria-controls=\"details-demo\">View details</button>\n<dialog class=\"ens-dialog\" id=\"details-demo\" aria-labelledby=\"details-title\">\n  <div class=\"ens-stack\">\n    <strong id=\"details-title\">Collection details</strong>\n    <span>8 tracks · Private</span>\n    <form method=\"dialog\"><button class=\"ens-btn\">Close</button></form>\n  </div>\n</dialog>"
     },
@@ -123,7 +123,7 @@
       "kind": "component",
       "name": "UndoRow",
       "description": "Actions. Remove and restore a local row. Focus follows the remaining action. Attach real persistence in the host app. children · removeLabel = Remove · undoLabel = Undo · onChange(removed). Removal moves focus to Undo and makes the row inert. Undo returns focus to Remove. The host owns persistence.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#UndoRow",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#UndoRow",
       "code": "'use client'\nimport { Theme, UndoRow } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function UndoRowExample() {\n  return (\n    <Theme theme=\"dark\">\n      <UndoRow>Alternate take</UndoRow>\n    </Theme>\n  )\n}",
       "html": "<div class=\"ens-undo\">\n<div class=\"ens-fold\" id=\"take-row\"><div>\n  <div class=\"ens-row\">Alternate take\n    <button type=\"button\" class=\"ens-btn\" data-ens=\"remove\" aria-controls=\"take-row\" data-undo=\"restore-take\">Remove</button>\n  </div>\n</div></div>\n<button type=\"button\" class=\"ens-btn\" id=\"restore-take\" data-ens=\"undo\" aria-controls=\"take-row\" data-undo=\"restore-take\" hidden>Undo</button>\n</div>"
     },
@@ -132,7 +132,7 @@
       "kind": "component",
       "name": "Notice",
       "description": "Feedback. Use an alert for a failed action. Keep the message safe to show and preserve the user’s input. tone = info | good | bad · children. A bad notice is an alert. Other notices use polite status announcements. Explain recovery and preserve input.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Notice",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Notice",
       "code": "'use client'\nimport { Theme, Notice } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function NoticeExample() {\n  return (\n    <Theme theme=\"dark\">\n      <Notice tone=\"bad\">Couldn’t save. Your draft is still here.</Notice>\n    </Theme>\n  )\n}",
       "html": "<div class=\"ens-notice\" data-tone=\"bad\" role=\"alert\">Couldn’t save. Your draft is still here.</div>"
     },
@@ -141,7 +141,7 @@
       "kind": "component",
       "name": "EmptyState",
       "description": "Feedback. Explain why the list is empty and where the user can start. title: ReactNode · children? · action?: ReactNode. Describe why the collection is empty. Offer one useful action when possible. Use a separate error message if loading failed.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#EmptyState",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#EmptyState",
       "code": "'use client'\nimport { Theme, EmptyState } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function EmptyStateExample() {\n  return (\n    <Theme theme=\"dark\">\n      <EmptyState title=\"No favorites yet\">Like a track to find it here.</EmptyState>\n    </Theme>\n  )\n}",
       "html": "<div class=\"ens-empty ens-stack\">\n  <strong>No favorites yet</strong>\n  <span class=\"ens-muted\">Like a track to find it here.</span>\n</div>"
     },
@@ -150,7 +150,7 @@
       "kind": "component",
       "name": "Status",
       "description": "Feedback. Always pair color with a readable state. Report the real task state. tone = info | good | bad · children. Use short descriptive text. A status is announced politely and stays understandable without color.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Status",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Status",
       "code": "'use client'\nimport { Theme, Status } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function StatusExample() {\n  return (\n    <Theme theme=\"dark\">\n      <Status tone=\"good\">Synced</Status>\n    </Theme>\n  )\n}",
       "html": "<span class=\"ens-status\" data-tone=\"good\" role=\"status\">Synced</span>"
     },
@@ -159,7 +159,7 @@
       "kind": "component",
       "name": "Progress",
       "description": "Feedback. Use measured values for progress. Omit the value while the total is unknown. label: string · value?: number · max = 100. Omit value for unknown progress. Finite values are bounded by zero and the positive maximum. Provide an accessible name and a visible summary.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Progress",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Progress",
       "code": "'use client'\nimport { Theme, Progress } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function ProgressExample() {\n  return (\n    <Theme theme=\"dark\">\n      <div className=\"ens-stack\">\n        <span>Upload · 64%</span>\n        <Progress label=\"Upload\" value={64} />\n      </div>\n    </Theme>\n  )\n}",
       "html": "<label class=\"ens-stack\">Upload · 64%\n  <progress class=\"ens-progress\" value=\"64\" max=\"100\"></progress>\n</label>"
     },
@@ -168,7 +168,7 @@
       "kind": "component",
       "name": "Skeleton",
       "description": "Feedback. Reserve the height of the final content. Loading is announced without a looping animation. label = Loading · height = 50 (px) or a CSS length. Match the final content height. Replace the busy region when the data arrives. The placeholder stays still in both motion settings.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#Skeleton",
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#Skeleton",
       "code": "'use client'\nimport { Theme, Skeleton } from 'ensemble-ui/react'\nimport 'ensemble-ui/style.css'\n\nexport default function SkeletonExample() {\n  return (\n    <Theme theme=\"dark\">\n      <Skeleton label=\"Loading a track\" height={50} />\n    </Theme>\n  )\n}",
       "html": "<div class=\"ens-skeleton\" role=\"status\" aria-busy=\"true\" aria-label=\"Loading a track\"></div>"
     },
@@ -177,7 +177,7 @@
       "kind": "layout",
       "name": "Analytics",
       "description": "Compare date ranges and inspect daily views, likes, shares and follows. React with local sample data.",
-      "url": "https://kryssna.github.io/ensemble-ui/layouts.html#analytics",
+      "url": "https://kryssna.github.io/ensemble-ui/layouts#analytics",
       "files": [
         {
           "path": "layouts/analytics.tsx",
@@ -190,7 +190,7 @@
       "kind": "layout",
       "name": "Projects",
       "description": "Search the board, add tasks and move work between columns. React with local sample data.",
-      "url": "https://kryssna.github.io/ensemble-ui/layouts.html#projects",
+      "url": "https://kryssna.github.io/ensemble-ui/layouts#projects",
       "files": [
         {
           "path": "layouts/projects.tsx",
@@ -203,7 +203,7 @@
       "kind": "layout",
       "name": "Inbox",
       "description": "Filter unread conversations, reply to a message or archive a thread. React with local sample data.",
-      "url": "https://kryssna.github.io/ensemble-ui/layouts.html#inbox",
+      "url": "https://kryssna.github.io/ensemble-ui/layouts#inbox",
       "files": [
         {
           "path": "layouts/inbox.tsx",
@@ -216,7 +216,7 @@
       "kind": "layout",
       "name": "Customers",
       "description": "Sort accounts, filter by plan and update selected customers together. React with local sample data.",
-      "url": "https://kryssna.github.io/ensemble-ui/layouts.html#customers",
+      "url": "https://kryssna.github.io/ensemble-ui/layouts#customers",
       "files": [
         {
           "path": "layouts/customers.tsx",
@@ -229,7 +229,7 @@
       "kind": "pattern",
       "name": "Cloth card",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#01-cloth-card",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#01-cloth-card",
       "files": [
         {
           "path": "patterns/source/01-cloth-card.tsx",
@@ -246,7 +246,7 @@
       "kind": "pattern",
       "name": "Portal flythrough",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#02-portal-card-flythrough",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#02-portal-card-flythrough",
       "files": [
         {
           "path": "patterns/source/02-portal-card-flythrough.tsx",
@@ -259,7 +259,7 @@
       "kind": "pattern",
       "name": "Glass butterfly",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#03-glassbutterfly-interactive-sculpture",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#03-glassbutterfly-interactive-sculpture",
       "files": [
         {
           "path": "patterns/source/03-glassbutterfly-interactive-sculpture.tsx",
@@ -272,7 +272,7 @@
       "kind": "pattern",
       "name": "Card sphere",
       "description": "Spatial · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#04-interactive-card-sphere",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#04-interactive-card-sphere",
       "files": [
         {
           "path": "patterns/source/04-interactive-card-sphere.tsx",
@@ -289,7 +289,7 @@
       "kind": "pattern",
       "name": "Studio intro",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#05-nomad-studio-cinematic-intro",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#05-nomad-studio-cinematic-intro",
       "files": [
         {
           "path": "patterns/source/05-nomad-studio-cinematic-intro.tsx",
@@ -306,7 +306,7 @@
       "kind": "pattern",
       "name": "Reading room",
       "description": "Spatial · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#06-3d-book-carousel-reading-mode",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#06-3d-book-carousel-reading-mode",
       "files": [
         {
           "path": "patterns/source/06-3d-book-carousel-reading-mode.tsx",
@@ -323,7 +323,7 @@
       "kind": "pattern",
       "name": "Fisheye grid",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#07-fisheye-chromatic-card-grid",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#07-fisheye-chromatic-card-grid",
       "files": [
         {
           "path": "patterns/source/07-fisheye-chromatic-card-grid.tsx",
@@ -340,7 +340,7 @@
       "kind": "pattern",
       "name": "Envelope collection",
       "description": "Spatial · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#08-3d-envelope-stamp-collector",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#08-3d-envelope-stamp-collector",
       "files": [
         {
           "path": "patterns/source/08-3d-envelope-stamp-collector.tsx",
@@ -357,7 +357,7 @@
       "kind": "pattern",
       "name": "Helix ribbon",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#09-helix-ribbon-portfolio-scroll",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#09-helix-ribbon-portfolio-scroll",
       "files": [
         {
           "path": "patterns/source/09-helix-ribbon-portfolio-scroll.tsx",
@@ -370,7 +370,7 @@
       "kind": "pattern",
       "name": "Paper folds",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#10-paper-fold-showcase",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#10-paper-fold-showcase",
       "files": [
         {
           "path": "patterns/source/10-paper-fold-showcase.tsx",
@@ -387,7 +387,7 @@
       "kind": "pattern",
       "name": "Contact FAQ",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#11-faq-card-with-contact",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#11-faq-card-with-contact",
       "files": [
         {
           "path": "patterns/source/11-faq-card-with-contact.tsx",
@@ -400,7 +400,7 @@
       "kind": "pattern",
       "name": "Feature grid",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#12-motionflow-feature-grid-showcase",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#12-motionflow-feature-grid-showcase",
       "files": [
         {
           "path": "patterns/source/12-motionflow-feature-grid-showcase.tsx",
@@ -417,7 +417,7 @@
       "kind": "pattern",
       "name": "Bento stack",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#13-stacker-style-bento-grid",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#13-stacker-style-bento-grid",
       "files": [
         {
           "path": "patterns/source/13-stacker-style-bento-grid.tsx",
@@ -434,7 +434,7 @@
       "kind": "pattern",
       "name": "Split features",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#14-split-panel-image-synced-faq-features",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#14-split-panel-image-synced-faq-features",
       "files": [
         {
           "path": "patterns/source/14-split-panel-image-synced-faq-features.tsx",
@@ -451,7 +451,7 @@
       "kind": "pattern",
       "name": "Expanding benefits",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#15-flex-grow-benefits-reveal",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#15-flex-grow-benefits-reveal",
       "files": [
         {
           "path": "patterns/source/15-flex-grow-benefits-reveal.tsx",
@@ -468,7 +468,7 @@
       "kind": "pattern",
       "name": "Service timeline",
       "description": "Layouts · React with framer-motion.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#16-sticky-cascade-services-timeline",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#16-sticky-cascade-services-timeline",
       "files": [
         {
           "path": "patterns/source/16-sticky-cascade-services-timeline.tsx",
@@ -485,7 +485,7 @@
       "kind": "pattern",
       "name": "Sticker footer",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#17-sticker-collage-peel-footer",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#17-sticker-collage-peel-footer",
       "files": [
         {
           "path": "patterns/source/17-sticker-collage-peel-footer.tsx",
@@ -498,7 +498,7 @@
       "kind": "pattern",
       "name": "Fluid testimonials",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#18-morphing-blob-testimonial-cards",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#18-morphing-blob-testimonial-cards",
       "files": [
         {
           "path": "patterns/source/18-morphing-blob-testimonial-cards.tsx",
@@ -515,7 +515,7 @@
       "kind": "pattern",
       "name": "Storefront cart",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#19-shopmenu-header-with-cart",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#19-shopmenu-header-with-cart",
       "files": [
         {
           "path": "patterns/source/19-shopmenu-header-with-cart.tsx",
@@ -532,7 +532,7 @@
       "kind": "pattern",
       "name": "Magnetic tabs",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#20-magnetic-pill-tab-bar",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#20-magnetic-pill-tab-bar",
       "files": [
         {
           "path": "patterns/source/20-magnetic-pill-tab-bar.tsx",
@@ -545,7 +545,7 @@
       "kind": "pattern",
       "name": "ASCII ripple",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#21-ascii-wordmark-footer-ripple",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#21-ascii-wordmark-footer-ripple",
       "files": [
         {
           "path": "patterns/source/21-ascii-wordmark-footer-ripple.tsx",
@@ -558,7 +558,7 @@
       "kind": "pattern",
       "name": "Layer menu",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#22-layer-context-menu-preview",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#22-layer-context-menu-preview",
       "files": [
         {
           "path": "patterns/source/22-layer-context-menu-preview.tsx",
@@ -575,7 +575,7 @@
       "kind": "pattern",
       "name": "Profile drawer",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#23-upward-profile-menu",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#23-upward-profile-menu",
       "files": [
         {
           "path": "patterns/source/23-upward-profile-menu.tsx",
@@ -592,7 +592,7 @@
       "kind": "pattern",
       "name": "Scroll tracker",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#24-scrollspy-line-navigation",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#24-scrollspy-line-navigation",
       "files": [
         {
           "path": "patterns/source/24-scrollspy-line-navigation.tsx",
@@ -609,7 +609,7 @@
       "kind": "pattern",
       "name": "Profile menu",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#25-gradient-ring-profile-dropdown",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#25-gradient-ring-profile-dropdown",
       "files": [
         {
           "path": "patterns/source/25-gradient-ring-profile-dropdown.tsx",
@@ -626,7 +626,7 @@
       "kind": "pattern",
       "name": "Expanding navigation",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#26-expanding-pill-navbar-system",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#26-expanding-pill-navbar-system",
       "files": [
         {
           "path": "patterns/source/26-expanding-pill-navbar-system.tsx",
@@ -643,7 +643,7 @@
       "kind": "pattern",
       "name": "Branch tree",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#27-agentfleet-branch-tree",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#27-agentfleet-branch-tree",
       "files": [
         {
           "path": "patterns/source/27-agentfleet-branch-tree.tsx",
@@ -660,7 +660,7 @@
       "kind": "pattern",
       "name": "Review edits",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#28-ai-email-edit-review",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#28-ai-email-edit-review",
       "files": [
         {
           "path": "patterns/source/28-ai-email-edit-review.tsx",
@@ -673,7 +673,7 @@
       "kind": "pattern",
       "name": "Voice orb",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#29-cloud-voice-orb",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#29-cloud-voice-orb",
       "files": [
         {
           "path": "patterns/source/29-cloud-voice-orb.tsx",
@@ -686,7 +686,7 @@
       "kind": "pattern",
       "name": "Thinking bot",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#30-thinking-bot",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#30-thinking-bot",
       "files": [
         {
           "path": "patterns/source/30-thinking-bot.tsx",
@@ -699,7 +699,7 @@
       "kind": "pattern",
       "name": "Dev workspace",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#31-minimal-ai-dev-workspace",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#31-minimal-ai-dev-workspace",
       "files": [
         {
           "path": "patterns/source/31-minimal-ai-dev-workspace.tsx",
@@ -712,7 +712,7 @@
       "kind": "pattern",
       "name": "Activity notch",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#32-dynamic-notch-activity-indicator",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#32-dynamic-notch-activity-indicator",
       "files": [
         {
           "path": "patterns/source/32-dynamic-notch-activity-indicator.tsx",
@@ -725,7 +725,7 @@
       "kind": "pattern",
       "name": "Sound picker",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#33-painted-orb-sound-picker",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#33-painted-orb-sound-picker",
       "files": [
         {
           "path": "patterns/source/33-painted-orb-sound-picker.tsx",
@@ -738,7 +738,7 @@
       "kind": "pattern",
       "name": "Disc player",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#34-cd-peek-music-card",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#34-cd-peek-music-card",
       "files": [
         {
           "path": "patterns/source/34-cd-peek-music-card.tsx",
@@ -755,7 +755,7 @@
       "kind": "pattern",
       "name": "Huddle card",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#35-live-huddle-call-card",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#35-live-huddle-call-card",
       "files": [
         {
           "path": "patterns/source/35-live-huddle-call-card.tsx",
@@ -772,7 +772,7 @@
       "kind": "pattern",
       "name": "Calendar",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#36-cell-to-card-calendar-expansion",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#36-cell-to-card-calendar-expansion",
       "files": [
         {
           "path": "patterns/source/36-cell-to-card-calendar-expansion.tsx",
@@ -785,7 +785,7 @@
       "kind": "pattern",
       "name": "Day planner",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#37-voice-wired-day-planner-card",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#37-voice-wired-day-planner-card",
       "files": [
         {
           "path": "patterns/source/37-voice-wired-day-planner-card.tsx",
@@ -798,7 +798,7 @@
       "kind": "pattern",
       "name": "Brand fill",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#38-sitefill-brand-autofill-card",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#38-sitefill-brand-autofill-card",
       "files": [
         {
           "path": "patterns/source/38-sitefill-brand-autofill-card.tsx",
@@ -815,7 +815,7 @@
       "kind": "pattern",
       "name": "Star rating",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#39-blue-shade-star-rating",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#39-blue-shade-star-rating",
       "files": [
         {
           "path": "patterns/source/39-blue-shade-star-rating.tsx",
@@ -828,7 +828,7 @@
       "kind": "pattern",
       "name": "Feedback notch",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#40-dynamic-island-feedback-notch",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#40-dynamic-island-feedback-notch",
       "files": [
         {
           "path": "patterns/source/40-dynamic-island-feedback-notch.tsx",
@@ -841,7 +841,7 @@
       "kind": "pattern",
       "name": "Book search",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#41-expandable-book-search-palette",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#41-expandable-book-search-palette",
       "files": [
         {
           "path": "patterns/source/41-expandable-book-search-palette.tsx",
@@ -854,7 +854,7 @@
       "kind": "pattern",
       "name": "Product wizard",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#42-add-product-wizard-modal",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#42-add-product-wizard-modal",
       "files": [
         {
           "path": "patterns/source/42-add-product-wizard-modal.tsx",
@@ -867,7 +867,7 @@
       "kind": "pattern",
       "name": "Share panel",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#43-drip-share",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#43-drip-share",
       "files": [
         {
           "path": "patterns/source/43-drip-share.tsx",
@@ -884,7 +884,7 @@
       "kind": "pattern",
       "name": "Fan stack",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#44-arc-fan-card-stack",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#44-arc-fan-card-stack",
       "files": [
         {
           "path": "patterns/source/44-arc-fan-card-stack.tsx",
@@ -901,7 +901,7 @@
       "kind": "pattern",
       "name": "Hover lightbox",
       "description": "Navigation · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#45-pill-hover-lightbox",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#45-pill-hover-lightbox",
       "files": [
         {
           "path": "patterns/source/45-pill-hover-lightbox.tsx",
@@ -918,7 +918,7 @@
       "kind": "pattern",
       "name": "Before and after",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#46-sketch-to-photo-reveal-slider",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#46-sketch-to-photo-reveal-slider",
       "files": [
         {
           "path": "patterns/source/46-sketch-to-photo-reveal-slider.tsx",
@@ -935,7 +935,7 @@
       "kind": "pattern",
       "name": "Infinite gallery",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#47-phantom-infinite-gallery",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#47-phantom-infinite-gallery",
       "files": [
         {
           "path": "patterns/source/47-phantom-infinite-gallery.tsx",
@@ -952,7 +952,7 @@
       "kind": "pattern",
       "name": "Accordion cards",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#48-collapsing-cards-accordion",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#48-collapsing-cards-accordion",
       "files": [
         {
           "path": "patterns/source/48-collapsing-cards-accordion.tsx",
@@ -969,7 +969,7 @@
       "kind": "pattern",
       "name": "Heart reaction",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#49-morphing-pop-like-heart",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#49-morphing-pop-like-heart",
       "files": [
         {
           "path": "patterns/source/49-morphing-pop-like-heart.tsx",
@@ -982,7 +982,7 @@
       "kind": "pattern",
       "name": "Dual copy",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#50-copyplus-dual-copy-button",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#50-copyplus-dual-copy-button",
       "files": [
         {
           "path": "patterns/source/50-copyplus-dual-copy-button.tsx",
@@ -999,7 +999,7 @@
       "kind": "pattern",
       "name": "Slide to call",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#51-glossy-slider-call-button",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#51-glossy-slider-call-button",
       "files": [
         {
           "path": "patterns/source/51-glossy-slider-call-button.tsx",
@@ -1012,7 +1012,7 @@
       "kind": "pattern",
       "name": "Mechanical key",
       "description": "Spatial · HTML.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#52-isometric-mechanical-keycap",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#52-isometric-mechanical-keycap",
       "files": [
         {
           "path": "patterns/source/52-isometric-mechanical-keycap.html",
@@ -1025,7 +1025,7 @@
       "kind": "pattern",
       "name": "Sprint graph",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#53-team-sprint-progress-graph",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#53-team-sprint-progress-graph",
       "files": [
         {
           "path": "patterns/source/53-team-sprint-progress-graph.tsx",
@@ -1042,7 +1042,7 @@
       "kind": "pattern",
       "name": "Empty inbox",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#54-expressive-mail-empty-states",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#54-expressive-mail-empty-states",
       "files": [
         {
           "path": "patterns/source/54-expressive-mail-empty-states.tsx",
@@ -1055,7 +1055,7 @@
       "kind": "pattern",
       "name": "Retention chart",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#55-cohort-retention-chart",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#55-cohort-retention-chart",
       "files": [
         {
           "path": "patterns/source/55-cohort-retention-chart.tsx",
@@ -1068,7 +1068,7 @@
       "kind": "pattern",
       "name": "Scroll typography",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#56-line-by-line-scroll-reveal",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#56-line-by-line-scroll-reveal",
       "files": [
         {
           "path": "patterns/source/56-line-by-line-scroll-reveal.tsx",
@@ -1085,7 +1085,7 @@
       "kind": "pattern",
       "name": "Burn reveal",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#57-burn-reveal-text-scene",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#57-burn-reveal-text-scene",
       "files": [
         {
           "path": "patterns/source/57-burn-reveal-text-scene.tsx",
@@ -1098,7 +1098,7 @@
       "kind": "pattern",
       "name": "Dot cascade",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#58-dot-matrix-cascade-typography",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#58-dot-matrix-cascade-typography",
       "files": [
         {
           "path": "patterns/source/58-dot-matrix-cascade-typography.tsx",
@@ -1111,7 +1111,7 @@
       "kind": "pattern",
       "name": "Dot charm",
       "description": "Spatial · React with three.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#59-dot-matrix-charm-reveal",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#59-dot-matrix-charm-reveal",
       "files": [
         {
           "path": "patterns/source/59-dot-matrix-charm-reveal.tsx",
@@ -1124,7 +1124,7 @@
       "kind": "pattern",
       "name": "Infrastructure hero",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#60-ferrum-infrastructure-saas-hero",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#60-ferrum-infrastructure-saas-hero",
       "files": [
         {
           "path": "patterns/source/60-ferrum-infrastructure-saas-hero.tsx",
@@ -1141,7 +1141,7 @@
       "kind": "pattern",
       "name": "Notification panel",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#61-bell-notification-panel",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#61-bell-notification-panel",
       "files": [
         {
           "path": "patterns/source/61-bell-notification-panel.tsx",
@@ -1158,7 +1158,7 @@
       "kind": "pattern",
       "name": "Notification stack",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#62-notification-pile-drop",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#62-notification-pile-drop",
       "files": [
         {
           "path": "patterns/source/62-notification-pile-drop.tsx",
@@ -1175,7 +1175,7 @@
       "kind": "pattern",
       "name": "Stacked deck",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#63-stacked-deck-scroll-reveal",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#63-stacked-deck-scroll-reveal",
       "files": [
         {
           "path": "patterns/source/63-stacked-deck-scroll-reveal.tsx",
@@ -1192,7 +1192,7 @@
       "kind": "pattern",
       "name": "Field journal",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#64-diagonal-field-journal-scroll",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#64-diagonal-field-journal-scroll",
       "files": [
         {
           "path": "patterns/source/64-diagonal-field-journal-scroll.tsx",
@@ -1209,7 +1209,7 @@
       "kind": "pattern",
       "name": "Onboarding",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#65-setupzoom-onboarding-flow",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#65-setupzoom-onboarding-flow",
       "files": [
         {
           "path": "patterns/source/65-setupzoom-onboarding-flow.tsx",
@@ -1226,7 +1226,7 @@
       "kind": "pattern",
       "name": "Orbit welcome",
       "description": "Spatial · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#66-orbit-welcome-pentagon-card",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#66-orbit-welcome-pentagon-card",
       "files": [
         {
           "path": "patterns/source/66-orbit-welcome-pentagon-card.tsx",
@@ -1239,7 +1239,7 @@
       "kind": "pattern",
       "name": "Arc carousel",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#67-chained-spring-arc-carousel",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#67-chained-spring-arc-carousel",
       "files": [
         {
           "path": "patterns/source/67-chained-spring-arc-carousel.tsx",
@@ -1256,7 +1256,7 @@
       "kind": "pattern",
       "name": "Tilt stack",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#68-tilt-stack-drop-cards",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#68-tilt-stack-drop-cards",
       "files": [
         {
           "path": "patterns/source/68-tilt-stack-drop-cards.tsx",
@@ -1273,7 +1273,7 @@
       "kind": "pattern",
       "name": "Coupon wave",
       "description": "Feedback · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#69-coupon-wave",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#69-coupon-wave",
       "files": [
         {
           "path": "patterns/source/69-coupon-wave.tsx",
@@ -1286,7 +1286,7 @@
       "kind": "pattern",
       "name": "Product grid",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#70-expandable-product-grid",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#70-expandable-product-grid",
       "files": [
         {
           "path": "patterns/source/70-expandable-product-grid.tsx",
@@ -1303,7 +1303,7 @@
       "kind": "pattern",
       "name": "Magazine reader",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#71-phone-shaped-magazine-reader",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#71-phone-shaped-magazine-reader",
       "files": [
         {
           "path": "patterns/source/71-phone-shaped-magazine-reader.tsx",
@@ -1320,7 +1320,7 @@
       "kind": "pattern",
       "name": "Image trail",
       "description": "Motion · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#72-mouse-trail-image-bounce",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#72-mouse-trail-image-bounce",
       "files": [
         {
           "path": "patterns/source/72-mouse-trail-image-bounce.tsx",
@@ -1337,7 +1337,7 @@
       "kind": "pattern",
       "name": "Pricing options",
       "description": "Layouts · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#73-lime-retainer-pricing-reserve-modal",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#73-lime-retainer-pricing-reserve-modal",
       "files": [
         {
           "path": "patterns/source/73-lime-retainer-pricing-reserve-modal.tsx",
@@ -1354,7 +1354,7 @@
       "kind": "pattern",
       "name": "Hardware player",
       "description": "Workflows · React.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#74-synt-x-hardware-media-player",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#74-synt-x-hardware-media-player",
       "files": [
         {
           "path": "patterns/source/74-synt-x-hardware-media-player.tsx",
@@ -1371,7 +1371,7 @@
       "kind": "pattern",
       "name": "Liquid feedback",
       "description": "Feedback · HTML.",
-      "url": "https://kryssna.github.io/ensemble-ui/patterns.html#75-gooey-liquid-feedback-drop",
+      "url": "https://kryssna.github.io/ensemble-ui/patterns#75-gooey-liquid-feedback-drop",
       "files": [
         {
           "path": "patterns/source/75-gooey-liquid-feedback-drop.html",
@@ -1384,7 +1384,7 @@
       "kind": "guide",
       "name": "Install and use Ensemble UI",
       "description": "Install with npm install github:KryssNa/ensemble-ui. Import 'ensemble-ui/style.css' once.\nReact 18 or 19: import { Theme, Button } from 'ensemble-ui/react'. Wrap controls in <Theme theme=\"dark\"> or <Theme theme=\"light\">. Interactive Next.js components need a 'use client' boundary.\nHTML: wrap controls in <div class=\"ens\" data-theme=\"dark\">. Import { mount } from 'ensemble-ui', call mount(root) once and run the returned cleanup when the root is removed.",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#guide"
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#guide"
     },
     {
       "id": "guide/tokens",
@@ -1392,7 +1392,7 @@
       "name": "Theme tokens",
       "description": "Use the --ens-* CSS variables on the .ens wrapper. Override only the tokens you need. Keep focus visible and respect reduced motion.",
       "code": ".ens {\n  color-scheme: dark;\n  --ens-bg: #0a0c0d;\n  --ens-surface: #16191c;\n  --ens-panel: #1d2125;\n  --ens-raised: #262a2e;\n  --ens-fg: #f5f6f7;\n  --ens-muted: #bfc2c8;\n  --ens-line: rgb(255 255 255 / .1);\n  --ens-focus: #91caff;\n  --ens-ok: #5cde9c;\n  --ens-bad: #ff9797;\n  --ens-edge: #777e89;\n  --ens-scrim: rgb(0 0 0 / .3);\n  --ens-glass: rgb(29 33 37 / .6);\n  --ens-blur: 50px;\n  --ens-inset: inset 0 0 0 var(--ens-stroke) var(--ens-line);\n  --ens-shadow: 0 2px 40px 12px rgb(0 0 0 / .1);\n  --ens-stroke: 1px;\n  --ens-ring: 3px;\n  --ens-disabled: .6;\n  --ens-hover: .9;\n  --ens-active: .7;\n  --ens-tight: 5px;\n  --ens-section: 40px;\n  --ens-hero: 96px;\n  --ens-logo: 38px;\n  --ens-display: 56px;\n  --ens-title: 32px;\n  --ens-heading: 24px;\n  --ens-modal: 32px;\n  --ens-icon: 20px;\n  --ens-disc: 60px;\n  --ens-disc-low: #6b808e;\n  --ens-disc-high: #d7e6eb;\n  --ens-groove: rgb(0 0 0 / .22);\n  --ens-switch: 46px;\n  --ens-thumb: 22px;\n  --ens-page: 1280px;\n  --ens-reading: 650px;\n  --ens-work: 850px;\n  --ens-dialog: 430px;\n  --ens-glide: cubic-bezier(.32, .72, 0, 1);\n  --ens-font: Inter, ui-sans-serif, system-ui, sans-serif;\n  --ens-font-size: 16px;\n  --ens-small: 14px;\n  --ens-gap: 10px;\n  --ens-pad: 20px;\n  --ens-radius: 10px;\n  --ens-card: 20px;\n  --ens-round: 9999px;\n  --ens-hit: 44px;\n  --ens-height: 50px;\n  --ens-press: 100ms;\n  --ens-quick: 200ms;\n  --ens-move: 300ms;\n  --ens-stage: 500ms;\n  --ens-ease: cubic-bezier(.22, 1, .36, 1);\n  color: var(--ens-fg);\n  font: 400 var(--ens-font-size)/1.5 var(--ens-font);\n  letter-spacing: -.005em;\n}\n.ens[data-theme=\"light\"] {\n  color-scheme: light;\n  --ens-bg: #f7f7f5;\n  --ens-surface: #f1f2f4;\n  --ens-glass: rgb(255 255 255 / .8);\n  --ens-panel: #fff;\n  --ens-raised: #eaebee;\n  --ens-fg: #14171b;\n  --ens-muted: #505662;\n  --ens-line: rgb(0 0 0 / .15);\n  --ens-edge: #727782;\n  --ens-focus: #005aad;\n  --ens-ok: #067241;\n  --ens-bad: #b52d37;\n}",
-      "url": "https://kryssna.github.io/ensemble-ui/catalog.html#tokens"
+      "url": "https://kryssna.github.io/ensemble-ui/catalog#tokens"
     }
   ]
 }

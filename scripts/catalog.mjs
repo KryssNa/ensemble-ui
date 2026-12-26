@@ -134,7 +134,7 @@ ${rail('components', version)}
         <button class="utility" data-view="list" title="List view" aria-label="List view" aria-pressed="false">${icon('list')}</button>
       </div>
     </div>
-    <a class="gallery-link" href="./patterns.html"><span>Patterns</span> Explore 75 interactive examples ${icon('up')}</a>
+    <a class="gallery-link" href="./patterns"><span>Patterns</span> Explore 75 interactive examples ${icon('up')}</a>
     <div class="grid">${items}</div>
     <div id="none" class="ens-empty ens-stack" hidden><h2>No matching components</h2><p>Try another name or clear both filters.</p><button type="button" class="ens-btn" id="clear">Show all</button></div>
   </main>
@@ -166,6 +166,7 @@ ${rail('components', version)}
 <script>
 (() => {
 ${runtime}
+${read('site/routes.js')}
 ${read('scripts/catalog-browser.js')}
 ${read('site/context.js')}
 })()

@@ -33,7 +33,8 @@ ${content}
 <script>(()=>{${runtime}
 mount()
 })()</script>
-<script>${read('site/theme.js')}
+<script>${read('site/routes.js')}
+${read('site/theme.js')}
 ${read('site/context.js')}
 ${script}</script></body></html>`
   writeFileSync(new URL('../docs/' + id + '.html', import.meta.url), html)

@@ -73,15 +73,15 @@ finder.addEventListener('submit', (event) => {
   if (
     !target &&
     matches.length &&
-    matches.every((link) => link.getAttribute('href').startsWith('./patterns.html'))
+    matches.every((link) => link.getAttribute('href').startsWith('./patterns'))
   ) {
     event.preventDefault()
-    location.assign('./patterns.html?q=' + encodeURIComponent(input.value.trim()))
+    location.assign(pageLink('./patterns') + '?q=' + encodeURIComponent(input.value.trim()))
     return
   }
-  if (!target && matches.length && matches.every((link) => link.getAttribute('href').startsWith('./layouts.html'))) {
+  if (!target && matches.length && matches.every((link) => link.getAttribute('href').startsWith('./layouts'))) {
     event.preventDefault()
-    location.assign('./layouts.html')
+    location.assign(pageLink('./layouts'))
     return
   }
   if (target) {
