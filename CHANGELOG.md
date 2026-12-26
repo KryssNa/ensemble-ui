@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a full turn around Meridian Park with floor highlighting, plus a walkable Northbank hall with eight inspection points, water flow and control signals.
+
 - Added Northbank to Studio and homepage search. Its SCADA simulation includes a rotating pump hall, animated signal paths, source setup, manual and automatic control, and a history of readings and events.
 - Added three live architecture websites in Studio, with direct project links and a quote request form.
 - Added Edition and Journal, a golden ratio guide and a comparison with equal columns. Updated the homepage, Analytics and Inbox grids.
