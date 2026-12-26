@@ -1,64 +1,150 @@
 import {createRequire} from 'node:module'
 import assert from 'node:assert/strict'
 import {server} from './serve.mjs'
-import {mkdir,readdir} from 'node:fs/promises'
+import {mkdir,readdir,readFile} from 'node:fs/promises'
 
 const require=createRequire(import.meta.url)
 const {chromium}=require('playwright')
-const browser=await chromium.launch({channel:'chrome'})
-const base='http://127.0.0.1:'+server.address().port
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+const base=process.env.STUDIO_URL || 'http://127.0.0.1:'+server.address().port+'/studio'
 const failures=[]
+const projects={park:'Above the park',villa:'Hillside villa',lake:'Lake retreat'}
+const forbidden=/\.(?:zip|map|tsx?|jsx|blend|glb|svg)(?:$|[?#])|source\.txt|starter\.zip/i
+const output=process.env.STUDIO_SHOTS || '.qa/studio'
+const views=[[1440,900],[390,844],[768,1024],[320,568]]
+async function inspectBuild(){
+  const root='docs/studio'
+  assert.deepEqual((await readdir(root)).sort(),['gallery.css','gallery.js','sites'])
+  const files=await readdir(root+'/sites',{recursive:true,withFileTypes:true})
+  for(const file of files){
+    if(file.isDirectory())continue
+    const path=file.parentPath+'/'+file.name
+    assert(file.isFile() && /\.(?:woff2|webp|mp4|js|html)$|\/NOTICE\.txt$/.test(path),path)
+    if(/\.(js|html)$/.test(path)){
+      const body=await readFile(path,'utf8')
+      assert(!/\.zip\b|source\.txt|plan\.svg|\.tsx\b|sourcesContent|sourceMappingURL|NEXT_PUBLIC_|Use template|Download project|Get source|Copy source|Copy agent brief/i.test(body),path)
+    }
+  }
+}
+async function audit(page,label){
+  const found=await page.evaluate(async()=>{
+    await Promise.allSettled(document.getAnimations().filter(a=>a.effect.getTiming().iterations!==Infinity).map(a=>a.finished))
+    const results=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
+    return results.violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])
+  })
+  if(found.length)failures.push([label,found])
+}
+async function select(page,key,initial=false){
+  if(!initial){
+    if(await page.locator('select').isVisible())await page.locator('select').selectOption(key)
+    else await page.locator('nav a[href="#'+key+'"]').click()
+  }
+  const frame=page.locator('iframe[src$="/'+key+'"]:not([inert])')
+  await frame.waitFor()
+  assert.equal(await page.locator('iframe').count(),1)
+  assert.equal(await frame.getAttribute('title'),projects[key]+' website')
+  assert.equal(await page.locator('#standalone').getAttribute('href'),'./studio/sites/'+key)
+  assert.equal(await page.locator('nav a[aria-current]').getAttribute('href'),'#'+key)
+  assert.equal(await page.locator('select').inputValue(),key)
+  const site=await (await frame.elementHandle()).contentFrame()
+  await site.evaluate(()=>document.fonts.ready)
+  assert.equal(await site.locator('[download],a[href*=".zip"],.fw-template-trigger,.md-template,.ens-archive').count(),0)
+  assert(await site.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),key+' width')
+  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight))
+  return site
+}
+async function quote(page,key,width){
+  await page.locator('#inquire').click()
+  await page.locator('#brief').fill('Lake lodge with a terrace & kitchen')
+  const draft=new URL(await page.locator('#email').getAttribute('href'))
+  assert.equal(draft.protocol,'mailto:')
+  assert.equal(draft.pathname,'Krishna.kryss@gmail.com')
+  assert(draft.searchParams.get('body').includes(projects[key]))
+  const copy=page.locator('#copy')
+  const size=await copy.boundingBox()
+  await copy.click()
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),draft.searchParams.get('body'))
+  assert.equal((await copy.boundingBox()).width,size.width)
+  if(key==='lake'){
+    await audit(page,'quote '+width)
+    await page.screenshot({path:output+'/inquiry-'+width+'.png'})
+  }
+  await page.keyboard.press('Escape')
+  await page.locator('dialog').waitFor({state:'hidden'})
+  assert(await page.locator('#inquire').evaluate(el=>document.activeElement===el))
+}
 try{
-  const names=await readdir('docs/studio')
-  assert.deepEqual(names.sort(),['01.mp4','01.webp','02.mp4','02.webp','03.mp4','03.webp','gallery.css','gallery.js'])
-  await mkdir('.qa/studio',{recursive:true})
-  for(const [width,height] of [[1440,900],[390,844],[768,1024],[320,568]]){
-    const page=await browser.newPage({viewport:{width,height},hasTouch:width<500,permissions:['clipboard-read','clipboard-write']})
-    page.setDefaultTimeout(6500)
-    page.on('pageerror',e=>failures.push(e.message))
+  await inspectBuild()
+  await mkdir(output,{recursive:true})
+  for(const [width,height] of views){
+    const page=await browser.newPage({viewport:{width,height},hasTouch:width<500,
+      reducedMotion:width===320?'reduce':'no-preference',permissions:['clipboard-read','clipboard-write']})
+    page.setDefaultTimeout(process.env.STUDIO_URL?30000:12000)
+    const requests=[]
+    page.on('pageerror',e=>failures.push(e.message.slice(0,220)))
     page.on('response',r=>{if(r.status()>=400)failures.push([r.url(),r.status()])})
-    await page.goto(base+'/studio')
-    await page.evaluate(()=>document.fonts.ready)
+    page.on('request',r=>{if(r.url().startsWith('http'))requests.push(r.url())})
+    await page.goto(base,{waitUntil:'domcontentloaded'})
     await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
-    const audit=async()=>{
-      const found=await page.evaluate(async()=>{
-        await Promise.allSettled(document.getAnimations().map(a=>a.finished))
-        const results=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})
-        return results.violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])
-      })
-      failures.push(...found)
+    for(const key of Object.keys(projects)){
+      const site=await select(page,key,key==='park')
+      await page.evaluate(()=>document.fonts.ready)
+      await page.screenshot({path:output+'/'+key+'-'+width+'.png',animations:'disabled'})
+      await audit(page,key+' '+width)
+      if(key==='park'){
+        assert(!requests.some(r=>/\.mp4|360\.webp|fieldwork\/|stillwater\//.test(r)))
+        await site.locator('.md-up').click()
+        assert.equal(await site.locator('.md-level').innerText(),'19')
+        await site.locator('.md-explore').click()
+        await site.locator('.md-scene[data-index="0"]').waitFor()
+        assert.equal(await site.locator('.md-pin').count(),7)
+        await site.locator('.md-modes button').last().click()
+        await site.locator('.md-plan-sheet img[src$="plan.webp"]').evaluate(img=>img.decode())
+        await page.keyboard.press('Escape')
+        await site.locator('.md-pin').first().click()
+        await site.locator('.md-scene[data-index="1"]').waitFor()
+        if(width===1440){
+          await site.locator('.md-look').click()
+          await site.locator('.md-pan-hint button').waitFor()
+          await page.keyboard.press('ArrowRight')
+          await page.keyboard.press('Escape')
+          await site.locator('.md-pan').waitFor({state:'detached'})
+        }
+      }else if(key==='villa'){
+        await site.getByRole('button',{name:'Night',exact:true}).click()
+        await site.locator('.fw-exposures img[data-lit=true][src$="moon.webp"]').evaluate(img=>img.decode())
+        await site.locator('.fw-enter').click()
+        await site.waitForFunction(()=>Math.abs(document.getElementById('build').getBoundingClientRect().top)<2)
+        await site.locator('.fw-drawing').click()
+        await site.getByRole('button',{name:'Upper floor'}).click()
+        await site.locator('.fw-plan img[src$="upper.webp"]').evaluate(img=>img.decode())
+        await page.keyboard.press('Escape')
+      }else{
+        await site.locator('.ens-doorway').click()
+        await site.getByRole('heading',{name:'Entrance hall'}).waitFor()
+        await site.getByRole('button',{name:'Next room'}).click()
+        await site.getByRole('heading',{name:'Living room'}).waitFor()
+        await site.getByRole('button',{name:'Back to the lake'}).click()
+        await site.locator('[data-phase="exterior"]').waitFor()
+      }
+      if(width===1440 || key==='lake')await quote(page,key,width)
+      console.log(width,key,'passed')
     }
-    await audit()
-    assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true)
-    await page.screenshot({path:'.qa/studio/preview-'+width+'.png',fullPage:true})
-    for (let i=0;i<3;i++){
-      await page.locator('nav button').nth(i).click()
-      await page.locator('.play').click()
-      await page.waitForFunction(()=>document.querySelector('video').currentTime>0)
-      await page.locator('.play').click()
-      const duration=await page.locator('video').evaluate(v=>v.duration)
-      assert.ok(duration<6)
-      assert.equal(await page.locator('video').evaluate(v=>v.paused),true)
-    }
-    await page.locator('section .quote').click()
-    await page.locator('#brief').fill('Lake lodge with a terrace & kitchen')
-    await audit()
-    await page.screenshot({path:'.qa/studio/inquiry-'+width+'.png'})
-    const draft=new URL(await page.locator('#email').getAttribute('href'))
-    assert.equal(draft.protocol,'mailto:')
-    assert.equal(draft.pathname,'Krishna.kryss@gmail.com')
-    assert.match(draft.searchParams.get('body'),/Lake retreat/)
-    const button=page.locator('#copy')
-    const size=await button.boundingBox()
-    await button.click()
-    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),draft.searchParams.get('body'))
-    assert.equal((await button.boundingBox()).width,size.width)
-    await page.keyboard.press('Escape')
-    await page.locator('dialog').waitFor({state:'hidden'})
+    assert(!requests.some(r=>forbidden.test(r)))
     await page.close()
   }
+  const page=await browser.newPage()
+  await page.goto(base+'#villa')
+  await select(page,'villa',true)
+  await select(page,'lake')
+  await page.goBack()
+  await select(page,'villa',true)
+  await page.route('**/studio/sites/park',route=>route.fulfill({status:404,body:'Page missing'}),{times:1})
+  await page.locator('nav a[href="#park"]').click()
+  await page.locator('#retry').click()
+  await select(page,'park',true)
   assert.deepEqual(failures,[])
-  console.log('Preview playback, private draft, copy, responsive layout and axe passed')
+  console.log('Live websites, project links, retry, quote drafts, clipboard, layout and axe passed')
 }finally{
   await browser.close()
   server.close()

@@ -6,6 +6,12 @@
 
 For offline use, download the source archive and open `docs/catalog.html` in your browser. Press `/` to search, filter by category and use **Code** on any card to switch between React, HTML and API details. **Get started** includes setup and license notices. **Tokens** lists the theme variables.
 
+## Architecture Studio
+
+[Explore the tower](https://kryssna.github.io/ensemble-ui/studio#park), [compare the villa lighting](https://kryssna.github.io/ensemble-ui/studio#villa) or [walk through the lake house](https://kryssna.github.io/ensemble-ui/studio#lake). Switch projects at the top of the preview. **Website quote** creates a draft for the selected website.
+
+The original presentations and artwork in `docs/studio/sites` are view-only portfolio previews. They are excluded from the library’s MIT license and the npm package. See the [preview notice](https://kryssna.github.io/ensemble-ui/studio/sites/NOTICE.txt) for third-party licenses.
+
 ## Layouts
 
 [Try the six layouts](https://kryssna.github.io/ensemble-ui/layouts) at full width, tablet or phone size. Slide a vinyl record out of its sleeve, read an illustrated story, inspect a chart, move a task, reply to a thread or update selected customers. Each layout is one React TSX file with scoped styles and sample data. Preview sizes and theme changes preserve the current state. Changing layouts resets it. Choose **Code** to copy or download the file. Use **Open preview** for a separate tab.
@@ -149,4 +155,4 @@ The track card shows metadata by default. Pass a URL for a recording you can use
 
 Use Node 22.14+ or 24. Run `npm run check` to regenerate the catalog and run the Node tests. The catalog and Node tests need no install. The separate React homepage builds with `npm ci --prefix site` and `npm run build:site`. See [Contributing](CONTRIBUTING.md) for the browser suite, integration checks and component workflow.
 
-Read the [reference inventory](INVENTORY.md), [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md). Distributed under the [MIT license](LICENSE). Retain [third-party notices](THIRD_PARTY.md) for the free Cue adaptations.
+Read the [reference inventory](INVENTORY.md), [roadmap](ROADMAP.md) and [changelog](CHANGELOG.md). The library is distributed under the [MIT license](LICENSE). The Studio previews have separate terms. Retain [third-party notices](THIRD_PARTY.md) for the free Cue adaptations.

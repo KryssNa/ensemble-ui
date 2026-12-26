@@ -4,35 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture studio · Ensemble UI</title>
-<meta name="description" content="Watch three short architectural films and request a quote for a bespoke interactive website.">
+<meta name="description" content="Explore three interactive property websites. Choose a tower floor, follow a villa build or walk through a lake house.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./studio/gallery.css">
-<script defer src="./studio/gallery.js"></script>
+<link rel="stylesheet" href="./studio/gallery.css?v=2">
+<script defer src="./studio/gallery.js?v=2"></script>
 </head>
 <body>
-<header><a class="mark" href="./"><svg viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10 19 2l17 8-17 8ZM2 15l17 8 17-8M2 20l17 8 17-8M2 25l17 8 17-8"/></svg>Ensemble UI</a><span>Architecture studio</span><a class="contact" href="mailto:Krishna.kryss@gmail.com">Contact <span aria-hidden="true">↗</span></a></header>
-<main>
-  <div class="hero">
-    <section aria-labelledby="title">
-      <p class="kicker" id="label">01 / 03 &nbsp; · &nbsp; Residential</p>
-      <h1 id="title" aria-live="polite">Above<br>the park</h1>
-      <p id="description">From the tower to the living room. A guided apartment tour with a floor selector and 360° views.</p>
-      <a class="quote" href="mailto:Krishna.kryss@gmail.com?subject=Architecture%20website%20quote" aria-haspopup="dialog">Request a quote <span aria-hidden="true">↗</span></a>
-    </section>
-    <figure>
-      <video controls playsinline muted preload="none" width="960" height="540" aria-label="A sunlit living room with floor-to-ceiling windows overlooking the city" src="./studio/01.mp4" poster="./studio/01.webp"></video>
-      <figcaption><button class="play" type="button"><span aria-hidden="true">▶</span> Play preview</button><span>Silent film</span><time>0:04</time></figcaption>
-    </figure>
-  </div>
-  <nav aria-label="Project previews">
-    <button aria-pressed="true"><img width="100" height="60" alt="" src="./studio/01.webp"><span>01 <strong>Above the park</strong></span></button>
-    <button aria-pressed="false"><img width="100" height="60" alt="" src="./studio/02.webp"><span>02 <strong>Hillside villa</strong></span></button>
-    <button aria-pressed="false"><img width="100" height="60" alt="" src="./studio/03.webp"><span>03 <strong>Lake retreat</strong></span></button>
+<header>
+  <div class="brand"><a class="mark" aria-label="Ensemble UI home" href="./"><svg viewBox="0 0 38 38" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10 19 2l17 8-17 8ZM2 15l17 8 17-8M2 20l17 8 17-8M2 25l17 8 17-8"/></svg><span>Ensemble UI</span></a><h1>Studio</h1></div>
+  <nav aria-label="Choose a website">
+    <a href="#park" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21h18M5 21V6l10-3v18m0-12 4 2v10M9 9h2m-2 4h2m-2 4h2"/></svg>Above the park</a>
+    <a href="#villa"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 11 10 4l8 7m-14-1v10h16V9l-6-2M8 20v-6h4v6"/></svg>Hillside villa</a>
+    <a href="#lake"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12 9 4l4 5 3-4 5 7M2 16q2-2 5 0t5 0 5 0 5 0M2 20q2-2 5 0t5 0 5 0 5 0"/></svg>Lake retreat</a>
   </nav>
-  <footer>Custom websites by commission <span>·</span> <a href="mailto:Krishna.kryss@gmail.com">Krishna.kryss@gmail.com</a></footer>
+  <label class="picker">
+    <select aria-label="Choose a website">
+      <option value="park">Above the park</option>
+      <option value="villa">Hillside villa</option>
+      <option value="lake">Lake retreat</option>
+    </select>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
+  <div class="tools">
+    <a id="standalone" href="./studio/sites/park" target="_blank" rel="noopener" aria-label="Open website in a new tab" title="Open website in a new tab"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4 9 15m0-10H4v15h15v-5"/></svg></a>
+    <a id="inquire" class="quote" href="mailto:Krishna.kryss@gmail.com?subject=Architecture%20website%20quote" aria-haspopup="dialog" aria-label="Website quote"><span>Website quote</span><span>Quote</span></a>
+  </div>
+</header>
+<main aria-label="Live website preview">
+  <div id="stage"></div>
+  <div id="waiting" role="status" hidden></div>
+  <div id="failure" hidden><p role="alert">This preview couldn’t load.</p><button class="quote" id="retry">Try again</button></div>
+  <noscript><p>Open a website directly</p><a href="./studio/sites/park">Above the park</a> · <a href="./studio/sites/villa">Hillside villa</a> · <a href="./studio/sites/lake">Lake retreat</a></noscript>
 </main>
 <dialog aria-labelledby="heading">
-  <div class="top"><h2 id="heading">Request a quote</h2><button id="close">Close</button></div>
+  <div class="top"><h2 id="heading">Website quote</h2><button id="close">Close</button></div>
   <p id="subject"></p>
   <label for="brief">What would you like to build?</label>
   <textarea id="brief" rows="5" maxlength="1000" placeholder="Describe the property, available plans and your preferred launch date."></textarea>
