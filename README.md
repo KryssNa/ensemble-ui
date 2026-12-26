@@ -10,7 +10,7 @@ For offline use, download the source archive and open `docs/catalog.html` in you
 
 [Explore the tower](https://kryssna.github.io/ensemble-ui/studio#park), [compare the villa lighting](https://kryssna.github.io/ensemble-ui/studio#villa) or [walk through the lake house](https://kryssna.github.io/ensemble-ui/studio#lake). Switch projects at the top of the preview. **Website quote** creates a draft for the selected website.
 
-[Explore Northbank](https://kryssna.github.io/ensemble-ui/studio#northbank) to rotate the pump hall, inspect the engineering drawings and simulate a pump trip. All readings are simulated. The preview has no connection to equipment.
+[Explore Northbank](https://kryssna.github.io/ensemble-ui/studio#northbank) to trace a flow reading from the meter to the operator display. In **Setup**, map the cabinet inputs and outputs. In **Operations**, compare manual and automatic responses to a pump trip. **History** exports the simulated readings and events as CSV. The preview has no connection to physical equipment.
 
 The original presentations and artwork in `docs/studio/sites` are view-only portfolio previews. They are excluded from the library’s MIT license and the npm package. See the [preview notice](https://kryssna.github.io/ensemble-ui/studio/sites/NOTICE.txt) for third-party licenses.
 
