@@ -1,0 +1,54 @@
+{
+  "name": "ensemble-ui",
+  "version": "0.1.0",
+  "description": "Portable web controls and React components with a copyable offline catalog.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./src/kit.d.ts",
+      "default": "./src/kit.js"
+    },
+    "./react": {
+      "types": "./src/react.d.ts",
+      "default": "./src/react.js"
+    },
+    "./style.css": {
+      "types": "./src/style.css.d.ts",
+      "default": "./src/style.css"
+    }
+  },
+  "files": [
+    "src",
+    "THIRD_PARTY.md",
+    "DESIGN.md",
+    "examples",
+    "INVENTORY.md",
+    "ROADMAP.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "docs/index.html"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "react": ">=18 <20"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/catalog.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "check": "npm run build && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kryssnaa/ensemble-ui.git"
+  }
+}

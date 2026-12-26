@@ -1,0 +1,47 @@
+# Contributing to Ensemble UI
+
+## Work locally
+
+Use Node 22.14+ or 24 and npm. The catalog builder and Node suite use built-in modules. Run the following from the source checkout.
+
+```sh
+npm run build
+npm test
+npm run check
+```
+
+The combined check rebuilds `docs/index.html` and runs the Node suite. Open the resulting file directly. Check the page with networking disabled and serve [the HTML example](examples/index.html) from the repository root for module testing.
+
+## Browser tests
+
+Install the optional test dependencies in the checkout. The browser suite uses an isolated Chrome profile, reads its test clipboard and saves screenshots to the ignored `.qa/shots` directory.
+
+```sh
+npm install --no-save --package-lock=false playwright axe-core
+npm run test:browser
+```
+
+Use an installed Chrome browser or set `BROWSER_CHANNEL` to another installed Chromium channel. Cover phone, tablet and desktop widths from 320 to 1920 px. Inspect the screenshots, including both themes, focus rings, the code view and long content. Verify keyboard-only use, reduced motion, forced colors, clipboard denial and rapid actions. Automated accessibility scans catch only part of the interaction contract.
+
+## Add a control
+
+1. Describe the task, states, keyboard behavior, focus owner and recovery path. Check [the inventory](INVENTORY.md) and [the roadmap](ROADMAP.md) for overlap.
+2. Prefer native elements. Add reusable interaction logic in `src/kit.js` with declarations in `src/kit.d.ts`. Keep imports free of browser side effects. Add the matching React component in `src/react.js` and its public props in `src/react.d.ts`.
+3. Add scoped styles using existing variables. If a new semantic role is necessary, define its default in `.ens`, add a light override when needed and document the choice in [DESIGN.md](DESIGN.md). Check the generated token reference.
+4. Add one working pair of examples in `scripts/examples.mjs`. Include setup and imports. Add usage, props and keyboard guidance in `scripts/api.mjs`. Update the order and categories in `scripts/catalog.mjs`, the export count and the browser flow.
+5. Add a regression test for the most likely failure. Update [the changelog](CHANGELOG.md) and [the notices](THIRD_PARTY.md) where applicable.
+
+## Create a variant
+
+When behavior stays the same, extend the existing prop union and use a scoped data attribute. For example, Button maps `kind="danger"` to `data-kind="danger"`. Match its enabled, busy, disabled, hover and focus states in HTML. Keep a project-only color choice on a host wrapper instead of expanding the public API.
+
+## Verify distribution
+
+```sh
+npm pack --dry-run
+npm pack
+```
+
+Inspect the file list, examples, generated catalog and notices. Install the resulting tarball in clean React 18, Next.js App Router with React 19, and HTML fixtures. Keep all fixtures in `.qa/`. Use a UTF-8 document, strict TypeScript, development servers and production builds. Check the initial HTML before hydration, activate every example, change themes and look for browser errors. For audio use an authorized local fixture. Check idle, play, pause, seek and end.
+
+Review the complete staged diff and distribution for private information. Keep generated dependencies, test data, secrets and personal configuration out of both. The package stays private in package.json to prevent accidental registry publication.
