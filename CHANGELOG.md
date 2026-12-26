@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added a 3D apartment walkthrough to Meridian Park. Select a floor in Studio, walk through the rooms or use the floor plan to navigate.
+
 - Added a full turn around Meridian Park with floor highlighting, plus a walkable Northbank hall with eight inspection points, water flow and control signals.
 
 - Added Northbank to Studio and homepage search. Its SCADA simulation includes a rotating pump hall, animated signal paths, source setup, manual and automatic control, and a history of readings and events.

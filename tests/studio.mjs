@@ -11,7 +11,7 @@ const browser=await chromium.launch({channel:'chrome',headless:!hardware,
 const base=process.env.STUDIO_URL || 'http://127.0.0.1:'+server.address().port+'/studio'
 const failures=[]
 const projects={park:'Above the park',villa:'Hillside villa',lake:'Lake retreat',northbank:'Northbank'}
-const forbidden=/\.(?:zip|map|tsx?|jsx|blend|glb|svg)(?:$|[?#])|source\.txt|starter\.zip/i
+const forbidden=/\.(?:zip|map|tsx?|jsx|blend|glb|bin|svg)(?:$|[?#])|source\.txt|starter\.zip/i
 const output=process.env.STUDIO_SHOTS || '.qa/studio'
 const views=[[1440,900],[390,844],[768,1024],[320,568]]
 async function inspectBuild(){
@@ -107,7 +107,23 @@ try{
         }
         await site.locator('.md-up').click()
         assert.equal(await site.locator('.md-level').innerText(),'19')
-        await site.locator('.md-explore').click()
+        assert(!requests.some(r=>r.includes('/meridian/walk/')))
+        await site.getByRole('button',{name:'Walk inside'}).click()
+        const apartment=site.getByRole('dialog',{name:'Meridian apartment, level 19'})
+        await apartment.getByRole('heading',{name:'Living room'}).waitFor()
+        assert.equal(await apartment.locator('[download],a[href*=".zip"]').count(),0)
+        await page.screenshot({path:output+'/apartment-'+width+'.png',animations:'disabled'})
+        await audit(page,'Apartment '+width)
+        await apartment.getByRole('button',{name:'Rooms and floor plan'}).click()
+        const destinations=apartment.getByRole('navigation',{name:'Choose a destination'})
+        assert.equal(await destinations.getByRole('button').count(),7)
+        await destinations.getByText('Kitchen & dining').click()
+        await apartment.getByRole('heading',{name:'Kitchen & dining'}).waitFor()
+        await apartment.getByRole('button',{name:'Next room'}).waitFor()
+        await apartment.getByRole('button',{name:'Tower',exact:true}).click()
+        await apartment.waitFor({state:'detached'})
+        assert.equal(await site.locator('.md-level').innerText(),'19')
+        await site.locator('.md-plan-link').click()
         await site.locator('.md-scene[data-index="0"]').waitFor()
         assert.equal(await site.locator('.md-pin').count(),7)
         await site.locator('.md-modes button').last().click()

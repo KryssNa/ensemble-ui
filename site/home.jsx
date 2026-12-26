@@ -32,7 +32,7 @@ function Search() {
     { name: 'Wireframes', group: 'Layouts', href: './layouts?view=wireframe#journal' },
     { name: '3D mockups', group: 'Layouts', href: './layouts?view=mockup#edition' },
     { name: 'Architecture studio · Preview and inquiry', group: 'Services', href: './studio' },
-    { name: 'Meridian Park · Rotate the tower', group: 'Services', href: './studio#park' },
+    { name: 'Meridian Park · 3D apartment walkthrough', group: 'Services', href: './studio#park' },
     { name: 'Northbank · 3D SCADA walkthrough', group: 'Services', href: './studio#northbank' },
     { name: 'Agents', group: 'MCP · LLMs', href: './agents' },
     ...patterns.map(([file, name, group]) => ({ name, group: 'Patterns · ' + group, file })),

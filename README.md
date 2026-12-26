@@ -8,7 +8,9 @@ For offline use, download the source archive and open `docs/catalog.html` in you
 
 ## Architecture Studio
 
-[Rotate Meridian Park](https://kryssna.github.io/ensemble-ui/studio#park), [compare the villa lighting](https://kryssna.github.io/ensemble-ui/studio#villa) or [walk through the lake house](https://kryssna.github.io/ensemble-ui/studio#lake). Switch projects at the top of the preview. **Website quote** creates a draft for the selected website.
+[Walk through Meridian Park in 3D](https://kryssna.github.io/ensemble-ui/studio#park), [compare the villa lighting](https://kryssna.github.io/ensemble-ui/studio#villa) or [walk through the lake house](https://kryssna.github.io/ensemble-ui/studio#lake). Switch projects at the top of the preview. **Website quote** creates a draft for the selected website.
+
+At Meridian Park, select a floor or choose **Walk inside**. Drag to look around and move with WASD, the arrow keys or the touch joystick. **Rooms** opens the floor plan and lets you choose a destination. Levels 04–28 share a furnished layout and an illustrative city view.
 
 [Explore Northbank](https://kryssna.github.io/ensemble-ui/studio#northbank) in 3D. Drag to look around, click the floor to walk and select any of eight stations to inspect it. The blue and amber paths show simulated water flow and controller signals. Choose **Controls** and then **Control room** to open the separate SCADA simulation. In **Setup**, map the cabinet inputs and outputs. In **Operations**, compare manual and automatic responses to a pump trip. **History** exports the simulated readings and events as CSV. The preview has no connection to physical equipment.
 
